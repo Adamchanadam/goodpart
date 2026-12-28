@@ -1,6 +1,6 @@
 # GoodPart
 
-### Skip to the good part.
+### Start at the good part.
 
 **An AI watches your whole video, sets out its best moments, and makes them a player for your blog.**
 
@@ -8,7 +8,7 @@
 
 [![The wall, a door for each topic, and the player](promo/hero.webp)](https://adamchanadam.github.io/goodpart/)
 
-**Every film deserves a curator.** A `<video>` tag knows a film's cover and its length. GoodPart knows what happens in it.
+A `<video>` tag knows a film's cover and its length. GoodPart knows what happens in it.
 
 | Before anyone presses play | A `<video>` tag | GoodPart |
 |---|---|---|

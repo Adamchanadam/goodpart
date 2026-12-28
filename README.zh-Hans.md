@@ -1,6 +1,6 @@
 # GoodPart
 
-### Skip to the good part. 直接看精彩那一段。
+### Start at the good part. 从精彩处开始。
 
 **AI 先看完整条视频，把精彩的时刻排在读者眼前，做成你博客里的播放器。**
 
@@ -8,7 +8,7 @@
 
 [![视频墙、每个主题一道门、播放器](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)
 
-**每条视频，都值得一次策展。** 一般播放器只知道视频的封面和长度。GoodPart 知道片里发生了什么。
+一般播放器只知道视频的封面和长度。GoodPart 知道片里发生了什么。
 
 | 还没按播放之前 | 普通 `<video>` | GoodPart |
 |---|---|---|

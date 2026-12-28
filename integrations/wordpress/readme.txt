@@ -12,7 +12,7 @@ An AI watches the whole film and sets out its best moments. Add the film to a po
 
 == Description ==
 
-**Skip to the good part.** A normal player shows a cover and a length. GoodPart shows what happens in the film: a wall of moving scenes, a door for each topic, and a player that starts at the moment your reader picks.
+**Start at the good part.** A normal player shows a cover and a length. GoodPart shows what happens in the film: a wall of moving scenes, a door for each topic, and a player that starts at the moment your reader picks.
 
 [Try the live demo](https://adamchanadam.github.io/goodpart/)
 

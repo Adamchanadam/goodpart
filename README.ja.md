@@ -1,6 +1,6 @@
 # GoodPart
 
-### Skip to the good part. 見たいところから、すぐに。
+### Start at the good part. 見どころから、始まる。
 
 **AI が動画を最後まで見て、見どころを読者の前に並べ、ブログに置けるプレーヤーにします。**
 
@@ -8,7 +8,7 @@
 
 [![動く場面の壁、話題ごとの扉、プレーヤー](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=ja)
 
-**どの映像にも、キュレーターを。** 普通のプレーヤーが知っているのは、表紙と長さだけ。GoodPart は、中で何が起きるかを知っています。
+普通のプレーヤーが知っているのは、表紙と長さだけ。GoodPart は、中で何が起きるかを知っています。
 
 | 再生する前に | 普通の `<video>` | GoodPart |
 |---|---|---|
