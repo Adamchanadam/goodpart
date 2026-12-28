@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-28)
+
+- A question on the wall now shows a play mark and the time it plays from, instead of a "See the answer" link.
+- The demo page shows a picture for each film.
+
 ## 1.1.0 (2026-12-28)
 
 - `goodpart/astro`: a `<GoodPart film="my-film" />` component for Astro.

@@ -4,7 +4,7 @@ Tags: video, player, block, gallery, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -49,6 +49,9 @@ Anyone who can upload media. Replacing or deleting a film needs an editor, becau
 They stay in `wp-content/uploads/goodpart/`. Posts show nothing in their place until the plugin is back.
 
 == Changelog ==
+
+= 1.1.1 =
+* The question on the wall now shows the time it plays from.
 
 = 1.1.0 =
 * First version for WordPress.

@@ -3,7 +3,7 @@
  * Plugin Name:       GoodPart
  * Plugin URI:        https://adamchanadam.github.io/goodpart/
  * Description:       An AI watches the whole film and sets out its best moments. Add the film to a post with one block.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Adam Chan
@@ -17,7 +17,7 @@ namespace GoodPart;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const SLUG    = '[a-z0-9][a-z0-9-]{0,60}';                         // A staging folder starts with "_", so it can never be taken for a film.
 const FILE    = '/^[a-z0-9][a-z0-9_-]{0,60}\.(json|mp4|webp)$/i';  // The only kinds of file in a film folder. Nothing a server could run.
 
