@@ -78,4 +78,5 @@
 
 - 測試用軟件繪圖，桌面大小的畫面會慢數倍，所以動作快慢要在真裝置判斷。
 - 截圖在 `shots/`。改了版面，除了看測試結果，也要親眼看圖。
-- 沒有測試覆蓋：Safari、Firefox、真手機的流暢度、讀屏軟件實際讀出的內容。
+- 換瀏覽器測試：`GP_BROWSER=firefox python tests/run.py`，或 `webkit`；手勢測試只限 Chromium。
+- 兩個 WebKit 的陷阱：`overflow:hidden` 的層仍會被焦點捲動，要用 `clip`；畫布移走再放回會見到最後一幀，沒有內容時要設為不可見。
