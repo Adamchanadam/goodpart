@@ -55,6 +55,7 @@
 - `assets/preview.html`：製作者看的預覽頁，`build` 會放成 `out/index.html`。`assets/demo.html`：只供 `check` 測試不同網站風格。
 - `docs/GUIDE.md`、`docs/BLOGS.md`：給使用者的細節；README 只放第一眼要知道的事，新內容先想應否放在這兩處。
 - `scripts/promo.py`、`scripts/hero.py`：拍 README 用的圖和動圖。
+- `scripts/moves.py`：拍示範頁「推近，拉遠」的兩段實錄，用真手勢操作真元件。`index.html` 內的 `AT` 是每一步開始的秒數，改了劇本要一併改。
 
 ## 改動時要小心
 

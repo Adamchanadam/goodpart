@@ -54,4 +54,6 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 
 制作には Python 3.10、FFmpeg、AI コーディングツールが必要です。最初に AI が確認し、足りないものを知らせます。対象は20分までの動画ファイルで、YouTube のリンクは使えません。カメラに向かって話すだけのように、画面がほとんど変わらない動画は作りません。
 
+制作：[Adam Chan](https://github.com/Adamchanadam)｜AI 生活策展人（AI ライフ・キュレーター）。気に入ったら[コーヒーを一杯](https://ko-fi.com/adamchanadam)。
+
 <sub>[MIT](LICENSE.txt)。見本の動画：*Caminandes: Gran Dillama* © Blender Foundation、CC BY 3.0／NASA Scientific Visualization Studio／Georges Méliès、1902。[詳細](NOTICE.txt)</sub>

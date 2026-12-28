@@ -551,8 +551,8 @@ const LANG = {
   "de": ["Zurück zum Artikel", "Zurück zur Übersicht", "Film erkunden", "Abspielen {0}", "Bewegen", "Anhalten", "Antwort ansehen", "Abspielen", "Pause", "Vorige Szene", "Nächste Szene", "Stumm", "Ton an", "Vollbild", "Vollbild (F)", "Vollbild beenden", "Vollbild beenden (F)", "Wird geladen", "Film wird geladen {0} %", "Zum Starten auf Abspielen drücken", "Der Film konnte nicht geladen werden. Zurückgehen und erneut versuchen", "Bild antippen zum Abspielen oder zwei Finger spreizen", "Darüberfahren für Vorschau, klicken zum Abspielen", "Zwei Finger spreizen und eintauchen", "Antippen, um es zu beleben", "Filmposition, nach links oder rechts ziehen", "Zeitleiste, nach links oder rechts ziehen", "Höhepunkte", "Höhepunkte {0}", "Diese Website kann lange Filme nicht abspielen", "ab {0} abspielen", "Video: {0}", "Tempo {0}×, drücken zum Ändern"],
 };
 const code = l => l.toLowerCase().replace(/^zh-(cn|sg|my)$/, 'zh-hans').replace(/^zh(-(tw|hk|mo))?$/, 'zh-hant');
-class GoodPart extends HTMLElement {
-  static version = '1.0.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
+class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器上被 import 時不出錯
+  static version = '1.1.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
   // 語言：跟隨網頁；網頁沒有標明，便跟隨影片的文字；都沒有便用英文
   get tongue() { return code(this.closest('[lang]')?.lang || this.d?.lang || 'en'); }
   pair(a, b) { return a + (/^(zh|ja)/.test(this.tongue) ? '，' : ', ') + b; }
@@ -1201,4 +1201,4 @@ class GoodPart extends HTMLElement {
     this.hear(document, 'pointerup', () => { if (this.mode === 'locked') { this.mode = 'idle'; this.wake(); } }, { once: true });
   }
 }
-if (!customElements.get('good-part')) customElements.define('good-part', GoodPart);
+if (globalThis.customElements && !customElements.get('good-part')) customElements.define('good-part', GoodPart);

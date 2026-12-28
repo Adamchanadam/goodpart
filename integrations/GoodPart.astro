@@ -1,0 +1,17 @@
+---
+// <GoodPart film="my-film" /> shows public/goodpart/my-film/
+interface Props {
+  /** Name of the film's folder */
+  film: string;
+  /** Where the film folders are. Default: goodpart/ under the site's base path */
+  base?: string;
+  /** Text of the link that readers get if the component cannot run */
+  title?: string;
+  panels?: number;
+  theme?: 'gallery' | 'cinema' | 'soft';
+  lang?: string;
+}
+const { film, base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/goodpart`, title = 'Watch the film', panels, theme, lang } = Astro.props;
+---
+<good-part src={`${base}/${film}/film.json`} panels={panels} theme={theme} lang={lang}><a href={`${base}/${film}/full.mp4`}>{title}</a></good-part>
+<script>import 'goodpart';</script>

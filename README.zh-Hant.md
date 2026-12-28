@@ -54,4 +54,6 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 
 製作影片需要 Python 3.10、FFmpeg 和一個 AI 編程工具；AI 會先檢查，欠甚麼便告訴你怎樣裝。只收 20 分鐘以內的影片檔，不收 YouTube 連結。畫面由頭到尾差不多的影片，例如一個人對鏡頭說話，不會製作。
 
+由 [Adam Chan](https://github.com/Adamchanadam)｜AI 生活策展人 製作。覺得有用，可以[請我喝杯咖啡](https://ko-fi.com/adamchanadam)。
+
 <sub>[MIT](LICENSE.txt)。示範影片：*Caminandes: Gran Dillama* © Blender Foundation，CC BY 3.0；NASA Scientific Visualization Studio；Georges Méliès，1902。[詳情](NOTICE.txt)</sub>

@@ -54,4 +54,6 @@ About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.
 
 You need Python 3.10, FFmpeg and an AI coding tool to make a film folder; the AI checks and tells you what to install. It takes video files up to 20 minutes, not YouTube links. Films that never change picture, such as one person talking to camera, are refused.
 
+Made by [Adam Chan](https://github.com/Adamchanadam), AI life curator. If GoodPart helps you, [buy me a coffee](https://ko-fi.com/adamchanadam).
+
 <sub>[MIT](LICENSE.txt). Sample films: *Caminandes: Gran Dillama* © Blender Foundation, CC BY 3.0; NASA's Scientific Visualization Studio; Georges Méliès, 1902. [Details](NOTICE.txt)</sub>

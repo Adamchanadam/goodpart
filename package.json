@@ -1,19 +1,57 @@
 {
   "name": "goodpart",
-  "version": "1.0.0",
-  "description": "Skip to the good part. A web component that shows what a video is about before you press play.",
-  "private": true,
+  "version": "1.1.0",
+  "description": "An AI finds the moments worth seeing in your video. GoodPart turns them into a player for your blog: moving scenes, a door for each topic, and a start where you choose.",
+  "keywords": [
+    "video",
+    "video-player",
+    "player",
+    "web-component",
+    "custom-element",
+    "storyboard",
+    "chapters",
+    "blog",
+    "ai",
+    "astro",
+    "withastro",
+    "astro-component",
+    "media",
+    "eleventy",
+    "eleventy-plugin"
+  ],
+  "homepage": "https://adamchanadam.github.io/goodpart/",
+  "bugs": {
+    "url": "https://github.com/Adamchanadam/goodpart/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adamchanadam/goodpart.git"
+  },
   "license": "MIT",
+  "author": "Adam Chan",
   "type": "module",
   "main": "dist/good-part.js",
   "types": "dist/good-part.d.ts",
+  "unpkg": "dist/good-part.min.js",
+  "jsdelivr": "dist/good-part.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/good-part.d.ts",
+      "default": "./dist/good-part.js"
+    },
+    "./astro": "./integrations/GoodPart.astro",
+    "./eleventy": "./integrations/eleventy.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist",
-    "README.md",
+    "integrations",
     "CHANGELOG.md",
     "LICENSE.txt",
     "NOTICE.txt"
   ],
+  "sideEffects": true,
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "npx --yes serve .",
@@ -23,19 +61,5 @@
   "devDependencies": {
     "terser": "^5.36.0"
   },
-  "keywords": [
-    "video",
-    "video-player",
-    "web-component",
-    "custom-element",
-    "storyboard",
-    "chapters",
-    "article"
-  ],
-  "sideEffects": true,
-  "homepage": "https://adamchanadam.github.io/goodpart/",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Adamchanadam/goodpart.git"
-  }
+  "funding": "https://ko-fi.com/adamchanadam"
 }
