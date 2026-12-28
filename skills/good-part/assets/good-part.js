@@ -36,11 +36,11 @@ button:focus-visible{outline:2px solid var(--gp-accent);outline-offset:3px}
 .row .main{padding:0 20px;background:var(--gp-accent);border-radius:var(--gp-button-radius)}
 .row .main span{color:var(--gp-on-accent)}
 .credit{display:inline-block;padding:8px 0;font-size:13px;line-height:1.5;color:inherit;opacity:.76;text-underline-offset:.3em}.sheet{overflow:clip}.wall{touch-action:pan-y;transform-origin:0 0}
-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:#fff;font:500 14px/1.4 system-ui,sans-serif;touch-action:none}
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:clip;color:#fff;font:500 14px/1.4 system-ui,sans-serif;touch-action:none}
 dialog::backdrop{background:none}
 .veil{position:absolute;inset:0;background:#000}
 .slit{position:absolute;left:0;right:0;background:#000}
-.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.glow:not(.lit){visibility:hidden}
 .glow{z-index:5}.fx[popover]{position:fixed;margin:0;padding:0;border:0;max-width:none;max-height:none;background:none;overflow:hidden}
 .wall.shaking :is(.cell,.text){transition:none;will-change:transform,opacity}
 .off{display:none}
@@ -261,6 +261,9 @@ class Glow {
     c.width = c.height = 2; g.drawArrays(g.TRIANGLES, 0, 3);   // 先跑一次，第一次按下去才不會頓
   }
   leaf() { const g = this.g, t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v); return t; }
+  // 沒有光效時畫布一律不可見：WebKit 會保留最後一幀，畫布移到別處再放回來便會見到舊畫面
+  get lit() { return this.canvas.classList.contains('lit'); }
+  set lit(on) { this.canvas.classList.toggle('lit', on); }
   clear() { if (this.lit) { const g = this.g; g.disable(g.SCISSOR_TEST); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); this.lit = false; } }
   // u：0 是原來的格，1 是播放畫面。先化成光點，光帶再由手指那邊掃到另一邊
   draw(u, r, A, radius, src, finger, pace, rich) {

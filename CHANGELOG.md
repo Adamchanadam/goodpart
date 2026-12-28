@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-28)
+
+- `goodpart/astro`: a `<GoodPart film="my-film" />` component for Astro.
+- `goodpart/eleventy`: a `{% goodpart "my-film" %}` shortcode for Eleventy.
+- Importing the component on a server no longer fails.
+- Safari: browsing the film now fills the whole screen, and light effects no longer stay behind on slow phones.
+
 ## 1.0.0 (2026-12-28)
 
 First version.

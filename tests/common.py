@@ -8,6 +8,7 @@ Q = "document.querySelector('good-part')"
 STATE = f"(()=>{{const f={Q},s=f.space;return {{layer:f.layer,p:+(f.p||0).toFixed(2),door:s?.cur,at:s?.at0,focus:s?.focus,over:s?.over,paused:f.v.paused,muted:f.v.muted,t:+f.v.currentTime.toFixed(1)}}}})()"
 CHROME = ('/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 results = []
+NAME = os.environ.get('GP_BROWSER', 'chromium')      # chromium、firefox 或 webkit；手勢測試只限 chromium
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     csp = None
@@ -31,11 +32,12 @@ def serve(folder, csp=None):
     threading.Thread(target=h.serve_forever, daemon=True).start(); return f'http://127.0.0.1:{h.server_port}'
 
 def browser(pw):
+    if NAME != 'chromium': return getattr(pw, NAME).launch(**(dict(firefox_user_prefs={'media.autoplay.default': 0, 'webgl.force-enabled': True}) if NAME == 'firefox' else {}))
     args = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']; exe = next((x for x in CHROME if os.path.exists(x)), None)
     return pw.chromium.launch(executable_path=exe, args=args) if exe else pw.chromium.launch(args=args)
 
 def visit(b, url, w, h, touch, bad):
-    c = b.new_context(viewport=dict(width=w, height=h), has_touch=touch, is_mobile=touch); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page()
+    c = b.new_context(viewport=dict(width=w, height=h), has_touch=touch, **({} if NAME == 'firefox' else dict(is_mobile=touch))); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page()
     g.on('pageerror', lambda e: bad.append(str(e)[:300])); g.on('console', lambda m: m.type == 'error' and 'favicon' not in m.text and '404' not in m.text and bad.append(m.text[:300]))
     g.goto(url); until(g, f'{Q}?.wall'); g.evaluate(f'{Q}.scrollIntoView()'); until(g, f'!{Q}.arriving&&{Q}.v.readyState>1&&{Q}.mapImg?.complete'); g.wait_for_timeout(500); return c, g
 
