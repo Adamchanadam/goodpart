@@ -50,7 +50,7 @@ footer{margin:104px 0 0;padding:22px 0 56px;border-top:1px solid color-mix(in sr
 <div class="films" id="films" role="group"></div>
 <details class="try" id="try"><summary data-t="fit"></summary>
 <div class="fit">
-<label><span data-t="scenes"></span><output id="numV"></output><input type="range" id="num" min="4"></label>
+<label><span data-t="scenes"></span><output id="numV"></output><input type="range" id="num" min="1"></label>
 <label class="wide"><span data-t="width"></span><output id="wideV"></output><input type="range" id="wide" min="320" step="20"></label>
 <label><span data-t="page"></span><select id="looks"></select></label>
 <label><span data-t="player"></span><select id="theme"></select></label>
@@ -95,7 +95,7 @@ const THEMES=['','gallery','cinema','soft'],fill=(box,keys,names,now)=>box.repla
 const LINE=$('ask').textContent;
 function code(){const n=$('num'),w=$('wide'),top=film[3],room=Math.floor($('stage').parentNode.clientWidth/20)*20,c=Math.min(count,top);n.max=top;n.value=c;$('numV').textContent=c;w.max=room;w.value=wide||room;$('wideV').textContent=wide?wide+' px':W[lang].full;$('stage').style.maxWidth=wide?wide+'px':'';
  $('tag').textContent='<script type="module" src="https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js"><\/script>\n<good-part src="/goodpart/my-film/film.json"'+(c<top?` panels="${c}"`:'')+(theme?` theme="${theme}"`:'')+(wide?` style="max-width:${wide}px"`:'')+'><a href="/goodpart/my-film/full.mp4">Watch the film</a></good-part>';
- const say=[c<top&&`show ${c} scenes`,theme&&`use the ${theme} look`,wide&&`keep it ${wide} px wide`].filter(Boolean),t=say.join(', ').replace(/, ([^,]*)$/,' and $1');const about=$('know').value.trim().replace(/\s+/g,' ');$('ask').textContent=LINE+(about?'\nAbout the film: '+about:'')+(t?'\n'+t[0].toUpperCase()+t.slice(1)+'.':'')}
+ const say=[c<top&&`show ${c} scene${c>1?'s':''}`,theme&&`use the ${theme} look`,wide&&`keep it ${wide} px wide`].filter(Boolean),t=say.join(', ').replace(/, ([^,]*)$/,' and $1');const about=$('know').value.trim().replace(/\s+/g,' ');$('ask').textContent=LINE+(about?'\nAbout the film: '+about:'')+(t?'\n'+t[0].toUpperCase()+t.slice(1)+'.':'')}
 const player=()=>document.querySelector('good-part'),dress=()=>{const g=player();theme?g.setAttribute('theme',theme):g.removeAttribute('theme');g.setAttribute('panels',Math.min(count,film[3]))};
 $('num').oninput=e=>{count=+e.target.value>=film[3]?99:+e.target.value;code();dress()};$('know').oninput=code;$('wide').oninput=e=>{wide=+e.target.value>=+e.target.max?0:+e.target.value;code()};
 $('looks').onchange=e=>{look=e.target.value;root.dataset.look=look;code();requestAnimationFrame(dress)};$('theme').onchange=e=>{theme=e.target.value;code();dress()};addEventListener('resize',code);

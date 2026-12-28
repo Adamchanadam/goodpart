@@ -42,7 +42,7 @@
 		if ( mine ) return h( 'div', props,
 			h( BlockControls, null, h( ToolbarGroup, null, h( ToolbarButton, { onClick: () => setAttributes( { film: '' } ) }, __( 'Change film', 'goodpart' ) ) ) ),
 			h( InspectorControls, null, h( PanelBody, { title: mine.title }, 
-				h( RangeControl, { label: __( 'Scenes', 'goodpart' ), value: Math.min( panels || mine.panels, mine.panels ), min: 4, max: mine.panels, onChange: ( n ) => setAttributes( { panels: n >= mine.panels ? undefined : n } ), __next40pxDefaultSize: true, __nextHasNoMarginBottom: true } ),
+				h( RangeControl, { label: __( 'Scenes', 'goodpart' ), value: Math.min( panels || mine.panels, mine.panels ), min: 1, max: mine.panels, onChange: ( n ) => setAttributes( { panels: n >= mine.panels ? undefined : n } ), __next40pxDefaultSize: true, __nextHasNoMarginBottom: true } ),
 				h( SelectControl, { label: __( 'Look', 'goodpart' ), value: theme, options: [ [ '', __( 'Matches your site', 'goodpart' ) ], [ 'gallery', __( 'Gallery', 'goodpart' ) ], [ 'cinema', __( 'Cinema', 'goodpart' ) ], [ 'soft', __( 'Soft', 'goodpart' ) ] ].map( ( [ value, label ] ) => ( { value, label } ) ), onChange: ( v ) => setAttributes( { theme: v } ), __next40pxDefaultSize: true, __nextHasNoMarginBottom: true } ),
 				h( 'p', { style: { margin: '12px 0' } }, __( 'Open the preview to try it.', 'goodpart' ) ), h( Button, { variant: 'secondary', isDestructive: true, onClick: drop }, __( 'Delete from this site', 'goodpart' ) ) ) ),
 			error && h( Notice, { status: 'error', isDismissible: false }, error ),

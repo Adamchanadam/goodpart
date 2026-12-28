@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-28)
+
+- Show one, two or three scenes: `panels="1"`. With one, it looks and plays like an ordinary video player, from the beginning, and readers can still browse the whole film. Films already made need no change.
+
 ## 1.2.0 (2026-12-28)
 
 - The demo page lets you change the number of scenes, the width and the look. The code and the sentence for your AI follow.

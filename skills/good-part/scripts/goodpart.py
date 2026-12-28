@@ -18,7 +18,7 @@ except ImportError: np = None                # 未裝套件時，doctor 仍要�
 
 ROOT = Path(__file__).resolve().parent.parent
 DOOR = .8                                    # 門的闊高比
-MIN_PANELS, MAX_PANELS = 4, 12   # 網站可選顯示多少格
+MIN_PANELS, MAX_PANELS = 4, 12   # 預先排好 4 格至全部；1 至 3 格由元件自己排（few()），所以不用寫進 film.json
 SEE = .82                         # 每格重點範圍至少要看得見的比例
 MAX_SECONDS = 1200         # 上限 20 分鐘
 LONG = 300                 # 超過 5 分鐘便是長片：要分章，縮圖和菲林帶分頁，正片要由支援分段讀取的伺服器提供
@@ -603,7 +603,7 @@ def check(a):
             for L in langs:
                 if L != langs[0]: g.evaluate(f'(lang={json.dumps(L)},show())')
                 g.wait_for_function(f'!!{Q}?.wall', timeout=60000); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_function(f'!{Q}.arriving&&{Q}.v.readyState>1&&{Q}.mapImg?.complete!==false', timeout=60000)
-                for n in range(len(q['panels']), MIN_PANELS - 1, -1):
+                for n in range(len(q['panels']), 0, -1):
                     g.evaluate(f"{Q}.setAttribute('panels',{n})"); g.wait_for_timeout(60); x = g.evaluate(FIT); at = f'{where}, {L}, {n} panels'
                     ok(x['over'] <= 0, f'{at}: the page scrolls sideways'); ok(x['text'] <= 1, f'{at}: a text does not fit'); ok(x['see'] >= SEE - .03, f'{at}: panel {x["at"]} shows only {x["see"]:.0%} of its focus')
                 g.evaluate(f"{Q}.removeAttribute('panels')"); g.wait_for_timeout(200)
@@ -681,7 +681,7 @@ def check_all(a):                            # 開發元件時用：約 7 分鐘
         for W in (360, 390, 768, 1200):
             g = b.new_page(viewport=dict(width=W, height=860)); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(plain); g.wait_for_function(f'{Q}?.shown?.length'); g.wait_for_timeout(300)
             cases = [(f'網站「{x}」自動融合', dict(site=x, theme='', panels=N), f'{W}-{x}') for x in ('magazine', 'tech', 'business', 'living')]
-            if W in (390, 1200): cases += [(f'主題 {x}', dict(site='magazine', theme=x, panels=N), f'{W}-{x}') for x in ('gallery', 'cinema', 'soft')] + [(f'顯示 {k} 格', dict(site='business', theme='', panels=k), f'{W}-n{k}') for k in range(MIN_PANELS, N)]
+            if W in (390, 1200): cases += [(f'主題 {x}', dict(site='magazine', theme=x, panels=N), f'{W}-{x}') for x in ('gallery', 'cinema', 'soft')] + [(f'顯示 {k} 格', dict(site='business', theme='', panels=k), f'{W}-n{k}') for k in range(1, N)]
             for name, state, shot in cases:
                 g.evaluate('s=>demo.set(s)', state); g.wait_for_timeout(260); r = g.evaluate(LOOK); nm = f'{W}px {name}'
                 ok(f'{nm}：版面沒有溢出', r['over'] <= 0 and r['text'] <= 1, r); ok(f'{nm}：重點看得見', r['vis'] >= SEE - .03, f"第 {r['at']} 格 {r['vis']:.0%}"); ok(f'{nm}：文字對比達 4.5', r['con'] >= 4.5, f"{r['con']:.1f}"); ok(f'{nm}：格數正確', r['n'] == state['panels'], r['n'])
@@ -773,7 +773,7 @@ x = c.add_parser('preview', help='show finished films on this computer'); x.add_
 x = c.add_parser('analyze', help='measure a video and make overview pictures'); x.add_argument('video'); x.add_argument('work'); x.add_argument('--no-speech', action='store_true', help=argparse.SUPPRESS); x.set_defaults(f=analyze)   # --no-speech 已沒有作用：程式不再聽寫聲音。保留只為舊指示仍然寫着它時不會出錯
 x = c.add_parser('build', help='make the film folder from story.json'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--max-mb', type=float, help='largest size of the film file, for hosts with a limit'); x.set_defaults(f=build)
 x = c.add_parser('words', help='change only the words of a finished film'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.set_defaults(f=rewords)
-x = c.add_parser('embed', help='put a finished film in a page or post'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int, help='how many scenes to show, from 4'); x.add_argument('--theme', choices=('gallery', 'cinema', 'soft'), help='a look of its own; without it the player matches the page'); x.add_argument('--width', type=int, help='largest width in pixels'); x.add_argument('--public', help='for a blog system: its folder of static files, such as public or static'); x.add_argument('--base', default='', help='with --public: the path the site lives under, such as /blog'); x.set_defaults(f=embed)
+x = c.add_parser('embed', help='put a finished film in a page or post'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int, help='how many scenes to show, from 1'); x.add_argument('--theme', choices=('gallery', 'cinema', 'soft'), help='a look of its own; without it the player matches the page'); x.add_argument('--width', type=int, help='largest width in pixels'); x.add_argument('--public', help='for a blog system: its folder of static files, such as public or static'); x.add_argument('--base', default='', help='with --public: the path the site lives under, such as /blog'); x.set_defaults(f=embed)
 x = c.add_parser('update', help='put the newest player in a site\'s goodpart folder'); x.add_argument('folder'); x.set_defaults(f=update)
 x = c.add_parser('check', help='test one film in a real browser'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--shots'); x.add_argument('--full', action='store_true', help='for work on the component itself: every step in a real browser, about 7 minutes'); x.set_defaults(f=check)
 if __name__ == '__main__':

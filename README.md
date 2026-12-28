@@ -42,7 +42,7 @@ Making more than one? Run `npx skills add Adamchanadam/goodpart` once. From then
 ## Why you will like it
 
 - **The AI does the editing.** It picks the scenes, names the topics and writes every line. You change what you want.
-- **It looks like your blog.** Font, colours, corners and dark mode come from your page. Any width, 4 scenes or 12. [Try it in your layout](https://adamchanadam.github.io/goodpart/?lang=en).
+- **It looks like your blog.** Font, colours, corners and dark mode come from your page. Any width, 12 scenes or 1. With one, it looks like an ordinary player. [Try it in your layout](https://adamchanadam.github.io/goodpart/?lang=en).
 - **It feels right on a phone.** Tap, pinch, swipe or push. On a computer: hover, wheel and keys.
 - **Long films get shorter.** Up to 20 minutes, with chapters. The 12:51 film in the demo has a highlights button that plays 3:51.
 - **It speaks your reader's language.** Buttons in 8 languages, and one film can carry its story in several.

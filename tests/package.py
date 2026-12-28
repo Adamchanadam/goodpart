@@ -32,6 +32,12 @@ with sync_playwright() as pw:
     for first in ('old', 'new'):
         bad2 = []; g = b.new_page(); g.on('pageerror', lambda e: bad2.append(str(e)[:200])); g.route('**/player-old.js', lambda r: r.fulfill(body=was, content_type='text/javascript')); g.goto(url + 'basic.html') if first == 'new' else (g.route('**/good-part*.js', lambda r: r.fulfill(body=was, content_type='text/javascript')), g.goto(url + 'basic.html')); until(g, f'{Q}?.wall'); g.unroute('**/good-part*.js') if first == 'old' else None
         g.evaluate("src=>import(src)", '/player-old.js' if first == 'new' else '/dist/good-part.min.js?again'); g.wait_for_timeout(500); g.locator('good-part .cell').nth(1).click(); g.wait_for_timeout(1500); ok(f'同一頁有兩個版本（先載入{"舊" if first == "old" else "新"}的）', g.evaluate(STATE)['layer'] == 'play' and not bad2, bad2); g.close()
+    # 1 至 3 格：由元件自己排，舊影片資料也適用；只有 1 格時像普通播放器，由頭播放
+    for w in (390, 1000):
+        c = b.new_context(viewport=dict(width=w, height=800)); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); bad3 = []; g.on('pageerror', lambda e: bad3.append(str(e)[:200])); g.route('**/film.json', lambda r: r.fulfill(json=old)); g.goto(url + 'basic.html'); until(g, f'{Q}?.wall'); g.evaluate(f'{Q}.scrollIntoView()'); until(g, f'!{Q}.arriving'); g.wait_for_timeout(700)
+        for n in (3, 2, 1):
+            g.evaluate(f"{Q}.setAttribute('panels',{n})"); g.wait_for_timeout(400); r = g.evaluate(f"(()=>{{const f={Q},B=f.shown.map(i=>f.cells[i].getBoundingClientRect()),W=f.wall.getBoundingClientRect(),big=Math.max(...B.map(b=>b.width*b.height));return [f.shown.length,f.shown.includes(3),big>=B[f.shown.indexOf(3)].width*B[f.shown.indexOf(3)].height-1,f.texts.every(t=>t.hidden),Math.abs(Math.max(...B.map(b=>b.right))-W.right)<2,B.every(b=>b.height>60)]}})()"); ok(f'{w}px 顯示 {n} 格', r == [n, True, True, True, True, True], r)
+        t = g.evaluate(f'[{Q}.why.textContent,{Q}.d.title]'); g.evaluate(f'{Q}.scrollIntoView()'); g.locator('good-part .cell:visible').click(); g.wait_for_timeout(1800); s = g.evaluate(STATE); ok(f'{w}px 只有 1 格：配片名，由頭播放', t[0] == t[1] and s['layer'] == 'play' and s['t'] < 4 and not bad3, [t, s, bad3]); g.keyboard.press('Escape'); g.wait_for_timeout(1400); g.locator('good-part .row button').first.click(); g.wait_for_timeout(1800); ok(f'{w}px 只有 1 格：仍可瀏覽全片', g.evaluate(STATE)['layer'] == 'browse'); c.close()
     # 長片放在不支援分段讀取的伺服器：不下載整條，並講清楚原因
     import http.server
     class Plain(http.server.SimpleHTTPRequestHandler):

@@ -42,7 +42,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 ## 特色
 
 - **AI 做剪辑。** 挑场面、定主题、写每一句，你只改想改的。
-- **像你的博客。** 字体、颜色、圆角和深色模式都跟随网页。宽窄都可以，4 格至 12 格随你选。[放进你的版面试试](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)。
+- **像你的博客。** 字体、颜色、圆角和深色模式都跟随网页。宽窄都可以，1 格至 12 格随你选；只要 1 格，就像普通播放器。[放进你的版面试试](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)。
 - **手机顺手。** 点、捏、滑、推；电脑用鼠标、滚轮和键盘。
 - **长片变短。** 最长 20 分钟，自动分章。示范页那条 12:51 的视频，按“看重点”只需 3:51。
 - **说读者的语言。** 按钮有 8 种语言，同一条视频可以有几种语言的说明。

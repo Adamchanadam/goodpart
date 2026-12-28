@@ -36,11 +36,13 @@ All optional. Try them on the preview page of your film, or on the [demo](https:
 
 | Attribute | Values | Default |
 |---|---|---|
-| `panels` | 4 up to the film's total | all |
+| `panels` | 1 up to the film's total | all |
 | `theme` | `gallery`, `cinema`, `soft` | matches your page |
 | `lang` | a language code | the page's language, then the film's |
 
 The wall fills the column it is in and arranges its scenes again when the width changes. To make it narrower, add `style="max-width:600px"`.
+
+With `panels="1"` it looks like an ordinary player: one moving picture, and a click plays from the beginning. Readers can still browse the whole film. It suits a sidebar, a list of posts or the top of a page.
 
 To adjust the look by hand, set any of `--gp-accent`, `--gp-radius`, `--gp-gap`, `--gp-font` in your CSS.
 

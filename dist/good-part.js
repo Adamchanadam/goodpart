@@ -555,7 +555,7 @@ const LANG = {
 };
 const code = l => l.toLowerCase().replace(/^zh-(cn|sg|my)$/, 'zh-hans').replace(/^zh(-(tw|hk|mo))?$/, 'zh-hant');
 class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器上被 import 時不出錯
-  static version = '1.2.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
+  static version = '1.3.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
   // 語言：跟隨網頁；網頁沒有標明，便跟隨影片的文字；都沒有便用英文
   get tongue() { return code(this.closest('[lang]')?.lang || this.d?.lang || 'en'); }
   pair(a, b) { return a + (/^(zh|ja)/.test(this.tongue) ? '，' : ', ') + b; }
@@ -571,13 +571,13 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
   get currentTime() { return this.v?.currentTime || 0; }
   go(layer, at) {
     if (!this.wall || layer === this.layer && at == null) return; if (layer === 'browse') return this.mode === 'open' ? this.goal === 1 && this.map && this.up() : this.explore();
-    if (layer === 'play') { if (this.mode === 'open' && this.goal === 1) return at != null && this.seek(at); if (this.mode === 'open') { this.map.play(at == null ? this.map.focus : this.map.at(at)); if (at != null) { if (this.v.readyState) { this.target = null; this.seek(at); } else this.target = at; } return; } let i = this.shown[0]; if (at != null) for (const k of this.shown) if (at >= this.d.panels[k].t - .05) i = k; return this.open(i, at); }
+    if (layer === 'play') { if (this.mode === 'open' && this.goal === 1) return at != null && this.seek(at); if (this.mode === 'open') { this.map.play(at == null ? this.map.focus : this.map.at(at)); if (at != null) { if (this.v.readyState) { this.target = null; this.seek(at); } else this.target = at; } return; } let i = this.shown[0]; if (at != null) for (const k of this.shown) if (at >= this.d.panels[k].t - .05) i = k; return this.open(i, at ?? this.top); }
     if (this.map) this.map.direct = true; this.close();
   }
   say(name, detail = {}) { this.dispatchEvent(new CustomEvent('gp-' + name, { bubbles: true, composed: true, detail: { layer: this.layer, time: this.currentTime, title: this.d?.title, ...detail } })); }
   hear(n, type, fn, o) { n.addEventListener(type, fn, { ...(o === true ? { capture: true } : o), signal: this.life.signal }); }
   disconnectedCallback() {                   // 單頁網站會移走元件：確定不是搬位置，才清走所有監聽、影片和計時
-    setTimeout(() => { if (this.isConnected || !this.wall) return; this.arrived?.(); this.lesson?.(); this.halt(); cancelAnimationFrame(this.raf); this.life.abort(); this.eyes.forEach(o => o.disconnect()); if (this.box.open) this.box.close(); for (const v of [this.v, ...this.peeks]) { v.pause(); v.removeAttribute('src'); v.load(); } this.clips.forEach(u => u && URL.revokeObjectURL(u)); this.shadowRoot.replaceChildren(); for (const k of ['wall', 'space', 'map', 'lamp', 'begun', 'filming', 'whole', 'glow', 'stripImg', 'mapImg', 'foldImg', 'taught', 'timeMap', 'pointed', 'sheets', 'cutsOf', 'rolled', 'unroll', 'brief', 'grip', 'arriving', 'arrived', 'pinched', 'mum']) this[k] = undefined; });
+    setTimeout(() => { if (this.isConnected || !this.wall) return; this.arrived?.(); this.lesson?.(); this.halt(); cancelAnimationFrame(this.raf); this.life.abort(); this.eyes.forEach(o => o.disconnect()); if (this.box.open) this.box.close(); for (const v of [this.v, ...this.peeks]) { v.pause(); v.removeAttribute('src'); v.load(); } this.clips.forEach(u => u && URL.revokeObjectURL(u)); this.shadowRoot.replaceChildren(); for (const k of ['wall', 'space', 'map', 'lamp', 'begun', 'filming', 'whole', 'glow', 'stripImg', 'mapImg', 'foldImg', 'taught', 'timeMap', 'pointed', 'sheets', 'cutsOf', 'rolled', 'unroll', 'brief', 'grip', 'arriving', 'arrived', 'pinched', 'mum', 'alone']) this[k] = undefined; });
   }
   static observedAttributes = ['panels', 'theme', 'motion'];
   get light() { if (this.d.map && SPACES.includes(this.motion)) return null; if (this.lamp === undefined) this.lamp = Light.make(); return this.lamp; }
@@ -620,7 +620,7 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
       const c = el('button', 'cell'), img = el('img');
       c.setAttribute('aria-label', this.pair(p.note, this.t('由 {0} 播放', mmss(p.t))));
       img.src = this.href(p.still); img.alt = '';
-      c.append(img, el('i')); c.onclick = () => { if (!this.pinched) this.open(i); }; this.press(c, i); return c;
+      c.append(img, el('i')); c.onclick = () => { if (!this.pinched) this.open(i, this.top); }; this.press(c, i); return c;
     });
     this.texts = d.texts.map(x => {
       const t = el('button', x.ask ? 'text ask' : 'text'); t.append(el('span', '', x.ask || x.say)); if (x.ask) { const at = mmss(d.panels[x.to - 1].t), go = el('span', '', at); go.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON.play}"/></svg>`); t.append(go); t.setAttribute('aria-label', x.ask + ' ' + this.t('由 {0} 播放', at)); }   // 寫時間，不寫「看答案」：在有廣告的網頁，問題加連結會被當成廣告
@@ -684,9 +684,10 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
   layout() {
     const W = this.wall.clientWidth, gap = this.probe.offsetWidth, counts = Object.keys(this.d.layouts).map(Number);
     if (!W) return;
-    const want = parseInt(this.getAttribute('panels')) || Infinity, n = Math.min(Math.max(want, counts[0]), counts[counts.length - 1]);
-    const rows = this.d.layouts[n][this.clientWidth >= WIDE ? 'wide' : 'narrow'], on = rows.flatMap(r => r.items.filter(i => i[0] === 'p').map(i => i[1]));
-    if (this.tail || this.wall.classList.contains('shaking')) this.calmDown(); this.shown = on; this.cells.forEach((c, i) => { c.hidden = !on.includes(i); });
+    const want = Math.max(1, parseInt(this.getAttribute('panels')) || Infinity), n = Math.min(Math.max(want, counts[0]), counts[counts.length - 1]), wide = this.clientWidth >= WIDE;
+    const rows = want < counts[0] ? this.few(want, wide) : this.d.layouts[n][wide ? 'wide' : 'narrow'], on = rows.flatMap(r => r.items.filter(i => i[0] === 'p').map(i => i[1]));
+    if (this.tail || this.wall.classList.contains('shaking')) this.calmDown(); this.shown = on; this.cells.forEach((c, i) => { c.hidden = !on.includes(i); }); this.texts.forEach(t => { t.hidden = want < counts[0]; });
+    if (this.alone !== (on.length === 1)) { this.alone = on.length === 1; this.why.textContent = this.alone ? this.d.title : ''; on.forEach(i => this.cells[i].setAttribute('aria-label', this.pair(this.d.panels[i].note, this.alone ? this.mainText.textContent : this.t('由 {0} 播放', mmss(this.d.panels[i].t))))); }
     let y = 0;
     for (const row of rows) {
       const inner = W - gap * (row.items.length - 1), h = Math.round(row.h * W); let x = 0;
@@ -700,6 +701,18 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
     }
     this.wall.style.height = y - gap + 'px';
   }
+  // 1 至 3 格：由最少格數的排版推算，所以任何影片資料都適用，舊的也不用重做。主角是佔位最大的一格；文字格收起
+  few(n, wide) {
+    const { layouts, panels, video, safe } = this.d, L = layouts[Math.min(...Object.keys(layouts))], big = {}, A = video.w * safe[2] / (video.h * safe[3]);
+    for (const m of ['wide', 'narrow']) for (const r of L[m]) for (const [k, i, share] of r.items) if (k === 'p') big[i] = (big[i] || 0) + r.h * share;
+    const all = Object.keys(big).map(Number).sort((a, b) => a - b), k = all.reduce((a, i, j) => big[i] > big[all[a]] ? j : a, 0), hero = all[k], rest = k < all.length / 2 ? all.slice(k + 1) : all.slice(0, k);   // 其餘的取自同一邊：主角便在最前或最後，可以獨佔一行
+    const on = [hero, ...(n < 2 ? [] : n < 3 ? [k ? all[0] : all.at(-1)] : [rest[0], rest.at(-1)])].sort((a, b) => a - b);
+    const row = set => { const r = set.map(i => { const [, , w, h] = panels[i].focus; return Math.min(1.9, Math.max(.7, w * video.w / (h * video.h))); }), at = set.indexOf(hero); if (at >= 0) r[at] = 1.2 * Math.max(...r); const sum = r.reduce((a, b) => a + b); return { h: 1 / sum, items: set.map((i, j) => ['p', i, r[j] / sum]) }; };
+    const full = i => ({ h: Math.min(1.25, 1 / Math.min(2.1, A)), items: [['p', i, 1]] });
+    if (n === 1) return [full(hero)]; if (wide) return [row(on)];
+    const others = on.filter(i => i !== hero), pair = n === 2 ? full(others[0]) : row(others); return hero < others[0] ? [full(hero), pair] : [pair, full(hero)];
+  }
+  get top() { return this.alone ? 0 : undefined; }     // 只有一格時像普通播放器：由頭播放
   crop(i, w, h) {
     const [l, t, vw, vh, V] = this.frame(i, w, h);
     for (const n of [this.cells[i].children[0], this.on(i)]) if (n) Object.assign(n.style, { width: V + 'px', left: -l * V + 'px', top: -t * V * this.d.video.h / this.d.video.w + 'px' });
@@ -716,7 +729,7 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
   async load() {
     if (this.begun) return; this.begun = true;
     const [a, b, ...rest] = this.shown;
-    await this.peek(a, 'high'); await this.peek(b); this.fetchFilm();
+    await this.peek(a, 'high'); if (b != null) await this.peek(b); this.fetchFilm();
     if (this.d.strip.src) { this.stripImg = new Image(); this.stripImg.src = this.href(this.d.strip.src); } if (this.d.map) { this.mapImg = new Image(); this.mapImg.crossOrigin = 'anonymous'; this.mapImg.src = this.href(this.d.map.small?.src || this.d.map.src); } if (this.d.fold) { this.foldImg = new Image(); this.foldImg.src = this.href(this.d.fold); }
     for (const i of rest) await this.peek(i);
   }
@@ -800,7 +813,7 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
     const [l, t, vw] = this.frame(i, C.width, C.height), V = C.width / vw, sx = B.left + S.offsetLeft, sy = B.top + S.offsetTop, sw = S.offsetWidth, sh = S.offsetHeight, Pw = Math.min(sw, sh * A), k = V / Pw;
     const fx = C.left + C.width / 2, fy = C.top + C.height / 2, reach = Math.hypot(innerWidth, innerHeight) * .62, far = b => clamp(Math.hypot(b.left + b.width / 2 - fx, b.top + b.height / 2 - fy) / reach), round = parseFloat(getComputedStyle(this.cells[i]).borderTopLeftRadius) || 0;
     this.eye = { i, c, C, k, x0: C.left - l * V, y0: C.top - t * V / A, x1: sx + (sw - Pw) / 2, y1: sy + (sh - Pw / A) / 2, px: (sw - Pw) / 2, py: (sh - Pw / A) / 2, sx, sy, sw, sh, Pw, Ph: Pw / A, fx, fy, reach, round, text: from ? this.texts.indexOf(from) : -1, wall: (w => ({ left: w.left, right: w.right, top: w.top, bottom: w.bottom }))(this.wall.getBoundingClientRect()), at: [scrollX, scrollY], paper: ground(this) };
-    this.eye.nodes = [...this.shown.map(j => this.cells[j]), ...this.texts].map(n => { const b = n.getBoundingClientRect(); return { n, b: [b.left, b.top, b.width, b.height], d: far(b) }; });
+    this.eye.nodes = [...this.shown.map(j => this.cells[j]), ...this.texts.filter(n => !n.hidden)].map(n => { const b = n.getBoundingClientRect(); return { n, b: [b.left, b.top, b.width, b.height], d: far(b) }; });
     if (this.map) { const s = this.map; s.scene = Scene.make().for(this); if (s.scene.canvas.parentNode !== s.box) s.mood.after(s.scene.canvas); s.wall(); s.size(); if (this.p === 0 || s.stale) { const k = s.M.findIndex(m => m.panel === i); s.jump(from && this.target != null ? s.M.reduce((a, m, j) => m.t <= this.target + .1 && m.t > s.M[a].t ? j : a, 0) : k); s.stale = false; } return; }
     this.tint(); if (this.light && !this.still) this.gather(far);
   }
@@ -813,7 +826,7 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
   gather(far) {
     const e = this.eye, D = Math.min(2, devicePixelRatio || 1), put = [], seen = b => b.bottom > -innerHeight * .9 && b.top < innerHeight * 1.9;
     for (const j of this.shown) { const n = this.cells[j], b = n.getBoundingClientRect(); if (n !== e.c && !seen(b)) continue; const img = n.classList.contains('has') ? this.on(j) : n.children[0], v = n.dataset.view.split(',').map(Number), iw = img.videoWidth || img.naturalWidth, ih = img.videoHeight || img.naturalHeight; if (iw) put.push({ whole: n === e.c, b: { left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height }, d: far(b), order: j, w: b.width, h: b.height, draw: (g, x, y, w, h) => g.drawImage(img, v[0] * iw, v[1] * ih, v[2] * iw, v[3] * ih, x, y, w, h) }); }
-    this.texts.forEach((n, j) => { const T = n.getBoundingClientRect(); if (!seen(T)) return; let row = 0;
+    this.texts.forEach((n, j) => { const T = n.getBoundingClientRect(); if (n.hidden || !seen(T)) return; let row = 0;
       const lines = []; for (const sp of n.children) { const st = getComputedStyle(sp), node = sp.firstChild, r = document.createRange(); let cur; for (let i = 0; i < node.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const b = r.getBoundingClientRect(); if (!cur || Math.abs(b.top - cur.top) > 4) lines.push(cur = { top: b.top, left: b.left, right: b.right, bottom: b.bottom, s: '', st }); cur.s += node.data[i]; cur.right = Math.max(cur.right, b.right); } }
       const ink = (g, L, x, y, z) => { g.save(); g.translate(x, y); g.scale(z, z); g.font = `${L.st.fontWeight} ${L.st.fontSize} ${L.st.fontFamily}`; g.fillStyle = L.st.color; g.textBaseline = 'middle'; g.fillText(L.s, 0, (L.bottom - L.top) / 2); g.restore(); };
       if (n === e.c) return put.push({ whole: true, w: T.width, h: T.height, draw: (g, x, y, w) => lines.forEach(L => ink(g, L, x + (L.left - T.left) * w / T.width, y + (L.top - T.top) * w / T.width, w / T.width)) });
@@ -988,8 +1001,8 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
     this.wall.addEventListener('touchstart', e => {
       if (e.touches.length !== 2 || this.mode === 'open') return; const [x, y] = mid(e.touches);
       const inside = n => { const b = n.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; };
-      const i = this.shown.find(i => inside(this.cells[i])), j = this.texts.findIndex(inside); if (i == null && j < 0) return;
-      if (i != null) this.enter(i); else { const to = this.d.texts[j].to - 1; this.enter(to, this.d.panels[to].t, this.texts[j]); } if (this.map) this.map.lap = 0; tried(9); grab(e, 'in');
+      const i = this.shown.find(i => inside(this.cells[i])), j = this.texts.findIndex(n => !n.hidden && inside(n)); if (i == null && j < 0) return;
+      if (i != null) this.enter(i, this.top); else { const to = this.d.texts[j].to - 1; this.enter(to, this.d.panels[to].t, this.texts[j]); } if (this.map) this.map.lap = 0; tried(9); grab(e, 'in');
     }, { passive: false });
     this.box.addEventListener('touchstart', e => {
       if (e.touches.length !== 2 || this.mode !== 'open' || this.grip) return; if (document.fullscreenElement) { near = far(e.touches); more = 0; this.pinched = true; return; } more = 0; straight = !!this.map?.direct && this.p === 1;
@@ -1155,7 +1168,7 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
   unpoint(moving) { if (this.pointed == null) return; const i = this.pointed; this.pointed = null; this.cells[i].classList.remove('hot'); clearTimeout(this.linger); if (!moving) this.linger = setTimeout(() => this.resume(i), 240); }
   async preview(i) {
     if (this.still || this.mode === 'open') return; const run = ++this.run; this.load(); if (!await this.peek(i) || run !== this.run || this.pointed !== i) return;
-    this.peeks.forEach(v => v.pause()); this.cells.forEach((c, j) => c.classList.toggle('live', j === i)); const v = this.sit(i); v.loop = true; if (v.readyState) v.currentTime = 0; this.mode = 'relay'; this.wall.classList.add('relay'); this.why.textContent = this.d.panels[i].why; v.play().catch(() => {});
+    this.peeks.forEach(v => v.pause()); this.cells.forEach((c, j) => c.classList.toggle('live', j === i)); const v = this.sit(i); v.loop = true; if (v.readyState) v.currentTime = 0; this.mode = 'relay'; this.wall.classList.add('relay'); this.why.textContent = this.alone ? this.d.title : this.d.panels[i].why; v.play().catch(() => {});
   }
   resume(i) { if (this.pointed != null || this.mode === 'open') return; if (this.turn < CYCLES && !this.calm && this.seen) { this.step = (this.shown.indexOf(i) + 1) % this.shown.length; this.relay(); } else { this.halt(); this.label(); } }
 
@@ -1182,12 +1195,12 @@ class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器�
         const played = await v.play().then(() => true, e => e.name !== 'NotAllowedError');
         if (run !== this.run) return;
         if (!played) return this.locked();
-        this.why.textContent = P[i].why; this.ready(S[(k + 1) % S.length], run);
+        this.why.textContent = this.alone ? this.d.title : P[i].why; this.ready(S[(k + 1) % S.length], run);
         await wait(((v.duration || 3) + .15) * 1000);
       } else await wait(300);
       if (run !== this.run) return;
       this.step = (k + 1) % S.length;
-      if (last && ++this.turn >= CYCLES) { this.halt(); this.why.textContent = TOUCH() ? this.t('點一格播放，或用兩指拉開') : this.t('移過去預覽，點一下播放'); this.label(); return; }
+      if (last && ++this.turn >= CYCLES) { this.halt(); this.why.textContent = this.alone ? this.d.title : TOUCH() ? this.t('點一格播放，或用兩指拉開') : this.t('移過去預覽，點一下播放'); this.label(); return; }
     }
   }
   // 手機第一次看見這面牆：在畫面上示範一次「兩指拉開」。用過，或已看過兩次，便不再出現

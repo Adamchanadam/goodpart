@@ -20,7 +20,7 @@ h1{font-size:28px;line-height:1.25;margin:0 0 24px;font-weight:600}h2{font-size:
 <nav id="films"></nav><nav id="langs"></nav>
 <h1 id="title"></h1>
 <div id="stage"></div>
-<div class="set"><label>Scenes <input id="panels" type="range" min="4"><output id="n"></output></label><label>Look <select id="theme"><option value="">Matches the page</option><option value="gallery">Gallery</option><option value="cinema">Cinema</option><option value="soft">Soft</option></select></label></div>
+<div class="set"><label>Scenes <input id="panels" type="range" min="1"><output id="n"></output></label><label>Look <select id="theme"><option value="">Matches the page</option><option value="gallery">Gallery</option><option value="cinema">Cinema</option><option value="soft">Soft</option></select></label></div>
 <h2>Put it on your site</h2>
 <p id="up"></p>
 <div class="code"><pre id="tag"></pre><button class="copy" type="button">Copy</button></div>
@@ -32,9 +32,9 @@ const FILMS=/*FILMS*/[],$=id=>document.getElementById(id);let film=FILMS.find(f=
 // 設定可由網址帶入：?panels=6&theme=cinema&width=600。改了控制，下面的代碼跟着改
 const ask=new URLSearchParams(location.search),set={panels:Math.max(0,parseInt(ask.get('panels'))||0),theme:['gallery','cinema','soft'].includes(ask.get('theme'))?ask.get('theme'):'',width:Math.max(0,parseInt(ask.get('width'))||0)};
 function dress(){
- const n=film.n,few=set.panels&&set.panels<n?Math.max(4,set.panels):0,at={panels:few||'',theme:set.theme,style:set.width?`max-width:${set.width}px`:''},g=document.querySelector('good-part');
+ const n=film.n,few=set.panels&&set.panels<n?set.panels:0,at={panels:few||'',theme:set.theme,style:set.width?`max-width:${set.width}px`:''},g=document.querySelector('good-part');
  for(const k in at)if((g.getAttribute(k)||'')!==String(at[k]))at[k]?g.setAttribute(k,at[k]):g.removeAttribute(k);
- $('panels').max=n;$('panels').value=few||n;$('n').textContent=few||n;$('theme').value=set.theme;$('panels').disabled=n<=4;
+ $('panels').max=n;$('panels').value=few||n;$('n').textContent=few||n;$('theme').value=set.theme;
  const extra=Object.keys(at).filter(k=>at[k]).map(k=>` ${k}="${at[k]}"`).join('');
  $('tag').textContent=`<script type="module" src="https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js"><\/script>\n<good-part src="/goodpart/${film.slug}/film.json"${extra}><a href="/goodpart/${film.slug}/full.mp4">${film.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a></good-part>`;
 }
