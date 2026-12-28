@@ -6,11 +6,13 @@
 
 [![Release](https://img.shields.io/github/v/release/Adamchanadam/goodpart)](https://github.com/Adamchanadam/goodpart/releases) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE.txt)
 
-A video player gives you a cover and a timeline, and leaves you to hunt. GoodPart is a web component for video inside an article. Readers see what the film is about before they press play, then start at the part they care about.
+**An AI watches the film first.** It works out the topics, finds the moments worth seeing and where they are, and writes a line for each. GoodPart turns that into a player inside your article, so readers know what is in the film before they press play, and start at the part they care about.
+
+An ordinary player knows a film's cover and its length. This one knows what happens in it.
 
 [![The wall, a door for each topic, and the player](promo/hero.webp)](https://adamchanadam.github.io/goodpart/)
 
-1. **The wall.** A few moving scenes inside the article, in story order.
+1. **The wall.** The scenes the AI picked, moving inside the article, in story order.
 2. **Browse film.** One door per topic, with a picture, a name and one line. Walk in, and each moment comes to you with its own sentence.
 3. **The player.** Plays with sound from the moment you picked.
 
@@ -34,7 +36,11 @@ Open your page through a web address. Double-clicking an HTML file does not work
 
 ## Make one from your video
 
-An AI watches the film and writes the words. A program does the rest: it finds the cuts, lays out the wall, compresses and tests.
+| The AI | The program |
+|---|---|
+| Watches the film and reads what is said | Finds the cuts and the usable part of the picture |
+| Finds the topics and picks the moments worth seeing | Lays out the wall for phones and computers |
+| Writes the title, a line for each moment, and the question that makes people look | Crops, compresses and tests the result |
 
 Paste this into Claude Code, Codex, Gemini CLI or Cursor, in any folder:
 
@@ -52,7 +58,7 @@ You get back:
 
 **You need** Python 3.10 or newer, FFmpeg, and an AI coding tool that can run commands. The agent checks first and tells you what to install.
 
-**It takes** about 15 minutes for a one-minute film, and 30 to 40 for a quarter of an hour. Much of that is a program trying every step in a real browser.
+**It takes** about 5 minutes for a one-minute film, and about 15 for a quarter of an hour.
 
 **It will not take** films over 20 minutes, YouTube links (give it the file), or films that look the same throughout, such as one person talking to camera. Those have no separate scenes to show.
 
@@ -73,12 +79,11 @@ Now write `work/my-film/story.json`, following [the story rules](skills/good-par
 
 ```
 python skills/good-part/scripts/goodpart.py build work/my-film out --slug my-film
-python skills/good-part/scripts/goodpart.py look out --slug my-film
 python skills/good-part/scripts/goodpart.py check out --slug my-film
 python skills/good-part/scripts/goodpart.py preview out
 ```
 
-`look` takes pictures of the result, `check` tests it in a browser. To change only the words later, edit `story.json` and run `words` instead of `build`.
+`check` tests the film in a browser and takes pictures of it. To change only the words later, edit `story.json` and run `words` instead of `build`.
 
 On macOS and Linux the command is usually `python3`. If the story breaks a rule, `build` tells you which one.
 

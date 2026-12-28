@@ -5,7 +5,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent; jobs = [('手機手勢', ['tests/gestures.py']), ('滑鼠和鍵盤', ['tests/mouse.py']), ('套件和語言', ['tests/package.py'])]
 if '--full' in sys.argv:
     gp = 'skills/good-part/scripts/goodpart.py'; out = root / 'out'; shutil.rmtree(out, ignore_errors=True); shutil.copytree(root / 'examples', out); shutil.copy(root / 'dist/good-part.js', out)
-    for n in ('caminandes', 'moon-tour', 'trip-1902'): jobs += [(f'完整驗收 {n}', [gp, 'check', str(out), '--slug', n, '--shots', str(root / 'shots' / n)])]
+    for n in ('caminandes', 'moon-tour', 'trip-1902'): jobs += [(f'完整驗收 {n}', [gp, 'check', str(out), '--slug', n, '--full', '--shots', str(root / 'shots' / n)])]
 bad = []
 for name, cmd in jobs:
     print(f'—— {name}', flush=True)

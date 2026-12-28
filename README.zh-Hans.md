@@ -4,11 +4,13 @@
 
 **[试用](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)** · [English](README.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md)
 
-一般播放器只给你一张封面和一条进度条，想看的那段要自己找。GoodPart 是放在文章里的视频组件：读者还没按播放，就知道视频讲什么，再从自己关心的一刻开始看。
+**AI 先看一遍视频。** 它分析主题，找出吸引人的时刻和它们在片中的位置，再为每一刻写一句。GoodPart 把这些变成放在文章里的播放器：读者还没按播放，就知道视频讲什么，再从自己关心的一刻开始看。
+
+一般播放器只知道一条视频的封面和长度。这个播放器知道片里发生了什么。
 
 [![视频墙、每个主题一道门、播放器](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)
 
-1. **视频墙。** 文章里几格会动的画面，按故事顺序排好。
+1. **视频墙。** AI 选出的场面，在文章里按故事顺序轮流动。
 2. **浏览全片。** 每个主题一道门，有大图、名称和一句重点。走进去，每一刻配一句说明。
 3. **播放器。** 从你选的一刻开始，带声音播放。
 
@@ -28,7 +30,7 @@
 
 ## 用你的视频做一条
 
-AI 看片和写字，其余由程序做。在任何文件夹，把这句贴到 Claude Code、Codex、Gemini CLI 或 Cursor：
+AI 看片、找主题、挑时刻、写说明；程序负责找剪接点、排版、压缩和测试。在任何文件夹，把这句贴到 Claude Code、Codex、Gemini CLI 或 Cursor：
 
 ```
 Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
@@ -39,7 +41,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 你会收到一个预览、一个要上传的文件夹、已填好路径的两行代码，以及 AI 写的每一句，不顺就改。
 
 - **需要**：Python 3.10 或以上、FFmpeg，以及一个能执行命令的 AI 工具。AI 会先检查，缺什么就告诉你怎样装。
-- **时间**：一分钟的视频约 15 分钟；十五分钟的约 30 至 40 分钟。
+- **时间**：一分钟的视频约 5 分钟，十五分钟的约 15 分钟。
 - **不收**：超过 20 分钟的视频、网站链接（请给视频文件）、从头到尾画面都差不多的视频，例如一个人对镜头说话。
 
 ## 更多

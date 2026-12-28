@@ -71,7 +71,8 @@
 |---|---|---|
 | `python tests/run.py` | 手機手勢、滑鼠鍵盤、套件、語言、嚴格 CSP、後備 | 約 3 分鐘 |
 | `python tests/run.py --full` | 上述，另對三個範例完整驗收 | 約 30 分鐘 |
-| `python skills/good-part/scripts/goodpart.py check out --slug 名` | 單一影片的完整驗收，三層進退用預設的「顯像」；設環境變數 `GP_MOTION=space` 可查另一種 | 每條約 6 分鐘 |
+| `goodpart.py check out --slug 名` | 只查這條片：檔案大小、每種語言和格數的排版、每道門和每一刻、播放，並拍圖。用戶做片時用 | 約 20 秒，每多一種語言約加 8 秒 |
+| `goodpart.py check out --slug 名 --full` | 元件的完整驗收，三層進退用預設的「顯像」；設環境變數 `GP_MOTION=space` 可查另一種。改了元件才用 | 每條約 7 分鐘 |
 
 - 測試用軟件繪圖，桌面大小的畫面會慢數倍，所以動作快慢要在真裝置判斷。
 - 截圖在 `shots/`。改了版面，除了看測試結果，也要親眼看圖。

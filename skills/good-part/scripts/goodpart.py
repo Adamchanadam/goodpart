@@ -6,10 +6,11 @@
   goodpart.py build   WORK OUT --slug NAME     check the story, lay out, compress, assemble OUT/NAME/
   goodpart.py words   WORK OUT --slug NAME     apply changed lines or more languages (WORK/story.<lang>.json) without re-encoding
   goodpart.py embed   PAGE.html OUT --slug NAME   put it where the page says <!--good-part-->
-  goodpart.py look    OUT --slug NAME          pictures of the wall and every door, on a phone and a computer
-goodpart.py check   OUT --slug NAME          test it in a real browser; exits 1 if anything fails
+  goodpart.py check   OUT --slug NAME          test this film in a real browser and take pictures of it; exits 1 if anything fails
   goodpart.py preview FOLDER                   open the films, or your own page, at http://localhost:8000/
 """
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 import argparse, functools, http.server, importlib.util, itertools, json, math, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 try: import numpy as np
@@ -40,6 +41,8 @@ def run(*a):
     r = subprocess.run([str(x) for x in a], capture_output=True, encoding='utf-8', errors='replace')
     if r.returncode: die(f'{a[0]} failed: {r.stderr[-600:]}')
     return r
+def many(jobs):                              # 幾個 ffmpeg 同時跑；先後不影響結果
+    with ThreadPoolExecutor(max(2, min(4, os.cpu_count() or 2))) as ex: return [f.result() for f in [ex.submit(j) for j in jobs]]
 def load(p): return json.loads(Path(p).read_text('utf-8'))
 def save(p, o, tight=False): Path(p).write_text(json.dumps(o, ensure_ascii=False, **(dict(separators=(',', ':')) if tight else dict(indent=1))), 'utf-8')
 
@@ -59,10 +62,14 @@ def analyze(a):
     if dur > MAX_SECONDS: die(f'This film is {dur / 60:.0f} minutes long. The limit is {MAX_SECONDS // 60}. Cut it, or use only the part you want')
     rot = next((abs(int(x.get('rotation', 0))) for x in v.get('side_data_list', []) if 'rotation' in x), 0)
     W, H = (v['height'], v['width']) if rot in (90, 270) else (v['width'], v['height'])
-    log = run('ffmpeg', '-v', 'info', '-i', src, '-vf', "scale=270:-2,select='gt(scene,0.25)',metadata=print", '-an', '-f', 'null', '-').stderr
+    # 影片只讀一次，同時得出：剪接點、亮度、固定邊緣、總覽圖
+    for old in w.glob('sheet_*.jpg'): old.unlink()
+    sw, sh = 160, max(2, round(160 * H / W / 2) * 2); n = 48; step = max(1.0, dur / (64 if dur <= LONG else 160)); cols = 8 if H > W else 4; tw = 216 if H > W else 430; font = "fontfile='" + FONT.replace(':', '\\:') + "':" if FONT else ''
+    log = run('ffmpeg', '-v', 'info', '-y', '-i', src, '-filter_complex', f"[0:v]split=4[a][b][c][d];[a]scale=270:-2,select='gt(scene,0.25)',metadata=print[s];[b]fps=10,scale=32:18,format=gray[l];[c]fps={n/dur:.5f},scale={sw}:{sh},format=gray[f];[d]scale={tw}:-2,drawtext={font}text='%{{pts\\:hms}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black:x=4:y=4,fps=1/{step:.4f}:round=down,tile={cols}x4[t]",
+        '-map', '[s]', '-f', 'null', '-', '-map', '[l]', '-f', 'rawvideo', w / 'lum.raw', '-map', '[f]', '-f', 'rawvideo', w / 'edge.raw', '-map', '[t]', '-q:v', '3', w / 'sheet_%d.jpg').stderr
     cuts = [0.0] + [round(float(t), 3) for t in re.findall(r'pts_time:([\d.]+)', log)]
     # 淡出淡入沒有硬剪接，靠亮度找：暗到近乎全黑，兩邊都明顯較亮，最暗一刻便是換場
-    g = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', 'fps=10,scale=32:18', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    g = (w / 'lum.raw').read_bytes(); raw = (w / 'edge.raw').read_bytes(); (w / 'lum.raw').unlink(); (w / 'edge.raw').unlink()
     lum = np.frombuffer(g, np.uint8)[:len(g)//576*576].reshape(-1, 576).astype(np.float32).mean(1)
     for i in range(5, len(lum) - 5):
         lo, hi = max(0, i - 15), min(len(lum), i + 16)
@@ -71,8 +78,6 @@ def analyze(a):
             if min(abs(t - c) for c in cuts) > .8: cuts.append(t)
     cuts.sort()
     # 安全範圍：片頭字、狀態列、黑邊等整條片都不變的邊緣，不應佔用分格
-    sw, sh = 160, max(2, round(160 * H / W / 2) * 2); n = 48
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', f'fps={n/dur:.5f},scale={sw}:{sh}', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
     f = np.frombuffer(raw, np.uint8)[:len(raw)//(sw*sh)*sw*sh].reshape(-1, sh, sw).astype(np.float32)
     move = np.percentile(np.abs(f - np.median(f, 0)), 80, 0)   # 八成時間都不變才算固定邊緣；直片橫片接在一起的影片，兩邊只是有時全黑
     # 不停換鏡而邊緣仍不變，才證明那是片頭字或黑邊；鏡頭不換時，不變的可能只是背景牆，只當全黑的邊是黑邊
@@ -84,9 +89,6 @@ def analyze(a):
     (y0, y1), (x0, x1) = span(move.mean(1)), span(move.mean(0))
     px, py = 1 / sw, 1 / sh   # 量度時一點的大小；收入一點，格邊才不會見到黑線
     safe = [x0 and x0 + px, y0 and y0 + py, 0, 0]; safe[2] = (x1 if x1 == 1 else x1 - px) - safe[0]; safe[3] = (y1 if y1 == 1 else y1 - py) - safe[1]
-    for old in w.glob('sheet_*.jpg'): old.unlink()
-    step = max(1.0, dur / (64 if dur <= LONG else 160)); cols = 8 if H > W else 4; tw = 216 if H > W else 430; font = "fontfile='" + FONT.replace(':', '\\:') + "':" if FONT else ''
-    run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f"scale={tw}:-2,drawtext={font}text='%{{pts\\:hms}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black:x=4:y=4,fps=1/{step:.4f}:round=down,tile={cols}x4", '-q:v', '3', w / 'sheet_%d.jpg')
     out = dict(source=str(src), duration=round(dur, 3), w=W, h=H, cuts=cuts, safe=[round(float(x), 3) for x in safe], audio=any(s['codec_type'] == 'audio' for s in info['streams']))
     tags = {k.lower(): v for k, v in (info['format'].get('tags') or {}).items() if k.lower() in ('title', 'artist', 'copyright', 'comment', 'description')}
     if tags: out['tags'] = tags
@@ -215,23 +217,23 @@ def build(a):
     if long and not M: die('Films over 5 minutes need map.chapters, so readers can find the part they want')
     kbps = FILM_KBPS if not long else 440
     if a.max_mb: kbps = min(kbps, int(a.max_mb * 8192 / A['duration'] * .94))
-    x264 = lambda crf, cap: ['-c:v', 'libx264', '-profile:v', 'main', '-preset', 'veryfast', '-crf', crf, '-maxrate', f'{cap}k', '-bufsize', f'{cap}k', '-threads', 1, '-fflags', '+bitexact', '-flags', '+bitexact', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
+    x264 = lambda crf, cap, cores=1: ['-c:v', 'libx264', '-profile:v', 'main', '-preset', 'veryfast', '-crf', crf, '-maxrate', f'{cap}k', '-bufsize', f'{cap}k', '-threads', cores, '-fflags', '+bitexact', '-flags', '+bitexact', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
     soft = ',gblur=sigma=0.6'
+    jobs = []
     for i, p in enumerate(s['panels'], 1):
         t0, t1 = p['peek']
-        run('ffmpeg', '-v', 'error', '-y', '-ss', t0, '-t', round(t1 - t0, 3), '-i', src, '-an', '-vf', scale(432) + soft, *x264(25, 480), '-g', 15, med / f'p{i}.mp4')
-        run('ffmpeg', '-v', 'error', '-y', '-ss', round(t1 - .1, 3), '-i', src, '-frames:v', 1, '-vf', scale(540) + soft, '-c:v', 'libwebp', '-quality', 70, med / f'{i}.webp')
-    run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', scale(540) + soft, *x264(25 if not a.max_mb else 27, kbps - (80 if not long else 56)), '-g', 30 if not long else 60, '-c:a', 'aac', '-ac', 2 if not long else 1, '-b:a', '80k' if not long else '56k', med / 'full.mp4')
-    # 菲林帶：每頁 60 格，播放器用它做可左右滾動的進度條；長片每 5 秒一格，分頁載入
-    step = max(1.0, A['duration'] / 60) if not long else 5.0; n = max(1, int(A['duration'] / step)); sw = round(112 * A['w'] / A['h'] / 2) * 2; strip = dict(n=n, step=round(step, 5), w=sw, h=112)
+        jobs += [partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', t0, '-t', round(t1 - t0, 3), '-i', src, '-an', '-vf', scale(432) + soft, *x264(25, 480), '-g', 15, med / f'p{i}.mp4'),
+                 partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', round(t1 - .1, 3), '-i', src, '-frames:v', 1, '-vf', scale(540) + soft, '-c:v', 'libwebp', '-quality', 70, med / f'{i}.webp')]
+    # 菲林帶：每頁 60 格，播放器用它做可左右滾動的進度條；長片每 5 秒一格，分頁載入。摺頁：同一批時刻的較大版本，10 欄一張圖
+    step = max(1.0, A['duration'] / 60) if not long else 5.0; n = max(1, int(A['duration'] / step)); sw = round(112 * A['w'] / A['h'] / 2) * 2; strip = dict(n=n, step=round(step, 5), w=sw, h=112); webp = lambda q: ('-frames:v', 1, '-c:v', 'libwebp', '-quality', q)
+    film = [*x264(25 if not a.max_mb else 27, kbps - (80 if not long else 56), 4), '-g', 30 if not long else 60, '-c:a', 'aac', '-ac', 2 if not long else 1, '-b:a', '80k' if not long else '56k', med / 'full.mp4']
     if long:
-        strip.update(per=60, pages=[])
+        strip.update(per=60, pages=[]); jobs.insert(0, partial(run, 'ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', scale(540) + soft, *film))
         for k in range(-(-n // 60)):
-            c = min(60, n - k * 60); run('ffmpeg', '-v', 'error', '-y', '-ss', k * 60 * step, '-t', c * step, '-i', src, '-vf', f'fps=1/{step:.5f}:start_time=0,scale={sw}:112:flags=area,tile={c}x1', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 60, med / f'strip{k + 1}.webp'); strip['pages'].append(dict(src=f'strip{k + 1}.webp', n=c))
+            c = min(60, n - k * 60); jobs.append(partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', k * 60 * step, '-t', c * step, '-i', src, '-an', '-vf', f'fps=1/{step:.5f}:start_time=0,scale={sw}:112:flags=area,tile={c}x1', *webp(60), med / f'strip{k + 1}.webp')); strip['pages'].append(dict(src=f'strip{k + 1}.webp', n=c))
     else:
-        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'fps=1/{step:.5f},scale={sw}:112:flags=area,tile={n}x1', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 60, med / 'strip.webp'); strip = dict(src='strip.webp', **strip)
-        # 摺頁：同一批時刻的較大版本，10 欄一張圖，放大時才用
-        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f"fps=1/{step:.5f},{scale(200)},tile=10x{-(-n // 10)}", '-frames:v', 1, '-c:v', 'libwebp', '-quality', 55, med / 'fold.webp')
+        strip = dict(src='strip.webp', **strip); jobs.insert(0, partial(run, 'ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex', f"[0:v]split=3[a][b][c];[a]{scale(540)}{soft}[v];[b]fps=1/{step:.5f},scale={sw}:112:flags=area,tile={n}x1[s];[c]fps=1/{step:.5f},{scale(200)},tile=10x{-(-n // 10)}[f]", '-map', '[v]', '-map', '0:a:0?', *film, '-map', '[s]', *webp(60), med / 'strip.webp', '-map', '[f]', *webp(55), med / 'fold.webp'))
+    many(jobs)
     save(med / 'film.json', dict(title=s['title'], **({'lang': s['lang']} if s.get('lang') else {}), **({'credit': s['credit']} if s.get('credit') else {}), **({'map': M} if M else {}), **({} if long else {'fold': 'fold.webp'}), cuts=[c for i, c in enumerate(A['cuts']) if i == len(A['cuts']) - 1 or A['cuts'][i + 1] - c > .5], strip=strip, video=dict(src='full.mp4', bytes=(med / 'full.mp4').stat().st_size, duration=A['duration'], w=A['w'], h=A['h']), safe=A['safe'],
         panels=[dict(t=p['t'], still=f'{i}.webp', peek=f'p{i}.mp4', **{'from': p['peek'][0]}, focus=p['focus'], note=p['note'], why=p['why']) for i, p in enumerate(s['panels'], 1)],
         texts=lines(s), link=s.get('link'),
@@ -248,12 +250,12 @@ def page(out, kind, to=None):
 def crop_of(m, A):                           # 每格的形狀取自重點範圍，所以同一主題內有直有橫、有全景有特寫
     return min(2.1, max(.62, m['focus'][2] * A['w'] / (m['focus'][3] * A['h'])))
 def doors(m, A, med):                        # 每個主題一道門：由原片取一幅直身大圖，取景跟隨那一格的重點範圍
-    M, out = {x['id']: x for x in m['moments']}, []; ids = list(M); px, py, pw, ph = A['safe']; e = .012; px, pw = (px + e, pw - 2 * e) if pw < 1 else (px, pw); py, ph = (py + e, ph - 2 * e) if ph < 1 else (py, ph)   # 黑邊再收入少許，門邊才不會見到一條黑線
+    M, out, jobs = {x['id']: x for x in m['moments']}, [], []; ids = list(M); px, py, pw, ph = A['safe']; e = .012; px, pw = (px + e, pw - 2 * e) if pw < 1 else (px, pw); py, ph = (py + e, ph - 2 * e) if ph < 1 else (py, ph)   # 黑邊再收入少許，門邊才不會見到一條黑線
     for j, g in enumerate(m.get('chapters') or m.get('topics') or [dict(items=ids)]):
         d = g.get('door') or m.get('door') or {}; x = M[d.get('id') or next((i for i in g['items'] if M[i].get('big')), g['items'][0])]; fx, fy, fw, fh = d.get('focus', x['focus']); at = d.get('at', x['at'])
         k = A['h'] / A['w']; lx, ly, lw, lh = d.get('within', [px, py, pw, ph]); h = min(lh, max(fh, fw / (DOOR * k), .5)); w = min(lw, h * DOOR * k); X = min(max(fx + fw / 2 - w / 2, lx), lx + lw - w); Y = min(max(fy + fh / 2 - h / 2, ly), ly + lh - h)
-        run('ffmpeg', '-v', 'error', '-y', '-ss', at, '-i', A['source'], '-frames:v', 1, '-vf', f"crop=iw*{w:.5f}:ih*{h:.5f}:iw*{X:.5f}:ih*{Y:.5f},scale='min(900,iw)':-2", '-quality', 74, med / f'door{j + 1}.webp'); out.append(dict(src=f'door{j + 1}.webp', i=ids.index(x['id']), box=[round(n, 4) for n in (X, Y, w, h)]))
-    return out
+        jobs.append(partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', at, '-i', A['source'], '-frames:v', 1, '-vf', f"crop=iw*{w:.5f}:ih*{h:.5f}:iw*{X:.5f}:ih*{Y:.5f},scale='min(900,iw)':-2", '-quality', 74, med / f'door{j + 1}.webp')); out.append(dict(src=f'door{j + 1}.webp', i=ids.index(x['id']), box=[round(n, 4) for n in (X, Y, w, h)]))
+    many(jobs); return out
 def groups(m): return m.get('chapters') or m.get('topics') or []
 def wording(m):
     bad = [f"{x['id']}: say is {size(x['say'])} units, the limit is 22: {x['say']}" for x in m['moments'] if size(x['say']) > 22] + [f"\"{g['name']}\": name is {size(g['name'])} units, the limit is 8" for g in groups(m) if size(g['name']) > 8]
@@ -331,9 +333,8 @@ def space(s, A, med, scale):
             if not 3 <= len(g['items']) <= 12: bad.append(f"\"{g['name']}\": 3 to 12 moments needed")
             if not 1 <= star <= 5: bad.append(f"\"{g['name']}\": 1 to 5 highlights needed (big, or on the wall), now {star}")
     from PIL import Image
-    pics, tmp = [], med / 'tmp'; tmp.mkdir()
-    for k, x in enumerate(M):
-        run('ffmpeg', '-v', 'error', '-y', '-ss', x['at'], '-i', A['source'], '-frames:v', 1, '-vf', scale(400), tmp / f'{k}.png'); pics.append(Image.open(tmp / f'{k}.png').convert('RGB'))
+    tmp = med / 'tmp'; tmp.mkdir()
+    many([partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', x['at'], '-i', A['source'], '-frames:v', 1, '-vf', scale(400), tmp / f'{k}.png') for k, x in enumerate(M)]); pics = [Image.open(tmp / f'{k}.png').convert('RGB') for k in range(len(M))]
     w, h = pics[0].size; cols = max(1, min(len(M), 3600 // w)); page = {i: j for j, g in enumerate(C or []) for i in g['items']}; sheet = Image.new('RGB', (cols * w, -(-len(M) // cols) * h))
     thumb = []
     for k, (x, im) in enumerate(zip(M, pics)):
@@ -438,14 +439,15 @@ def check_again(b, url, q, ok, errs):          # 反覆進出：每種進入和�
         c.close()
     ok('反覆進出播放器，每次都進得去、出得來', not bad, bad)
 
-def check_space(b, url, q, ok, shots, errs):    # 影片空間：排得美、走得通、三層進退都對
-    Q = "document.querySelector('good-part')"
-    # 逐站看一次：主角完整、重點看得見、字不壓畫面、不出界
-    REST = """(()=>{const f=%s,s=f.space,W=innerWidth,out=[];const box=n=>{const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]},hit=(a,b)=>Math.min(Math.min(a[2],b[2])-Math.max(a[0],b[0]),Math.min(a[3],b[3])-Math.max(a[1],b[1]));s.px=s.py=0;
+# 逐站看一次：主角完整、重點看得見、字不壓畫面、不出界
+REST = """(()=>{const f=%s,s=f.space,W=innerWidth,out=[];const box=n=>{const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]},hit=(a,b)=>Math.min(Math.min(a[2],b[2])-Math.max(a[0],b[0]),Math.min(a[3],b[3])-Math.max(a[1],b[1]));s.px=s.py=0;
         for(const o of s.st){s.c=s.to=o.k;s.v=0;s.cur=s.tX=s.X=o.c;s.stand(o.k,true);f.draw(.5);const r=s.win,R=[r[0],r[1],r[0]+r[2],r[1]+r[3]],h=box(o.h),e=[];if(o.h.hidden)e.push('沒有字');if(R[0]<-1||R[1]<-1||R[2]>W+1||R[3]>s.view+2)e.push('主格出界');if(h[0]<0||h[1]<-1||h[2]>W||h[3]>s.view)e.push('字出界 '+h.map(Math.round));
             if(o.door){if(h[0]<R[0]||h[2]>R[2]+1||h[1]<R[1]||h[3]>R[3])e.push('門上的字出門')}else{if(hit(h,R)>1)e.push('大字壓住畫面');const [x,y,w,q]=o.m.focus,vw=r[2]/r[4],vh=r[3]/(r[4]/s.A),see=Math.max(0,Math.min(x+w,r[5]+vw)-Math.max(x,r[5]))*Math.max(0,Math.min(y+q,r[6]+vh)-Math.max(y,r[6]))/(w*q);if(see<.72)e.push('重點只見 '+see.toFixed(2));
                 const n=s.st[o.k+1];if(n&&!n.door&&!n.n.hidden){const b=box(n.n);if(hit(b,R)>2)e.push('旁邊的字壓住主格');if(b[0]<0||b[2]>W+1||b[3]>s.view+2)e.push('旁邊的字出界 '+b.map(Math.round))}else if(n&&!n.door&&!s.low)e.push('沒有下一格的說明')}
-            if(e.length)out.push([o.k,o.door?o.name:o.m.say,...e])}s.jump(s.doors[0].i,true);f.draw(.5);return out})()""" % Q
+            if(e.length)out.push([o.k,o.door?o.name:o.m.say,...e])}s.jump(s.doors[0].i,true);f.draw(.5);return out})()""" % "document.querySelector('good-part')"
+
+def check_space(b, url, q, ok, shots, errs):    # 影片空間：排得美、走得通、三層進退都對
+    Q = "document.querySelector('good-part')"
     still = f'{Q}.p===.5&&{Q}.goal===.5&&{Q}.space.calm&&{Q}.space.dk===1'
     for W, Hh in ((360, 640), (390, 760), (844, 390), (820, 1100), (1200, 800)):
         c = b.new_context(viewport=dict(width=W, height=Hh), has_touch=W < 1000); c.add_init_script(as_motion(url.split('#')[1], SPACE)); g = c.new_page(); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(url); g.wait_for_selector('good-part .cell', state='attached', timeout=60000); g.evaluate("document.querySelector('good-part').scrollIntoView()"); g.wait_for_function(f'{Q}?.v?.readyState>=2&&{Q}.mapImg?.complete', timeout=60000); nm = f'空間 {W}×{Hh}'
@@ -552,22 +554,49 @@ def preview(a):                              # 影片資料夾有預覽頁；別
     try: h.serve_forever()
     except KeyboardInterrupt: pass
 
-def look(a):
-    """拍下手機和電腦看到的牆和每一道門，用影片自己的語言；先看圖，再跑 check。"""
+def check(a):
+    """只查這條片：檔案大小、每種語言和格數的排版、每道門和每一刻、播放。順便拍下手機和電腦看到甚麼。元件本身的完整測試用 --full。"""
+    if a.full: return check_all(a)
     from playwright.sync_api import sync_playwright
     from PIL import Image
     import threading
-    out = Path(a.out); q = load(out / a.slug / 'film.json'); shots = Path(a.shots or tempfile.mkdtemp()); shots.mkdir(parents=True, exist_ok=True); Q = "document.querySelector('good-part')"; walls, doors = [], []
-    h = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('R', (H,), dict(ranged=True, pages={'/look.html': page(out, 'preview.html')})), directory=str(out))); threading.Thread(target=h.serve_forever, daemon=True).start()
+    out = Path(a.out); q = load(out / a.slug / 'film.json'); shots = Path(a.shots or tempfile.mkdtemp()); shots.mkdir(parents=True, exist_ok=True); Q = "document.querySelector('good-part')"; walls, doors, bad, count = [], [], [], 0
+    def ok(good, why):
+        nonlocal count; count += 1
+        if not good: bad.append(why)
+    kb = lambda f: (out / a.slug / f).stat().st_size / 1024
+    for i, p in enumerate(q['panels'], 1): ok(kb(p['peek']) <= PEEK_KB, f'panel {i}: the preview is {kb(p["peek"]):.0f} KB, the limit is {PEEK_KB}. Make peek shorter')
+    FIT = """(()=>{const f=%s,vis=f.shown.map(i=>{const v=f.cells[i].dataset.view.split(',').map(Number),[x,y,w,h]=f.d.panels[i].focus;return Math.max(0,Math.min(x+w,v[0]+v[2])-Math.max(x,v[0]))*Math.max(0,Math.min(y+h,v[1]+v[3])-Math.max(y,v[1]))/(w*h)}),m=Math.min(...vis);return {over:document.documentElement.scrollWidth-innerWidth,text:Math.max(0,...f.texts.filter(t=>!t.hidden).map(t=>t.scrollHeight-t.clientHeight)),see:m,at:f.shown[vis.indexOf(m)]+1}})()""" % Q
+    SAY = {'沒有字': 'has no words', '主格出界': 'the picture leaves the screen', '字出界': 'the words leave the screen', '門上的字出門': 'the words do not fit on the door', '大字壓住畫面': 'the words cover the picture', '重點只見': 'the focus is cut, seen only', '旁邊的字壓住主格': 'the next caption covers the picture', '旁邊的字出界': 'the next caption leaves the screen', '沒有下一格的說明': 'the next caption is missing'}
+    def plain(x):
+        for k, v in SAY.items(): x = str(x).replace(k, v)
+        return x
+    h = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('R', (H,), dict(ranged=True, pages={'/check.html': page(out, 'preview.html')})), directory=str(out))); threading.Thread(target=h.serve_forever, daemon=True).start()
+    langs = [q.get('lang') or 'en', *q.get('words', {})]; still = f'{Q}.p===.5&&{Q}.goal===.5&&{Q}.space.calm'
     with sync_playwright() as pw:
         exe = chrome(); b = pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], **({'executable_path': exe} if exe else {}))
         for W, Hh in ((390, 780), (1200, 780)):
-            c = b.new_context(viewport=dict(width=W, height=Hh), has_touch=W < 700, is_mobile=W < 700); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); g.goto(f'http://127.0.0.1:{h.server_port}/look.html#{a.slug}'); g.wait_for_function(f'!!{Q}?.wall', timeout=60000); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_function(f'!{Q}.arriving&&{Q}.v.readyState>0', timeout=60000); g.wait_for_timeout(1500)
-            g.evaluate(f"{Q}.halt();{Q}.wall.classList.remove('relay')"); g.wait_for_timeout(500); f = shots / f'_w{W}.png'; g.locator('good-part').screenshot(path=f); walls.append(Image.open(f).convert('RGB'))
-            if q.get('map') and g.evaluate(f'!{Q}.mapBtn.hidden'):
-                g.evaluate(f'{Q}.explore()'); g.wait_for_timeout(2500); row = []
-                for k in range(g.evaluate(f'{Q}.space.doors.length')): g.evaluate(f'{Q}.space.turn({k})'); g.wait_for_timeout(1600); f = shots / f'_d{W}-{k}.png'; g.screenshot(path=f); row.append(Image.open(f).convert('RGB'))
-                doors.append(row)
+            where = 'phone' if W < 700 else 'computer'; c = b.new_context(viewport=dict(width=W, height=Hh), has_touch=W < 700, is_mobile=W < 700); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); g.on('pageerror', lambda e: bad.append(f'page error: {e}')); g.goto(f'http://127.0.0.1:{h.server_port}/check.html#{a.slug}')
+            for L in langs:
+                if L != langs[0]: g.evaluate(f'(lang={json.dumps(L)},show())')
+                g.wait_for_function(f'!!{Q}?.wall', timeout=60000); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_function(f'!{Q}.arriving&&{Q}.v.readyState>1&&{Q}.mapImg?.complete!==false', timeout=60000)
+                for n in range(len(q['panels']), MIN_PANELS - 1, -1):
+                    g.evaluate(f"{Q}.setAttribute('panels',{n})"); g.wait_for_timeout(60); x = g.evaluate(FIT); at = f'{where}, {L}, {n} panels'
+                    ok(x['over'] <= 0, f'{at}: the page scrolls sideways'); ok(x['text'] <= 1, f'{at}: a text does not fit'); ok(x['see'] >= SEE - .03, f'{at}: panel {x["at"]} shows only {x["see"]:.0%} of its focus')
+                g.evaluate(f"{Q}.removeAttribute('panels')"); g.wait_for_timeout(200)
+                if L == langs[0]: g.evaluate(f"{Q}.halt()"); g.wait_for_timeout(450); f = shots / f'_w{W}.png'; g.locator('good-part').screenshot(path=f); walls.append(Image.open(f).convert('RGB'))
+                if q.get('map') and not g.evaluate(f'{Q}.mapBtn.hidden'):
+                    g.evaluate(f'{Q}.explore()'); g.wait_for_function(still, timeout=20000); found = g.evaluate(REST); ok(not found, '; '.join(f'{where}, {L}, "{x[1]}": {plain(", ".join(map(str, x[2:])))}' for x in found)); count += g.evaluate(f'{Q}.space.st.length') - 1
+                    if L == langs[0]:
+                        row = []
+                        for k in range(g.evaluate(f'{Q}.space.doors.length')): g.evaluate(f'{Q}.space.jump({Q}.space.doors[{k}].i,true)'); g.wait_for_timeout(250); g.wait_for_function(still, timeout=9000); f = shots / f'_d{W}-{k}.png'; g.screenshot(path=f); row.append(Image.open(f).convert('RGB'))
+                        doors.append(row)
+                    g.evaluate(f"{Q}.go('article')"); g.wait_for_function(f'{Q}.mode==="idle"||{Q}.mode==="relay"', timeout=20000)
+                if L == langs[0]:
+                    k = len(q['panels']) // 2; T = q['panels'][k]['t']; cell = g.locator('good-part .cell').nth(k); cell.scroll_into_view_if_needed(); cell.click()
+                    try: g.wait_for_function(f'!{Q}.v.paused&&{Q}.v.currentTime>{T}&&{Q}.v.currentTime<{T}+8&&!{Q}.v.muted', timeout=20000); good = True
+                    except Exception: good = False
+                    ok(good, f'{where}: panel {k + 1} does not play from {T}'); g.evaluate(f"{Q}.go('article')"); g.wait_for_function(f'{Q}.mode==="idle"||{Q}.mode==="relay"', timeout=20000)
             c.close()
         b.close()
     h.shutdown()
@@ -578,10 +607,10 @@ def look(a):
             for i in r: S.paste(i, (x, y)); x += i.width + 8
             y += max(i.height for i in r) + 8
         S.save(shots / name)
-    small = lambda i, w: i.resize((w, round(i.height * w / i.width))); join([[walls[0], small(walls[1], 900)]], 'look-wall.png'); names = ['look-wall.png']
-    for row, name, w, n in zip(doors, ('look-doors-phone.png', 'look-doors-computer.png'), (300, 640), (5, 3)): I = [small(i, w) for i in row]; join([I[k:k + n] for k in range(0, len(I), n)], name); names.append(name)
+    small = lambda i, w: i.resize((w, round(i.height * w / i.width))); join([[walls[0], small(walls[1], 900)]], 'wall.png'); names = ['wall.png']
+    for row, name, w, n in zip(doors, ('doors-phone.png', 'doors-computer.png'), (300, 640), (5, 3)): I = [small(i, w) for i in row]; join([I[k:k + n] for k in range(0, len(I), n)], name); names.append(name)
     for f in shots.glob('_*.png'): f.unlink()
-    print('Look at these before running check:', *[str(shots / n) for n in names], sep='\n  ')
+    print(f'Checks: {count - len(bad)} of {count} passed.', *['✗ ' + x for x in bad], 'Now look at these pictures:', *[str(shots / n) for n in names], sep='\n  '); sys.exit(1 if bad else 0)
 
 def doctor(a):
     osx, win = sys.platform == 'darwin', os.name == 'nt'; py = Path(sys.executable).name.replace('.exe', '') if win else 'python3'; bad = 0
@@ -594,7 +623,7 @@ def doctor(a):
     row(chrome() or has('playwright') and any(Path(os.environ.get('PLAYWRIGHT_BROWSERS_PATH') or ('~/AppData/Local/ms-playwright' if win else '~/Library/Caches/ms-playwright' if osx else '~/.cache/ms-playwright')).expanduser().glob('chromium*')), 'Chrome', f'{py} -m playwright install chromium   (for the final check)')
     print('Ready.' if not bad else 'Fix the lines marked "missing", then run this again.'); sys.exit(1 if bad else 0)
 
-def check(a):
+def check_all(a):                            # 開發元件時用：約 7 分鐘
     from playwright.sync_api import sync_playwright
     import threading
     out = Path(a.out); q = load(out / a.slug / 'film.json'); res = []; ok = lambda name, good, note='': res.append((bool(good), name, str(note)))
@@ -713,8 +742,7 @@ x = c.add_parser('analyze'); x.add_argument('video'); x.add_argument('work'); x.
 x = c.add_parser('build'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--max-mb', type=float, help='largest size of the film file, for hosts with a limit'); x.set_defaults(f=build)
 x = c.add_parser('words'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.set_defaults(f=rewords)
 x = c.add_parser('embed'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int); x.set_defaults(f=embed)
-x = c.add_parser('look'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--shots'); x.set_defaults(f=look)
-x = c.add_parser('check'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--shots'); x.set_defaults(f=check)
+x = c.add_parser('check'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--shots'); x.add_argument('--full', action='store_true', help='for work on the component itself: every step in a real browser, about 7 minutes'); x.set_defaults(f=check)
 if __name__ == '__main__':
     for o in (sys.stdout, sys.stderr): o.reconfigure(encoding='utf-8', errors='replace')          # Windows 的終端機預設不是 UTF-8
     a = p.parse_args()

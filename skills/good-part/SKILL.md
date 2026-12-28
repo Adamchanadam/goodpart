@@ -38,7 +38,7 @@ Do not ask about these. Use them, and say so at the end.
 | `<name>` | the video's file name in lower case, with hyphens |
 | Page | if none was named, only the preview page |
 
-First tell the person how long it takes: about 15 minutes for a one-minute film, 20 for three minutes, 30 to 40 for a quarter of an hour. The final check alone is 5 to 10 minutes, because it opens the film in a real browser and tries every step.
+First tell the person how long it takes: about 5 minutes for a one-minute film, and about 15 for a quarter of an hour.
 
 Stop and say why, only if: a tool is missing and may not be installed; the film is longer than 20 minutes; `analysis.json` has a `warning`; or you were given a link instead of a file. This skill does not download from YouTube or other sites; ask for the file.
 
@@ -50,11 +50,10 @@ Stop and say why, only if: a tool is missing and may not be installed; the film 
    The sheets are coarse. Before you set a `peek` or a `focus`, take that frame out with FFmpeg and look at it: `ffmpeg -ss 12.5 -i VIDEO -frames:v 1 frame.jpg`. Do this for every panel and every door.
 3. **Build.** `GP build .goodpart/<name> goodpart --slug <name>`
    If the story breaks a rule, it lists every reason and stops. Fix the story, not the rule.
-4. **Look.** `GP look goodpart --slug <name> --shots .goodpart/<name>/shots`
-   In under a minute you get pictures of the wall and of every door, on a phone and a computer. Look at all of them. A stranger should follow the story without playing the film. No picture may be black or have a black edge. Each door should show its subject whole on the phone too, with no cut-off lettering. If not, fix the story and build again. Do this before step 5, which is slow.
-5. **Check.** `GP check goodpart --slug <name> --shots .goodpart/<name>/shots`, with a time limit of at least 15 minutes. All checks must pass. The names of the checks are in Chinese; translate any that fail. If only a timing check fails while the computer is busy, run it once more.
-6. **Put it on the page**, only if the person named one. Copy the page to `.goodpart/<name>/` first. Write `<!--good-part-->` where the film belongs; if they did not say where, choose the paragraph that talks about it. Then `GP embed PAGE.html goodpart --slug <name>`. It adds the tag and copies the film to a `goodpart` folder beside the page. No styling is needed; it follows the page. After any later `build` or `words`, run `embed` again to update that copy.
-7. **Preview.** Run it in the background, because it keeps running: `GP preview goodpart`, or, if you did step 6, `GP preview <the folder of the page>`. Give the person the address it prints, and say it works only on this computer until you stop it.
+4. **Check and look.** `GP check goodpart --slug <name> --shots .goodpart/<name>/shots`
+   In under a minute it tests this film in a real browser, in every language, and takes pictures of the wall and of every door, on a phone and a computer. If a check fails, it says which scene and why. Then look at all the pictures. A stranger should follow the story without playing the film. No picture may be black or have a black edge. Each door should show its subject whole on the phone too, with no cut-off lettering. If something is wrong, fix the story, build and check again.
+5. **Put it on the page**, only if the person named one. Copy the page to `.goodpart/<name>/` first. Write `<!--good-part-->` where the film belongs; if they did not say where, choose the paragraph that talks about it. Then `GP embed PAGE.html goodpart --slug <name>`. It adds the tag and copies the film to a `goodpart` folder beside the page. No styling is needed; it follows the page. After any later `build` or `words`, run `embed` again to update that copy.
+6. **Preview.** Run it in the background, because it keeps running: `GP preview goodpart`, or, if you did step 5, `GP preview <the folder of the page>`. Give the person the address it prints, and say it works only on this computer until you stop it.
 
 ## Hand back
 
