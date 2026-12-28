@@ -4,6 +4,7 @@
 
 - `goodpart/astro`: a `<GoodPart film="my-film" />` component for Astro.
 - `goodpart/eleventy`: a `{% goodpart "my-film" %}` shortcode for Eleventy.
+- A WordPress plugin: upload the ZIP, add the GoodPart block, choose the film's folder.
 - Importing the component on a server no longer fails.
 - Safari: browsing the film now fills the whole screen, and light effects no longer stay behind on slow phones.
 

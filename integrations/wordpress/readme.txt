@@ -1,0 +1,54 @@
+=== GoodPart ===
+Contributors: adamchanadam
+Tags: video, player, block, gallery, ai
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.1.0
+License: MIT
+License URI: https://opensource.org/license/mit
+
+An AI watches the whole film and sets out its best moments. Add the film to a post with one block.
+
+== Description ==
+
+**Skip to the good part.** A normal player shows a cover and a length. GoodPart shows what happens in the film: a wall of moving scenes, a door for each topic, and a player that starts at the moment your reader picks.
+
+[Try the live demo](https://adamchanadam.github.io/goodpart/)
+
+* One block. No code, no FTP.
+* Large films upload on any host, because they are sent in small parts.
+* Fonts, colours, corners and dark mode follow your theme.
+* Works on phones, with a mouse and with a keyboard. Buttons in eight languages.
+* Films stay on your own site. No account, no tracking, no other server.
+
+= How it works =
+
+1. On your computer, ask an AI coding tool (Claude Code, Codex, Gemini CLI or Cursor): "Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4". It makes a folder.
+2. In your post, add the GoodPart block and choose that folder.
+
+In the classic editor or a page builder, use `[goodpart film="my-film"]`, where `my-film` is the name of the folder.
+
+== Installation ==
+
+1. In WordPress, open Plugins, Add New, Upload Plugin, and choose the ZIP file.
+2. Activate it. The GoodPart block is now in the editor, under Media.
+
+== Frequently Asked Questions ==
+
+= Can I use a video that is already on my site, or a YouTube link? =
+
+No. The AI needs the video file on your computer to make the film folder.
+
+= Who can add a film? =
+
+Anyone who can upload media. Replacing or deleting a film needs an editor, because other posts may use it.
+
+= What happens to my films if I remove the plugin? =
+
+They stay in `wp-content/uploads/goodpart/`. Posts show nothing in their place until the plugin is back.
+
+== Changelog ==
+
+= 1.1.0 =
+* First version for WordPress.

@@ -78,5 +78,6 @@
 
 - 測試用軟件繪圖，桌面大小的畫面會慢數倍，所以動作快慢要在真裝置判斷。
 - 截圖在 `shots/`。改了版面，除了看測試結果，也要親眼看圖。
+- WordPress 外掛在 `integrations/wordpress/`，`python scripts/wordpress.py` 做壓縮檔。網站沒有 MySQL 也可以測：WordPress 加 sqlite-database-integration，用 `php -d upload_max_filesize=2M -S` 開站。改了外掛要試：上載、欠檔、假檔、取代、刪除、作者權限、短代碼、6.5 舊版。
 - 換瀏覽器測試：`GP_BROWSER=firefox python tests/run.py`，或 `webkit`；手勢測試只限 Chromium。
 - 兩個 WebKit 的陷阱：`overflow:hidden` 的層仍會被焦點捲動，要用 `clip`；畫布移走再放回會見到最後一幀，沒有內容時要設為不可見。

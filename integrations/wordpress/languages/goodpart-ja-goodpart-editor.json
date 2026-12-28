@@ -1,0 +1,58 @@
+{
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "ja"
+   },
+   "This is not a GoodPart film folder. Choose the folder that holds film.json.": [
+    "GoodPart の動画フォルダーではありません。film.json が入ったフォルダーを選んでください。"
+   ],
+   "The folder is not complete. This file is missing: %s": [
+    "フォルダーに足りないファイルがあります：%s"
+   ],
+   "This file is damaged or is not part of a film: %s": [
+    "このファイルは壊れているか、動画のものではありません：%s"
+   ],
+   "The site could not save the film. Check that wp-content/uploads can be written to and has space left.": [
+    "動画を保存できませんでした。wp-content/uploads に書き込めるか、空き容量があるかを確認してください。"
+   ],
+   "A film with this name is already on the site, and only an editor can replace it. Rename the folder and try again.": [
+    "同じ名前の動画がすでにあり、置き換えられるのは編集者だけです。フォルダー名を変えてもう一度お試しください。"
+   ],
+   "The upload stopped. Check your connection and try again.": [
+    "アップロードが止まりました。接続を確認して、もう一度お試しください。"
+   ],
+   "A film with this name is already on the site. Replace it? Every post that shows it will change.": [
+    "同じ名前の動画がすでにあります。置き換えますか？ 使っている投稿すべてに反映されます。"
+   ],
+   "Delete this film from the site? Posts that show it will show nothing in its place.": [
+    "この動画をサイトから削除しますか？ 使っている投稿では何も表示されなくなります。"
+   ],
+   "Change film": [
+    "動画を変更"
+   ],
+   "Fonts, colours and corners follow your theme. Open the preview to try it.": [
+    "文字、色、角の丸みはテーマに合わせます。プレビューで試せます。"
+   ],
+   "Delete from this site": [
+    "サイトから削除"
+   ],
+   "This film is no longer on the site. Choose another one.": [
+    "この動画はもうサイトにありません。別のものを選んでください。"
+   ],
+   "Choose the folder your AI made for the film. The upload goes straight to your own site.": [
+    "AI が作った動画のフォルダーを選んでください。自分のサイトに直接アップロードされます。"
+   ],
+   "Uploading: %d%%. Keep this page open.": [
+    "アップロード中：%d%%。このページを閉じないでください。"
+   ],
+   "Choose folder": [
+    "フォルダーを選ぶ"
+   ],
+   "Or a film on this site": [
+    "またはサイトにある動画"
+   ]
+  }
+ }
+}

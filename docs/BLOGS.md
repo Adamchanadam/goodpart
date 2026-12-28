@@ -19,7 +19,9 @@ By hand, every system needs the same two things: the `goodpart` folder among its
 
 If the blog lives under a path such as `example.com/blog/`, add `--base /blog`.
 
-**Hugo** removes HTML from Markdown by default. Allow it in `hugo.toml`:
+## Hugo
+
+Hugo removes HTML from Markdown by default. Allow it in `hugo.toml`:
 
 ```toml
 [markup.goldmark.renderer]
@@ -28,19 +30,12 @@ unsafe = true
 
 ## WordPress
 
-For a WordPress you host yourself, with an administrator account:
+For a WordPress you can add plugins to, 6.5 or newer:
 
-1. Upload the `goodpart` folder (it holds `good-part.js` and your film's folder) to `wp-content/uploads/`, by FTP or your host's file manager.
-2. In the post, add a **Custom HTML** block with these lines:
+1. Download [goodpart-wordpress.zip](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip). In WordPress, open **Plugins → Add New → Upload Plugin**, choose it and activate it.
+2. In your post, add the **GoodPart** block and choose your film's folder, the one that holds `film.json`.
 
-```html
-<script type="module" src="/wp-content/uploads/goodpart/good-part.js"></script>
-<good-part src="/wp-content/uploads/goodpart/my-film/film.json">
-  <a href="/wp-content/uploads/goodpart/my-film/full.mp4">Watch the film</a>
-</good-part>
-```
-
-It takes its font, colours and corners from your theme. WordPress removes `<script>` from posts by users who are not allowed to add unfiltered HTML.
+The block uploads the film to your own site in small parts, so your host's upload limit does not matter. In the classic editor or a page builder, use `[goodpart film="my-film"]`, with the name of the folder.
 
 ## Anything else
 

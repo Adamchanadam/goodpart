@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "goodpart/film",
+  "title": "GoodPart",
+  "category": "media",
+  "icon": "video-alt3",
+  "description": "Show the best moments of a film in your post.",
+  "keywords": ["video", "film", "player"],
+  "textdomain": "goodpart",
+  "attributes": { "film": { "type": "string", "default": "" } },
+  "supports": { "align": ["wide", "full"], "html": false, "spacing": { "margin": true } },
+  "editorScript": "goodpart-editor"
+}

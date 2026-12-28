@@ -1,0 +1,58 @@
+{
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "zh_HK"
+   },
+   "This is not a GoodPart film folder. Choose the folder that holds film.json.": [
+    "這不是 GoodPart 的影片資料夾。請選擇內有 film.json 的資料夾。"
+   ],
+   "The folder is not complete. This file is missing: %s": [
+    "資料夾不完整，欠了這個檔案：%s"
+   ],
+   "This file is damaged or is not part of a film: %s": [
+    "這個檔案已損壞，或不屬於影片：%s"
+   ],
+   "The site could not save the film. Check that wp-content/uploads can be written to and has space left.": [
+    "網站未能儲存影片。請檢查 wp-content/uploads 是否可以寫入，以及有沒有足夠空間。"
+   ],
+   "A film with this name is already on the site, and only an editor can replace it. Rename the folder and try again.": [
+    "網站上已有同名的影片，只有編輯可以取代它。請把資料夾改名再試。"
+   ],
+   "The upload stopped. Check your connection and try again.": [
+    "上載中斷了。請檢查網絡，然後再試。"
+   ],
+   "A film with this name is already on the site. Replace it? Every post that shows it will change.": [
+    "網站上已有同名的影片。要取代它嗎？所有用到它的文章都會改變。"
+   ],
+   "Delete this film from the site? Posts that show it will show nothing in its place.": [
+    "要由網站刪除這條影片嗎？用到它的文章，那個位置會變成空白。"
+   ],
+   "Change film": [
+    "更換影片"
+   ],
+   "Fonts, colours and corners follow your theme. Open the preview to try it.": [
+    "字體、顏色和圓角跟隨你的佈景主題。打開預覽便可試用。"
+   ],
+   "Delete from this site": [
+    "由網站刪除"
+   ],
+   "This film is no longer on the site. Choose another one.": [
+    "這條影片已不在網站上。請另選一條。"
+   ],
+   "Choose the folder your AI made for the film. The upload goes straight to your own site.": [
+    "選擇 AI 為影片製作的資料夾。影片會直接上載到你自己的網站。"
+   ],
+   "Uploading: %d%%. Keep this page open.": [
+    "正在上載：%d%%。請勿關閉這一頁。"
+   ],
+   "Choose folder": [
+    "選擇資料夾"
+   ],
+   "Or a film on this site": [
+    "或選擇網站上已有的影片"
+   ]
+  }
+ }
+}

@@ -46,7 +46,8 @@
   },
   "files": [
     "dist",
-    "integrations",
+    "integrations/GoodPart.astro",
+    "integrations/eleventy.js",
     "CHANGELOG.md",
     "LICENSE.txt",
     "NOTICE.txt"
