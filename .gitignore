@@ -1,0 +1,20 @@
+node_modules/
+__pycache__/
+/work/
+/out/
+/shots/
+/goodpart/
+/.goodpart/
+.DS_Store
+Thumbs.db
+
+# The maintainer's working files
+/private/
+/dev/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/START_NEXT_SESSION_PROMPT.txt
+/.agents/
+/.claude/
+/.gemini/

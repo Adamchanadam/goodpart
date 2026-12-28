@@ -1,0 +1,91 @@
+{
+ "title": "Le lama et la clôture",
+ "panels": [
+  [
+   "Un lama sur une plaine sèche",
+   "Ici, rien que de la poussière"
+  ],
+  [
+   "Il mâche et regarde autour",
+   "Puis quelque chose l’attire"
+  ],
+  [
+   "Un buisson vert et touffu",
+   "Le seul vert à la ronde"
+  ],
+  [
+   "Son museau en gros plan",
+   "Il le lui faut"
+  ],
+  [
+   "Des étincelles à la clôture",
+   "Il s’approche de la clôture"
+  ],
+  [
+   "Il saute et prend le courant",
+   "Puis il essaie de sauter"
+  ],
+  [
+   "Il rampe sous le fil",
+   "Puis il essaie par-dessous"
+  ],
+  [
+   "La clôture éclaire la nuit",
+   "Une oreille touche le fil"
+  ],
+  [
+   "Le nez enfin sur la feuille",
+   "Il retombe du bon côté"
+  ],
+  [
+   "Seul, assis dans la poussière",
+   "Il ne regarde jamais derrière"
+  ]
+ ],
+ "texts": [
+  "Un lama. Un buisson. Une clôture électrique.",
+  "Les feuilles sont juste là. Va-t-il y goûter ?"
+ ],
+ "moments": [
+  "Rien à manger que la poussière",
+  "Il mâche du vide et regarde autour",
+  "Un buisson vert, de l’autre côté",
+  "Sa décision est prise",
+  "Premier essai : tout droit",
+  "Il examine les fils de près",
+  "Deuxième essai : par-dessus",
+  "Il est touché en retombant",
+  "Troisième essai : par-dessous",
+  "Une oreille touche le fil",
+  "La nuit tombe, il y est encore",
+  "Il éclaire toute la plaine",
+  "Il retombe du bon côté",
+  "Les feuilles à deux doigts du nez",
+  "Il est encore plein de courant",
+  "Adieu, le déjeuner",
+  "Il renonce et fixe la clôture",
+  "Ce qu’il avait dans le dos"
+ ],
+ "groups": [
+  [
+   "Le buisson",
+   "Une plaine sèche, le ventre vide, et un seul buisson vert de l’autre côté."
+  ],
+  [
+   "La clôture",
+   "À travers, par-dessus, par-dessous. La clôture gagne toujours."
+  ],
+  [
+   "Décollage",
+   "Un contact, une nuit entière de courant, et il s’envole."
+  ],
+  [
+   "Une bouchée",
+   "Il est enfin passé. Mais il est encore chargé, et le buisson est très sec."
+  ],
+  [
+   "Derrière lui",
+   "Il s’assoit, vaincu. Il suffisait de se retourner."
+  ]
+ ]
+}

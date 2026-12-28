@@ -1,0 +1,495 @@
+{
+ "title": "The llama and the fence",
+ "lang": "en",
+ "credit": {
+  "label": "Caminandes: Gran Dillama © Blender Foundation, CC BY 3.0",
+  "url": "https://www.caminandes.com"
+ },
+ "panels": [
+  {
+   "t": 9,
+   "peek": [
+    10.6,
+    13.8
+   ],
+   "weight": 1,
+   "focus": [
+    0.15,
+    0.2,
+    0.42,
+    0.62
+   ],
+   "note": "A llama on a dry plain",
+   "why": "Nothing here but dust"
+  },
+  {
+   "t": 27.958,
+   "peek": [
+    28.4,
+    31.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.3,
+    0.08,
+    0.36,
+    0.9
+   ],
+   "note": "He chews and looks around",
+   "why": "Then something catches his eye"
+  },
+  {
+   "t": 33.708,
+   "peek": [
+    33.9,
+    36.5
+   ],
+   "weight": 1,
+   "focus": [
+    0.25,
+    0.08,
+    0.55,
+    0.88
+   ],
+   "note": "One leafy green bush",
+   "why": "The only green thing for miles"
+  },
+  {
+   "t": 36.708,
+   "peek": [
+    36.9,
+    39.4
+   ],
+   "weight": 3,
+   "focus": [
+    0.2,
+    0.02,
+    0.6,
+    0.96
+   ],
+   "note": "His face, very close",
+   "why": "He has to have it"
+  },
+  {
+   "t": 47.333,
+   "peek": [
+    48.9,
+    51.7
+   ],
+   "weight": 1,
+   "focus": [
+    0.18,
+    0.25,
+    0.66,
+    0.72
+   ],
+   "note": "Sparks at the fence",
+   "why": "So he walks up to the fence"
+  },
+  {
+   "t": 58.583,
+   "peek": [
+    61.0,
+    64.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.12,
+    0.1,
+    0.78,
+    0.82
+   ],
+   "note": "He leaps and gets zapped",
+   "why": "Then he tries jumping it"
+  },
+  {
+   "t": 76.875,
+   "peek": [
+    81.8,
+    85.4
+   ],
+   "weight": 2,
+   "focus": [
+    0.05,
+    0.05,
+    0.75,
+    0.92
+   ],
+   "note": "He squeezes under the wire",
+   "why": "Then he tries going under it"
+  },
+  {
+   "t": 92.208,
+   "peek": [
+    92.4,
+    95.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.03,
+    0.08,
+    0.68,
+    0.88
+   ],
+   "note": "The fence lights up the night",
+   "why": "One ear touches the wire"
+  },
+  {
+   "t": 105.6,
+   "peek": [
+    106.4,
+    109.8
+   ],
+   "weight": 1,
+   "focus": [
+    0.25,
+    0.03,
+    0.7,
+    0.94
+   ],
+   "note": "Nose to leaf at last",
+   "why": "He lands on the right side"
+  },
+  {
+   "t": 130.25,
+   "peek": [
+    130.4,
+    132.2
+   ],
+   "weight": 1,
+   "focus": [
+    0.38,
+    0.3,
+    0.4,
+    0.64
+   ],
+   "note": "He sits alone in the dust",
+   "why": "He never looks behind him"
+  }
+ ],
+ "texts": [
+  {
+   "say": "One llama. One leafy bush. One electric fence.",
+   "before": 1
+  },
+  {
+   "ask": "The leaves are right there. Does he get a bite?",
+   "before": 9,
+   "to": 9,
+   "answer_at": 110.3
+  }
+ ],
+ "map": {
+  "moments": [
+   {
+    "id": "plain",
+    "t": 10,
+    "at": 13.4,
+    "focus": [
+     0.3,
+     0.3,
+     0.3,
+     0.6
+    ],
+    "say": "Nothing to eat but dust",
+    "panel": 1
+   },
+   {
+    "id": "chew",
+    "t": 28,
+    "at": 30.9,
+    "focus": [
+     0.3,
+     0.08,
+     0.36,
+     0.9
+    ],
+    "say": "He chews on nothing and looks around",
+    "panel": 2
+   },
+   {
+    "id": "bush",
+    "t": 33.708,
+    "at": 36.1,
+    "focus": [
+     0.25,
+     0.08,
+     0.55,
+     0.88
+    ],
+    "say": "A green bush, on the other side",
+    "panel": 3,
+    "big": 1
+   },
+   {
+    "id": "want",
+    "t": 36.708,
+    "at": 38.7,
+    "focus": [
+     0.2,
+     0.02,
+     0.62,
+     0.96
+    ],
+    "say": "He has made up his mind",
+    "panel": 4
+   },
+   {
+    "id": "spark",
+    "t": 48.5,
+    "at": 50.2,
+    "focus": [
+     0.35,
+     0.25,
+     0.5,
+     0.6
+    ],
+    "say": "First try: straight through",
+    "panel": 5,
+    "big": 1
+   },
+   {
+    "id": "think",
+    "t": 54,
+    "at": 57,
+    "focus": [
+     0.12,
+     0.05,
+     0.4,
+     0.95
+    ],
+    "say": "He takes a closer look at the wires"
+   },
+   {
+    "id": "leap",
+    "t": 60.5,
+    "at": 62.1,
+    "focus": [
+     0.45,
+     0.08,
+     0.5,
+     0.6
+    ],
+    "say": "Second try: over the top",
+    "panel": 6
+   },
+   {
+    "id": "smoke",
+    "t": 64,
+    "at": 64.7,
+    "focus": [
+     0.05,
+     0.25,
+     0.6,
+     0.7
+    ],
+    "say": "It gets him on the way down"
+   },
+   {
+    "id": "crawl",
+    "t": 80,
+    "at": 84.8,
+    "focus": [
+     0.05,
+     0.03,
+     0.75,
+     0.95
+    ],
+    "say": "Third try: under, very slowly",
+    "panel": 7,
+    "big": 1
+   },
+   {
+    "id": "ear",
+    "t": 85.6,
+    "at": 87.4,
+    "focus": [
+     0.3,
+     0.0,
+     0.42,
+     1
+    ],
+    "say": "One ear touches the wire",
+    "big": 1
+   },
+   {
+    "id": "planet",
+    "t": 88.5,
+    "at": 90,
+    "focus": [
+     0.35,
+     0.05,
+     0.55,
+     0.9
+    ],
+    "say": "Night falls. He is still stuck there"
+   },
+   {
+    "id": "night",
+    "t": 92.208,
+    "at": 93.9,
+    "focus": [
+     0.03,
+     0.08,
+     0.68,
+     0.88
+    ],
+    "say": "He lights up the whole plain",
+    "panel": 8,
+    "big": 1
+   },
+   {
+    "id": "crash",
+    "t": 100.2,
+    "at": 103.4,
+    "focus": [
+     0.15,
+     0.1,
+     0.7,
+     0.8
+    ],
+    "say": "He comes down on the right side"
+   },
+   {
+    "id": "nose",
+    "t": 106,
+    "at": 108.4,
+    "focus": [
+     0.25,
+     0.03,
+     0.7,
+     0.94
+    ],
+    "say": "The leaves are an inch from his nose",
+    "panel": 9
+   },
+   {
+    "id": "fire",
+    "t": 109.9,
+    "at": 110.9,
+    "focus": [
+     0.35,
+     0.0,
+     0.62,
+     0.98
+    ],
+    "say": "He is still full of electricity",
+    "big": 1
+   },
+   {
+    "id": "ash",
+    "t": 112,
+    "at": 113.2,
+    "focus": [
+     0.3,
+     0.18,
+     0.4,
+     0.75
+    ],
+    "say": "So much for lunch"
+   },
+   {
+    "id": "sit",
+    "t": 130.3,
+    "at": 131.8,
+    "focus": [
+     0.4,
+     0.35,
+     0.35,
+     0.6
+    ],
+    "say": "He gives up and stares at the fence",
+    "panel": 10
+   },
+   {
+    "id": "valley",
+    "t": 134,
+    "at": 137.6,
+    "focus": [
+     0.05,
+     0.08,
+     0.9,
+     0.88
+    ],
+    "say": "What was behind him the whole time",
+    "big": 1
+   }
+  ],
+  "topics": [
+   {
+    "name": "The bush",
+    "gist": "A dry plain, an empty stomach, and one green bush on the far side of a fence.",
+    "items": [
+     "plain",
+     "chew",
+     "bush",
+     "want"
+    ],
+    "door": {
+     "id": "want"
+    }
+   },
+   {
+    "name": "The fence",
+    "gist": "Through it, over it, under it. The fence wins every round.",
+    "items": [
+     "spark",
+     "think",
+     "leap",
+     "smoke",
+     "crawl"
+    ],
+    "door": {
+     "id": "leap",
+     "at": 62.0,
+     "focus": [
+      0.5,
+      0.05,
+      0.42,
+      0.75
+     ]
+    }
+   },
+   {
+    "name": "Blast-off",
+    "gist": "One touch, a whole night of it, and he leaves the ground.",
+    "items": [
+     "ear",
+     "planet",
+     "night",
+     "crash"
+    ],
+    "door": {
+     "id": "night",
+     "at": 95.0,
+     "focus": [
+      0.38,
+      0.12,
+      0.36,
+      0.85
+     ]
+    }
+   },
+   {
+    "name": "One bite",
+    "gist": "He is across at last. He is also still charged, and the bush is very dry.",
+    "items": [
+     "nose",
+     "fire",
+     "ash"
+    ]
+   },
+   {
+    "name": "Behind him",
+    "gist": "He sits down, beaten. All he has to do is turn around.",
+    "items": [
+     "sit",
+     "valley"
+    ],
+    "door": {
+     "id": "valley"
+    }
+   }
+  ]
+ }
+}

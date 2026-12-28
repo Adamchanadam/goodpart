@@ -1,0 +1,41 @@
+{
+  "name": "goodpart",
+  "version": "1.0.0",
+  "description": "Skip to the good part. A web component that shows what a video is about before you press play.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/good-part.js",
+  "types": "dist/good-part.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npx --yes serve .",
+    "test": "python tests/run.py",
+    "test:full": "python tests/run.py --full"
+  },
+  "devDependencies": {
+    "terser": "^5.36.0"
+  },
+  "keywords": [
+    "video",
+    "video-player",
+    "web-component",
+    "custom-element",
+    "storyboard",
+    "chapters",
+    "article"
+  ],
+  "sideEffects": true,
+  "homepage": "https://adamchanadam.github.io/goodpart/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adamchanadam/goodpart.git"
+  }
+}

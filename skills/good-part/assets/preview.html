@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoodPart preview</title>
+<style>
+:root{color-scheme:light;--ink:#17181b;--soft:#6a6d75;--line:#e4e5e8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 Inter,system-ui,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 96px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px}nav button{all:unset;cursor:pointer;color:var(--soft);padding:10px 0;font-size:15px}nav button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px 0 var(--ink)}nav button:focus-visible,.copy:focus-visible{outline:2px solid var(--ink);outline-offset:4px}nav:empty{display:none}
+h1{font-size:28px;line-height:1.25;margin:0 0 24px;font-weight:600}h2{font-size:18px;margin:56px 0 8px;font-weight:600}p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+.code{position:relative;margin:12px 0}pre{margin:0;padding:16px 84px 16px 16px;background:#f5f5f6;border-radius:8px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:var(--ink);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<nav id="films"></nav><nav id="langs"></nav>
+<h1 id="title"></h1>
+<div id="stage"></div>
+<h2>Put it on your site</h2>
+<p id="up"></p>
+<div class="code"><pre id="tag"></pre><button class="copy" type="button">Copy</button></div>
+<p class="soft">Change <code>/goodpart/</code> to wherever you uploaded it. Open your page through a web address: double-clicking an HTML file does not work.</p>
+</main>
+<script type="module" src="good-part.js"></script>
+<script>
+const FILMS=/*FILMS*/[],$=id=>document.getElementById(id);let film=FILMS.find(f=>f.slug===decodeURIComponent(location.hash.slice(1)))||FILMS[0],lang;
+const pick=(box,list,now,go)=>{box.replaceChildren(...(list.length>1?list.map(([k,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',k===now);b.onclick=()=>go(k);return b}):[]))};
+function show(){
+ const L=[film.lang,...film.langs].filter(Boolean);if(!L.includes(lang))lang=film.lang||'en';document.documentElement.lang=lang;
+ pick($('films'),FILMS.map(f=>[f.slug,f.title]),film.slug,k=>{film=FILMS.find(f=>f.slug===k);lang='';history.replaceState(null,'','#'+k);show()});
+ pick($('langs'),L.map(l=>[l,(()=>{try{return new Intl.DisplayNames([l],{type:'language'}).of(l)}catch{return l}})()]),lang,l=>{lang=l;show()});
+ $('title').textContent=film.title;const g=document.createElement('good-part');g.setAttribute('src',film.slug+'/film.json');const a=document.createElement('a');a.href=film.slug+'/full.mp4';a.textContent=film.title;g.append(a);$('stage').replaceChildren(g);
+ $('up').textContent=`Upload the folder goodpart/${film.slug}/ (${film.mb} MB; the largest file is ${film.top} MB), then add these two lines where the film belongs:`;
+ $('tag').textContent=`<script type="module" src="https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js"><\/script>\n<good-part src="/goodpart/${film.slug}/film.json"><a href="/goodpart/${film.slug}/full.mp4">${film.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a></good-part>`;
+}
+document.querySelector('.copy').onclick=e=>navigator.clipboard.writeText($('tag').textContent).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1600)});
+if(film)show();
+</script>
+</body>
+</html>

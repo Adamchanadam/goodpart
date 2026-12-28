@@ -1,0 +1,22 @@
+name: Fix a translation
+description: A button, hint or story line sounds wrong in your language
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language
+      placeholder: French
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What it says now
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What it should say
+    validations:
+      required: true

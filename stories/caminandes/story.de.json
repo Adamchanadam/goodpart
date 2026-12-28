@@ -1,0 +1,91 @@
+{
+ "title": "Das Lama und der Zaun",
+ "panels": [
+  [
+   "Ein Lama auf dürrer Ebene",
+   "Hier gibt es nur Staub"
+  ],
+  [
+   "Es kaut und schaut sich um",
+   "Dann fällt ihm etwas auf"
+  ],
+  [
+   "Ein Busch voller Blätter",
+   "Das einzige Grün weit und breit"
+  ],
+  [
+   "Sein Gesicht, ganz nah",
+   "Den muss es haben"
+  ],
+  [
+   "Funken am Zaun",
+   "Also geht es zum Zaun"
+  ],
+  [
+   "Es springt, der Zaun trifft",
+   "Dann versucht es zu springen"
+  ],
+  [
+   "Es kriecht unter dem Draht",
+   "Dann versucht es unten durch"
+  ],
+  [
+   "Der Zaun erhellt die Nacht",
+   "Ein Ohr berührt den Draht"
+  ],
+  [
+   "Die Nase endlich am Blatt",
+   "Es landet auf der anderen Seite"
+  ],
+  [
+   "Allein sitzt es im Staub",
+   "Es schaut nie nach hinten"
+  ]
+ ],
+ "texts": [
+  "Ein Lama. Ein Busch. Ein Elektrozaun.",
+  "Die Blätter sind ganz nah. Darf es zubeißen?"
+ ],
+ "moments": [
+  "Zu fressen gibt es nur Staub",
+  "Es kaut auf nichts und schaut sich um",
+  "Ein grüner Busch, hinter dem Zaun",
+  "Der Entschluss steht fest",
+  "Erster Versuch: mittendurch",
+  "Es sieht sich die Drähte genau an",
+  "Zweiter Versuch: obendrüber",
+  "Beim Landen trifft es doch",
+  "Dritter Versuch: unten durch",
+  "Ein Ohr berührt den Draht",
+  "Es wird Nacht, es steckt noch fest",
+  "Es erhellt die ganze Ebene",
+  "Es landet auf der anderen Seite",
+  "Die Blätter direkt vor der Nase",
+  "Es steht noch unter Strom",
+  "Das war das Mittagessen",
+  "Es gibt auf und starrt den Zaun an",
+  "Was die ganze Zeit hinter ihm war"
+ ],
+ "groups": [
+  [
+   "Der Busch",
+   "Dürre Ebene, leerer Magen, und ein grüner Busch hinter dem Zaun."
+  ],
+  [
+   "Der Zaun",
+   "Hindurch, darüber, darunter. Der Zaun gewinnt jedes Mal."
+  ],
+  [
+   "Abflug",
+   "Eine Berührung, eine Nacht unter Strom, und es hebt ab."
+  ],
+  [
+   "Ein Bissen",
+   "Endlich drüben. Nur steht es noch unter Strom, und der Busch ist trocken."
+  ],
+  [
+   "Dahinter",
+   "Es setzt sich geschlagen hin. Dabei müsste es sich nur umdrehen."
+  ]
+ ]
+}

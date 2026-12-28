@@ -1,0 +1,17 @@
+{
+ "source": "moon-tour.mp4",
+ "duration": 279.0,
+ "w": 1920,
+ "h": 1080,
+ "cuts": [
+  0.0
+ ],
+ "safe": [
+  0,
+  0.13,
+  1,
+  0.74
+ ],
+ "audio": false,
+ "variety": 69.3
+}

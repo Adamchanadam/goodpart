@@ -1,0 +1,91 @@
+{
+ "title": "La llama y la valla",
+ "panels": [
+  [
+   "Una llama en un llano seco",
+   "Aquí solo hay polvo"
+  ],
+  [
+   "Mastica y mira alrededor",
+   "Entonces ve algo"
+  ],
+  [
+   "Un arbusto verde y frondoso",
+   "Lo único verde a la vista"
+  ],
+  [
+   "Su cara, muy de cerca",
+   "Tiene que ser suyo"
+  ],
+  [
+   "Chispas en la valla",
+   "Así que va hacia la valla"
+  ],
+  [
+   "Salta y se electrocuta",
+   "Luego prueba a saltarla"
+  ],
+  [
+   "Se cuela bajo el alambre",
+   "Luego prueba por debajo"
+  ],
+  [
+   "La valla ilumina la noche",
+   "Una oreja toca el alambre"
+  ],
+  [
+   "El hocico roza las hojas",
+   "Cae en el lado correcto"
+  ],
+  [
+   "Solo, sentado en el polvo",
+   "Nunca mira hacia atrás"
+  ]
+ ],
+ "texts": [
+  "Una llama. Un arbusto. Una valla eléctrica.",
+  "Las hojas están ahí mismo. ¿Podrá probarlas?"
+ ],
+ "moments": [
+  "Para comer, solo polvo",
+  "Mastica nada y mira alrededor",
+  "Un arbusto verde, al otro lado",
+  "Ya lo ha decidido",
+  "Primer intento: de frente",
+  "Estudia los alambres de cerca",
+  "Segundo intento: por encima",
+  "Le alcanza al caer",
+  "Tercer intento: por debajo",
+  "Una oreja toca el alambre",
+  "Cae la noche y sigue ahí",
+  "Ilumina todo el llano",
+  "Aterriza en el lado correcto",
+  "Las hojas, a un palmo del hocico",
+  "Todavía está cargado",
+  "Adiós al almuerzo",
+  "Se rinde y mira la valla",
+  "Lo que siempre tuvo detrás"
+ ],
+ "groups": [
+  [
+   "El arbusto",
+   "Un llano seco, el estómago vacío y un solo arbusto verde al otro lado de la valla."
+  ],
+  [
+   "La valla",
+   "A través, por encima, por debajo. Siempre gana la valla."
+  ],
+  [
+   "Al cielo",
+   "Un roce, una noche entera de descargas, y sale volando."
+  ],
+  [
+   "Un bocado",
+   "Por fin ha cruzado. Pero sigue cargado, y el arbusto está muy seco."
+  ],
+  [
+   "Detrás",
+   "Se sienta, vencido. Solo tenía que darse la vuelta."
+  ]
+ ]
+}

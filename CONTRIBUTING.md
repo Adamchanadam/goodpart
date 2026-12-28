@@ -1,0 +1,13 @@
+# Contributing
+
+[Report a problem](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) or [improve a translation](https://github.com/Adamchanadam/goodpart/issues/new?template=translation.yml).
+
+## Changing the code
+
+- The component has one source file: `skills/good-part/assets/good-part.js`. `dist/` is made from it with `npm install && npm run build`. Do not edit `dist/`.
+- The program that makes films is `skills/good-part/scripts/goodpart.py`.
+- Run `python -m pip install -r requirements.txt`, then `python tests/run.py` (about 3 minutes). Add `--full` before a release (about half an hour).
+- If a film folder comes out wrong, fix the rule or the story, not the output.
+- No new dependencies in the component.
+
+Comments, test names and `docs/ARCHITECTURE.md` are in Chinese. Issues and pull requests in English or Chinese are fine.

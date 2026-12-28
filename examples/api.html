@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoodPart: control and events</title>
+<link rel="stylesheet" href="page.css">
+<script type="module" src="../dist/good-part.min.js"></script>
+<script type="module" src="api.js"></script>
+</head>
+<body>
+<article>
+<h1>Control and events</h1>
+<p>The buttons call the component. The list shows what it reports back.</p>
+<p><button id="browse">Browse film</button> <button id="play">Play from 0:20</button></p>
+<good-part src="caminandes/film.json" theme="soft"><a href="caminandes/full.mp4">Watch the film</a></good-part>
+<ol id="log"></ol>
+</article>
+</body>
+</html>

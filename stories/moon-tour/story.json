@@ -1,0 +1,527 @@
+{
+ "title": "A flight over the Moon",
+ "lang": "en",
+ "credit": {
+  "label": "Tour of the Moon: NASA's Scientific Visualization Studio, public domain",
+  "url": "https://svs.gsfc.nasa.gov/4619/"
+ },
+ "panels": [
+  {
+   "t": 4,
+   "peek": [
+    5.4,
+    8.9
+   ],
+   "weight": 1,
+   "focus": [
+    0.1,
+    0.13,
+    0.66,
+    0.74
+   ],
+   "note": "The Moon grows closer",
+   "why": "We set out from the near side"
+  },
+  {
+   "t": 31,
+   "peek": [
+    33.4,
+    36.8
+   ],
+   "weight": 3,
+   "focus": [
+    0.08,
+    0.18,
+    0.88,
+    0.69
+   ],
+   "note": "A crater like a bullseye",
+   "why": "Colour shows gravity here"
+  },
+  {
+   "t": 53,
+   "peek": [
+    54.5,
+    58
+   ],
+   "weight": 1,
+   "focus": [
+    0.28,
+    0.22,
+    0.5,
+    0.62
+   ],
+   "note": "Blue dots in the dark",
+   "why": "Blue dots may be water ice"
+  },
+  {
+   "t": 67,
+   "peek": [
+    68.8,
+    72.2
+   ],
+   "weight": 2,
+   "focus": [
+    0.2,
+    0.13,
+    0.62,
+    0.74
+   ],
+   "note": "A crater drawn in blue",
+   "why": "Shackleton is 4 km deep"
+  },
+  {
+   "t": 89,
+   "peek": [
+    91,
+    94.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.12,
+    0.13,
+    0.74,
+    0.74
+   ],
+   "note": "The far side in colour",
+   "why": "The side we never see"
+  },
+  {
+   "t": 121,
+   "peek": [
+    123.5,
+    127.5
+   ],
+   "weight": 2,
+   "focus": [
+    0.08,
+    0.2,
+    0.84,
+    0.67
+   ],
+   "note": "Tycho crater from the side",
+   "why": "Then back to the near side"
+  },
+  {
+   "t": 133.5,
+   "peek": [
+    134.6,
+    136.6
+   ],
+   "weight": 1,
+   "focus": [
+    0.25,
+    0.15,
+    0.6,
+    0.7
+   ],
+   "note": "A peak inside the crater",
+   "why": "We climb its central peak"
+  },
+  {
+   "t": 154,
+   "peek": [
+    159.4,
+    162.8
+   ],
+   "weight": 1,
+   "focus": [
+    0.02,
+    0.18,
+    0.95,
+    0.69
+   ],
+   "note": "A plateau in orange and blue",
+   "why": "Colour shows minerals here"
+  },
+  {
+   "t": 199,
+   "peek": [
+    201,
+    205
+   ],
+   "weight": 1,
+   "focus": [
+    0.12,
+    0.2,
+    0.76,
+    0.67
+   ],
+   "note": "Tracks drawn across a valley",
+   "why": "Three days of driving"
+  },
+  {
+   "t": 243.5,
+   "peek": [
+    245,
+    248.4
+   ],
+   "weight": 2,
+   "focus": [
+    0.1,
+    0.13,
+    0.82,
+    0.74
+   ],
+   "note": "The north pole in blue",
+   "why": "Last stop, the north pole"
+  }
+ ],
+ "texts": [
+  {
+   "say": "A flight over the Moon, made from NASA orbiter data.",
+   "before": 1
+  },
+  {
+   "ask": "What did Apollo 17 leave behind?",
+   "before": 9,
+   "to": 9,
+   "answer_at": 209
+  }
+ ],
+ "map": {
+  "moments": [
+   {
+    "id": "near",
+    "t": 4,
+    "at": 8.8,
+    "focus": [
+     0.12,
+     0.13,
+     0.6,
+     0.74
+    ],
+    "say": "The side we see from Earth",
+    "panel": 1
+   },
+   {
+    "id": "ring",
+    "t": 26,
+    "at": 30,
+    "focus": [
+     0.1,
+     0.15,
+     0.85,
+     0.72
+    ],
+    "say": "Orientale, on the western edge"
+   },
+   {
+    "id": "gravity",
+    "t": 33,
+    "at": 36,
+    "focus": [
+     0.08,
+     0.18,
+     0.88,
+     0.69
+    ],
+    "say": "Red and blue show gravity below",
+    "panel": 2,
+    "big": 1
+   },
+   {
+    "id": "cold",
+    "t": 44.5,
+    "at": 48,
+    "focus": [
+     0.25,
+     0.13,
+     0.7,
+     0.74
+    ],
+    "say": "Down into permanent shadow"
+   },
+   {
+    "id": "ice",
+    "t": 54.5,
+    "at": 57,
+    "focus": [
+     0.32,
+     0.25,
+     0.4,
+     0.5
+    ],
+    "say": "Blue marks possible water ice",
+    "panel": 3
+   },
+   {
+    "id": "shack",
+    "t": 69,
+    "at": 71,
+    "focus": [
+     0.2,
+     0.13,
+     0.62,
+     0.74
+    ],
+    "say": "Shackleton: 21 km wide, 4 km deep",
+    "panel": 4,
+    "big": 1
+   },
+   {
+    "id": "rim",
+    "t": 74.5,
+    "at": 76,
+    "focus": [
+     0.1,
+     0.15,
+     0.55,
+     0.72
+    ],
+    "say": "Its floor sits in darkness"
+   },
+   {
+    "id": "basin",
+    "t": 90,
+    "at": 94,
+    "focus": [
+     0.12,
+     0.13,
+     0.74,
+     0.74
+    ],
+    "say": "2,500 km across and 13 km deep",
+    "panel": 5,
+    "big": 1
+   },
+   {
+    "id": "round",
+    "t": 109,
+    "at": 111.5,
+    "focus": [
+     0.2,
+     0.2,
+     0.7,
+     0.67
+    ],
+    "say": "Back around to the near side"
+   },
+   {
+    "id": "tycho",
+    "t": 122,
+    "at": 128,
+    "focus": [
+     0.1,
+     0.2,
+     0.8,
+     0.67
+    ],
+    "say": "Tycho, about 100 million years old",
+    "panel": 6,
+    "big": 1
+   },
+   {
+    "id": "peak",
+    "t": 134,
+    "at": 136.2,
+    "focus": [
+     0.2,
+     0.14,
+     0.6,
+     0.7
+    ],
+    "say": "On top sits a boulder 100 m wide",
+    "panel": 7
+   },
+   {
+    "id": "bright",
+    "t": 153,
+    "at": 157,
+    "focus": [
+     0.15,
+     0.2,
+     0.7,
+     0.67
+    ],
+    "say": "Bright enough to see by eye"
+   },
+   {
+    "id": "mineral",
+    "t": 159.4,
+    "at": 162,
+    "focus": [
+     0.02,
+     0.18,
+     0.95,
+     0.69
+    ],
+    "say": "Colour separates the minerals",
+    "panel": 8,
+    "big": 1
+   },
+   {
+    "id": "valley",
+    "t": 190,
+    "at": 195.5,
+    "focus": [
+     0.1,
+     0.15,
+     0.8,
+     0.7
+    ],
+    "say": "Down into the Taurus-Littrow valley"
+   },
+   {
+    "id": "route",
+    "t": 201,
+    "at": 206,
+    "focus": [
+     0.02,
+     0.13,
+     0.95,
+     0.74
+    ],
+    "say": "The route the astronauts drove",
+    "panel": 9
+   },
+   {
+    "id": "lander",
+    "t": 209.5,
+    "at": 212,
+    "focus": [
+     0.35,
+     0.25,
+     0.35,
+     0.5
+    ],
+    "say": "The lander, still standing there",
+    "big": 1
+   },
+   {
+    "id": "north",
+    "t": 244,
+    "at": 246.5,
+    "focus": [
+     0.1,
+     0.13,
+     0.82,
+     0.74
+    ],
+    "say": "Mapping sunlight over centuries",
+    "panel": 10
+   },
+   {
+    "id": "light",
+    "t": 249.5,
+    "at": 252,
+    "focus": [
+     0.05,
+     0.13,
+     0.7,
+     0.74
+    ],
+    "say": "Some rims are nearly always lit",
+    "big": 1
+   },
+   {
+    "id": "whole",
+    "t": 268,
+    "at": 272,
+    "focus": [
+     0.18,
+     0.13,
+     0.64,
+     0.74
+    ],
+    "say": "And the whole Moon again"
+   }
+  ],
+  "topics": [
+   {
+    "name": "Orientale",
+    "gist": "A bullseye 900 km wide, on the edge between the near side and the far side.",
+    "items": [
+     "near",
+     "ring",
+     "gravity"
+    ]
+   },
+   {
+    "name": "South pole",
+    "gist": "Some of the coldest spots in the solar system. There may be water ice in the dark.",
+    "items": [
+     "cold",
+     "ice",
+     "shack",
+     "rim"
+    ],
+    "door": {
+     "id": "ice",
+     "at": 57.5,
+     "focus": [
+      0.36,
+      0.2,
+      0.3,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "The far side",
+    "gist": "The largest known impact basin in the Earth-Moon system is on the side we never see.",
+    "items": [
+     "basin",
+     "round"
+    ]
+   },
+   {
+    "name": "Tycho",
+    "gist": "A young crater by lunar standards, with a boulder on its peak that nobody can explain.",
+    "items": [
+     "tycho",
+     "peak"
+    ],
+    "door": {
+     "id": "peak",
+     "at": 136.2,
+     "focus": [
+      0.3,
+      0.13,
+      0.4,
+      0.73
+     ]
+    }
+   },
+   {
+    "name": "Aristarchus",
+    "gist": "One of the brightest spots on the Moon, and a record of its volcanoes.",
+    "items": [
+     "bright",
+     "mineral"
+    ]
+   },
+   {
+    "name": "Apollo 17",
+    "gist": "The last crew drove here for three days. The base of their lander has not moved.",
+    "items": [
+     "valley",
+     "route",
+     "lander"
+    ],
+    "door": {
+     "id": "lander",
+     "at": 209.9,
+     "focus": [
+      0.36,
+      0.2,
+      0.3,
+      0.55
+     ]
+    }
+   },
+   {
+    "name": "North pole",
+    "gist": "Peaks in almost constant sunlight, beside craters that never see any.",
+    "items": [
+     "north",
+     "light",
+     "whole"
+    ],
+    "door": {
+     "id": "light"
+    }
+   }
+  ]
+ }
+}

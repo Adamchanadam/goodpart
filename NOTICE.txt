@@ -1,0 +1,21 @@
+The MIT License covers the GoodPart software and documentation.
+It does not cover the sample films or pictures taken from them.
+
+1. Caminandes: Gran Dillama
+   (c) Blender Foundation, https://www.caminandes.com
+   Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+   Changes: re-encoded, cropped and split into clips and stills.
+   Found in: examples/caminandes, promo
+
+2. Tour of the Moon
+   NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/4619/
+   NASA material is generally not protected by copyright in the United States.
+   NASA does not endorse this project.
+   Changes: re-encoded, cropped and split into clips and stills. The version without sound was used.
+   Found in: examples/moon-tour
+
+3. Le Voyage dans la Lune (A Trip to the Moon)
+   Georges Melies, 1902. Public domain.
+   Copy from https://archive.org/details/ATripToTheMoonGeorgeMelies
+   Changes: sound removed, cropped, re-encoded and split into clips and stills.
+   Found in: examples/trip-1902

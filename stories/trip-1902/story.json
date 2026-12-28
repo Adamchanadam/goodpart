@@ -1,0 +1,669 @@
+{
+ "title": "A trip to the Moon, 1902",
+ "lang": "en",
+ "credit": {
+  "label": "Le Voyage dans la Lune, Georges Méliès, 1902, public domain",
+  "url": "https://archive.org/details/ATripToTheMoonGeorgeMelies"
+ },
+ "panels": [
+  {
+   "t": 9.708,
+   "peek": [
+    35,
+    38.5
+   ],
+   "weight": 2,
+   "focus": [
+    0.2,
+    0.18,
+    0.78,
+    0.8
+   ],
+   "note": "Astronomers in pointed hats",
+   "why": "The club meets to hear a plan"
+  },
+  {
+   "t": 181.917,
+   "peek": [
+    189,
+    192.6
+   ],
+   "weight": 1,
+   "focus": [
+    0.08,
+    0.15,
+    0.88,
+    0.82
+   ],
+   "note": "Workers around a huge shell",
+   "why": "They build a shell to ride in"
+  },
+  {
+   "t": 253.458,
+   "peek": [
+    284,
+    287.5
+   ],
+   "weight": 1,
+   "focus": [
+    0.1,
+    0.1,
+    0.86,
+    0.72
+   ],
+   "note": "Six travellers beside a gun",
+   "why": "The travellers climb in"
+  },
+  {
+   "t": 340.417,
+   "peek": [
+    349,
+    352.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.02,
+    0.05,
+    0.94,
+    0.92
+   ],
+   "note": "A long gun aimed at the sky",
+   "why": "The gun is aimed at the Moon"
+  },
+  {
+   "t": 359.792,
+   "peek": [
+    371,
+    374.5
+   ],
+   "weight": 3,
+   "focus": [
+    0.24,
+    0.18,
+    0.42,
+    0.62
+   ],
+   "note": "The Moon has a face",
+   "why": "The Moon comes closer"
+  },
+  {
+   "t": 384.875,
+   "peek": [
+    389,
+    392.4
+   ],
+   "weight": 1,
+   "focus": [
+    0.1,
+    0.2,
+    0.86,
+    0.75
+   ],
+   "note": "Explorers beside their shell",
+   "why": "They step out on the Moon"
+  },
+  {
+   "t": 408.708,
+   "peek": [
+    416.4,
+    420
+   ],
+   "weight": 1,
+   "focus": [
+    0.08,
+    0.1,
+    0.88,
+    0.85
+   ],
+   "note": "The Earth above the rocks",
+   "why": "From here, the Earth rises"
+  },
+  {
+   "t": 456,
+   "peek": [
+    477,
+    480.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.12,
+    0.03,
+    0.8,
+    0.62
+   ],
+   "note": "Faces among the stars",
+   "why": "They sleep, and the sky wakes"
+  },
+  {
+   "t": 522.417,
+   "peek": [
+    533,
+    536.6
+   ],
+   "weight": 2,
+   "focus": [
+    0.05,
+    0.08,
+    0.9,
+    0.85
+   ],
+   "note": "A cave of giant mushrooms",
+   "why": "Snow drives them underground"
+  },
+  {
+   "t": 581.708,
+   "peek": [
+    588.6,
+    592.2
+   ],
+   "weight": 1,
+   "focus": [
+    0.0,
+    0.08,
+    0.95,
+    0.88
+   ],
+   "note": "The court of the Moon king",
+   "why": "They are caught and taken in"
+  },
+  {
+   "t": 629.875,
+   "peek": [
+    641.6,
+    645
+   ],
+   "weight": 2,
+   "focus": [
+    0.1,
+    0.12,
+    0.85,
+    0.7
+   ],
+   "note": "The shell on the edge of a cliff",
+   "why": "They run for the shell"
+  },
+  {
+   "t": 698.958,
+   "peek": [
+    703,
+    706.6
+   ],
+   "weight": 1,
+   "focus": [
+    0.02,
+    0.1,
+    0.95,
+    0.85
+   ],
+   "note": "Flags and a cheering crowd",
+   "why": "Home again, to a parade"
+  }
+ ],
+ "texts": [
+  {
+   "say": "In 1902, six astronomers set off for the Moon.",
+   "before": 1
+  },
+  {
+   "ask": "The gun has fired. Where does the shell land?",
+   "before": 5,
+   "to": 5,
+   "answer_at": 374.8
+  }
+ ],
+ "map": {
+  "moments": [
+   {
+    "id": "club",
+    "t": 13,
+    "at": 30,
+    "focus": [
+     0.25,
+     0.2,
+     0.7,
+     0.75
+    ],
+    "say": "A meeting of the astronomers",
+    "panel": 1
+   },
+   {
+    "id": "board",
+    "t": 60,
+    "at": 62.5,
+    "focus": [
+     0.0,
+     0.15,
+     0.34,
+     0.7
+    ],
+    "say": "He draws the route on the board",
+    "big": 1
+   },
+   {
+    "id": "papers",
+    "t": 94,
+    "at": 96,
+    "focus": [
+     0.35,
+     0.2,
+     0.4,
+     0.75
+    ],
+    "say": "One man objects. Papers fly"
+   },
+   {
+    "id": "coats",
+    "t": 150,
+    "at": 156,
+    "focus": [
+     0.05,
+     0.3,
+     0.9,
+     0.68
+    ],
+    "say": "Robes off, travelling coats on"
+   },
+   {
+    "id": "shop",
+    "t": 183,
+    "at": 190,
+    "focus": [
+     0.08,
+     0.15,
+     0.88,
+     0.82
+    ],
+    "say": "The shell takes shape",
+    "panel": 2
+   },
+   {
+    "id": "smoke",
+    "t": 228,
+    "at": 235,
+    "focus": [
+     0.0,
+     0.05,
+     0.75,
+     0.6
+    ],
+    "say": "Smoke rises where the gun is cast"
+   },
+   {
+    "id": "aboard",
+    "t": 276,
+    "at": 284,
+    "focus": [
+     0.1,
+     0.1,
+     0.6,
+     0.75
+    ],
+    "say": "The six climb aboard",
+    "panel": 3
+   },
+   {
+    "id": "load",
+    "t": 328,
+    "at": 333,
+    "focus": [
+     0.0,
+     0.05,
+     0.98,
+     0.75
+    ],
+    "say": "The shell slides into the gun",
+    "big": 1
+   },
+   {
+    "id": "aim",
+    "t": 345,
+    "at": 353,
+    "focus": [
+     0.02,
+     0.02,
+     0.6,
+     0.92
+    ],
+    "say": "Ready to fire",
+    "panel": 4
+   },
+   {
+    "id": "face",
+    "t": 362,
+    "at": 373.8,
+    "focus": [
+     0.28,
+     0.18,
+     0.45,
+     0.62
+    ],
+    "say": "The Moon looks down at them"
+   },
+   {
+    "id": "eye",
+    "t": 374,
+    "at": 378.3,
+    "focus": [
+     0.15,
+     0.05,
+     0.56,
+     0.82
+    ],
+    "say": "Right in the eye",
+    "panel": 5,
+    "big": 1
+   },
+   {
+    "id": "step",
+    "t": 385,
+    "at": 391,
+    "focus": [
+     0.1,
+     0.2,
+     0.86,
+     0.75
+    ],
+    "say": "They step out and cheer",
+    "panel": 6
+   },
+   {
+    "id": "earth",
+    "t": 414,
+    "at": 419,
+    "focus": [
+     0.02,
+     0.08,
+     0.55,
+     0.8
+    ],
+    "say": "The Earth rises over the rocks",
+    "panel": 7
+   },
+   {
+    "id": "sleep",
+    "t": 444,
+    "at": 449,
+    "focus": [
+     0.05,
+     0.45,
+     0.9,
+     0.5
+    ],
+    "say": "They lie down to sleep"
+   },
+   {
+    "id": "stars",
+    "t": 459,
+    "at": 467,
+    "focus": [
+     0.05,
+     0.03,
+     0.92,
+     0.55
+    ],
+    "say": "Each star has a face in it"
+   },
+   {
+    "id": "gods",
+    "t": 476,
+    "at": 480,
+    "focus": [
+     0.12,
+     0.03,
+     0.8,
+     0.62
+    ],
+    "say": "Saturn leans out of his planet",
+    "panel": 8,
+    "big": 1
+   },
+   {
+    "id": "snow",
+    "t": 490,
+    "at": 498,
+    "focus": [
+     0.05,
+     0.3,
+     0.9,
+     0.65
+    ],
+    "say": "Then it begins to snow"
+   },
+   {
+    "id": "cave",
+    "t": 524,
+    "at": 533,
+    "focus": [
+     0.05,
+     0.08,
+     0.9,
+     0.85
+    ],
+    "say": "Down into a mushroom cave",
+    "panel": 9
+   },
+   {
+    "id": "grow",
+    "t": 538,
+    "at": 546,
+    "focus": [
+     0.45,
+     0.15,
+     0.5,
+     0.8
+    ],
+    "say": "An umbrella becomes a mushroom"
+   },
+   {
+    "id": "burst",
+    "t": 559,
+    "at": 571,
+    "focus": [
+     0.1,
+     0.1,
+     0.5,
+     0.7
+    ],
+    "say": "Hit a Selenite and it turns to smoke",
+    "big": 1
+   },
+   {
+    "id": "king",
+    "t": 583,
+    "at": 590,
+    "focus": [
+     0.0,
+     0.08,
+     0.6,
+     0.88
+    ],
+    "say": "Brought before the Moon king",
+    "panel": 10
+   },
+   {
+    "id": "boom",
+    "t": 606,
+    "at": 609.6,
+    "focus": [
+     0.2,
+     0.0,
+     0.75,
+     0.9
+    ],
+    "say": "The king goes up in smoke",
+    "big": 1
+   },
+   {
+    "id": "run",
+    "t": 618,
+    "at": 621,
+    "focus": [
+     0.15,
+     0.15,
+     0.6,
+     0.75
+    ],
+    "say": "They run for their lives"
+   },
+   {
+    "id": "cliff",
+    "t": 638,
+    "at": 643,
+    "focus": [
+     0.1,
+     0.12,
+     0.85,
+     0.7
+    ],
+    "say": "The shell is still on the cliff",
+    "panel": 11,
+    "big": 1
+   },
+   {
+    "id": "fall",
+    "t": 672,
+    "at": 675.6,
+    "focus": [
+     0.1,
+     0.25,
+     0.8,
+     0.65
+    ],
+    "say": "It drops all the way to the sea"
+   },
+   {
+    "id": "deep",
+    "t": 680,
+    "at": 686,
+    "focus": [
+     0.05,
+     0.1,
+     0.9,
+     0.8
+    ],
+    "say": "To the sea bed, and up again"
+   },
+   {
+    "id": "parade",
+    "t": 700,
+    "at": 704,
+    "focus": [
+     0.02,
+     0.1,
+     0.95,
+     0.85
+    ],
+    "say": "A town waits with flags",
+    "panel": 12
+   },
+   {
+    "id": "dance",
+    "t": 750,
+    "at": 757,
+    "focus": [
+     0.2,
+     0.25,
+     0.7,
+     0.72
+    ],
+    "say": "Then everybody dances"
+   }
+  ],
+  "chapters": [
+   {
+    "name": "The plan",
+    "gist": "A professor wants to fly to the Moon. One man objects, and papers fly.",
+    "items": [
+     "club",
+     "board",
+     "papers",
+     "coats"
+    ],
+    "door": {
+     "id": "board",
+     "focus": [
+      0.0,
+      0.1,
+      0.45,
+      0.85
+     ]
+    }
+   },
+   {
+    "name": "The gun",
+    "gist": "They build a shell, cast an enormous gun, and climb inside.",
+    "items": [
+     "shop",
+     "smoke",
+     "aboard",
+     "load",
+     "aim"
+    ],
+    "door": {
+     "id": "aim"
+    }
+   },
+   {
+    "name": "Moonfall",
+    "gist": "The shot lands exactly where everyone remembers it: in the eye of the Moon.",
+    "items": [
+     "face",
+     "eye",
+     "step",
+     "earth"
+    ],
+    "door": {
+     "id": "eye"
+    }
+   },
+   {
+    "name": "Moon night",
+    "gist": "They sleep under the stars, and the stars look back. Then it snows.",
+    "items": [
+     "sleep",
+     "stars",
+     "gods",
+     "snow"
+    ],
+    "door": {
+     "id": "gods",
+     "focus": [
+      0.3,
+      0.05,
+      0.4,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "Selenites",
+    "gist": "The Moon has people. They are angry, and they turn to smoke when hit.",
+    "items": [
+     "cave",
+     "grow",
+     "burst",
+     "king",
+     "boom"
+    ],
+    "door": {
+     "id": "king"
+    }
+   },
+   {
+    "name": "Going home",
+    "gist": "They tip the shell off a cliff, fall to Earth, and come home to a parade.",
+    "items": [
+     "run",
+     "cliff",
+     "fall",
+     "deep",
+     "parade",
+     "dance"
+    ],
+    "door": {
+     "id": "cliff"
+    }
+   }
+  ]
+ }
+}
