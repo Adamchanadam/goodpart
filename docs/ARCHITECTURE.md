@@ -53,6 +53,7 @@
 
 - `index.html`：示範頁（GitHub Pages）。影片在 `examples/`，故事在 `stories/`。
 - `assets/preview.html`：製作者看的預覽頁，`build` 會放成 `out/index.html`。`assets/demo.html`：只供 `check` 測試不同網站風格。
+- `docs/GUIDE.md`、`docs/BLOGS.md`：給使用者的細節；README 只放第一眼要知道的事，新內容先想應否放在這兩處。
 - `scripts/promo.py`、`scripts/hero.py`：拍 README 用的圖和動圖。
 
 ## 改動時要小心

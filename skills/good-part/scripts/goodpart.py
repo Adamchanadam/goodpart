@@ -359,19 +359,23 @@ def space(s, A, med, scale):
         **({'topics': [dict(name=g['name'], gist=g['gist'], items=[at(i) for i in g['items']]) for g in m['topics']]} if m.get('topics') else {}), **({'gist': m['gist']} if m.get('gist') and not C and not m.get('topics') else {}), doors=doors(m, A, med))
 
 def embed(a):
-    """把元件貼進現有網頁：AI 只須在想放的位置寫 <!--good-part-->。已經貼過的，便只更新影片檔。"""
-    page, out = Path(a.page), Path(a.out); h = page.read_text('utf-8'); mark = '<!--good-part-->'; q = load(out / a.slug / 'film.json'); link = f'<a href="goodpart/{a.slug}/full.mp4">{q["title"].replace("<", "&lt;")}</a></good-part>'
-    old = re.compile(rf'(<good-part src="goodpart/{re.escape(a.slug)}/film\.json"[^>]*>).*?</good-part>', re.S); again = mark not in h and old.search(h)
+    """把元件貼進網頁或 Markdown：AI 只須在想放的位置寫 <!--good-part-->。已經貼過的，便只更新影片檔。--public 是部落格系統存放靜態檔案的資料夾。"""
+    page, out = Path(a.page), Path(a.out); h = page.read_text('utf-8'); mark = '<!--good-part-->'; q = load(out / a.slug / 'film.json')
+    root = f'{a.base.rstrip("/")}/goodpart' if a.public else 'goodpart'; folder = (Path(a.public) if a.public else page.parent) / 'goodpart'; link = f'<a href="{root}/{a.slug}/full.mp4">{q["title"].replace("<", "&lt;")}</a></good-part>'
+    old = re.compile(rf'(<good-part src="{re.escape(root)}/{re.escape(a.slug)}/film\.json"[^>]*>).*?</good-part>', re.S); again = mark not in h and old.search(h)
     if not again and h.count(mark) != 1: die(f'The page must contain {mark} exactly once, where the film belongs. Found {h.count(mark)}')
-    folder = page.parent / 'goodpart'; folder.mkdir(exist_ok=True); same = folder.resolve() == out.resolve()
+    if a.public and not Path(a.public).is_dir(): die(f'There is no folder {a.public}')
+    folder.mkdir(exist_ok=True); same = folder.resolve() == out.resolve()
     if not same: shutil.copy(out / 'good-part.js', folder / 'good-part.js'); shutil.rmtree(folder / a.slug, ignore_errors=True); shutil.copytree(out / a.slug, folder / a.slug)
     if again: h = old.sub(lambda m: m[1] + link, h)
     else:
-        tag = f'<good-part src="goodpart/{a.slug}/film.json"' + (f' panels="{a.panels}"' if a.panels else '') + '>' + link
-        if 'good-part.js' not in h and 'good-part.min.js' not in h: tag = '<script type="module" src="goodpart/good-part.js"></script>\n' + tag
+        tag = f'<good-part src="{root}/{a.slug}/film.json"' + (f' panels="{a.panels}"' if a.panels else '') + '>' + link
+        if 'good-part.js' not in h and 'good-part.min.js' not in h: tag = f'<script type="module" src="{root}/good-part.js"></script>\n' + tag
         h = h.replace(mark, tag)
+    hugo = next((f for f in (Path(a.public).resolve().parent.glob('*.toml') if a.public else ()) if f.stem in ('hugo', 'config')), None)   # Hugo 預設會刪走 Markdown 內的 HTML
+    if hugo and not re.search(r'unsafe\s*=\s*true', hugo.read_text('utf-8')): print(f'  note: Hugo removes HTML from Markdown unless {hugo} has [markup.goldmark.renderer] with unsafe = true')
     page.write_text(h, 'utf-8'); mb = sum(x.stat().st_size for x in (folder / a.slug).iterdir()) / 1e6
-    print(f'✓ {"Updated in" if again else "Added to"} {page}\n  Upload the page and the folder {folder} beside it ({mb:.1f} MB). There is no code to paste.')
+    print(f'✓ {"Updated in" if again else "Added to"} {page}\n  ' + (f'The film is in {folder} ({mb:.1f} MB). Build and publish the site as usual.' if a.public else f'Upload the page and the folder {folder} beside it ({mb:.1f} MB). There is no code to paste.'))
 
 # ───────── 3 check ─────────
 as_motion = lambda slug, m: "localStorage.setItem('gp-demo-4',%s)" % json.dumps(json.dumps(dict(film=slug, motion=m)))
@@ -741,7 +745,7 @@ x = c.add_parser('preview'); x.add_argument('out'); x.add_argument('--port', typ
 x = c.add_parser('analyze'); x.add_argument('video'); x.add_argument('work'); x.add_argument('--no-speech', action='store_true'); x.set_defaults(f=analyze)
 x = c.add_parser('build'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--max-mb', type=float, help='largest size of the film file, for hosts with a limit'); x.set_defaults(f=build)
 x = c.add_parser('words'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.set_defaults(f=rewords)
-x = c.add_parser('embed'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int); x.set_defaults(f=embed)
+x = c.add_parser('embed'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int); x.add_argument('--public', help='for a blog system: its folder of static files, such as public or static'); x.add_argument('--base', default='', help='with --public: the path the site lives under, such as /blog'); x.set_defaults(f=embed)
 x = c.add_parser('check'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--shots'); x.add_argument('--full', action='store_true', help='for work on the component itself: every step in a real browser, about 7 minutes'); x.set_defaults(f=check)
 if __name__ == '__main__':
     for o in (sys.stdout, sys.stderr): o.reconfigure(encoding='utf-8', errors='replace')          # Windows 的終端機預設不是 UTF-8

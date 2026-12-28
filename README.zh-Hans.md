@@ -1,56 +1,57 @@
 # GoodPart
 
-**Skip to the good part. 直接看精彩那一段。**
+### Skip to the good part. 直接看精彩那一段。
 
-**[试用](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)** · [English](README.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md)
+**AI 先看你的视频，挑出值得看的时刻，变成一个放进博客的播放器。**
 
-**AI 先看一遍视频。** 它分析主题，找出吸引人的时刻和它们在片中的位置，再为每一刻写一句。GoodPart 把这些变成放在文章里的播放器：读者还没按播放，就知道视频讲什么，再从自己关心的一刻开始看。
-
-一般播放器只知道一条视频的封面和长度。这个播放器知道片里发生了什么。
+**[立即试用](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)** · [English](README.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md)
 
 [![视频墙、每个主题一道门、播放器](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)
 
-1. **视频墙。** AI 选出的场面，在文章里按故事顺序轮流动。
-2. **浏览全片。** 每个主题一道门，有大图、名称和一句重点。走进去，每一刻配一句说明。
-3. **播放器。** 从你选的一刻开始，带声音播放。
+一般播放器只知道视频的封面和长度。GoodPart 知道片里发生了什么。
 
-只有一个文件，没有依赖，不跟踪读者。字体、颜色、圆角和语言都跟随你的网页。
+| 还没按播放之前 | 普通 `<video>` | GoodPart |
+|---|---|---|
+| 看到什么 | 1 张封面 | 10 个会动的场面 |
+| 知道讲什么 | 不知道 | 5 个主题，各有大图和一句重点 |
+| 可以从哪里开始 | 开头 | 18 个时刻，各有一句说明 |
 
-## 放进网页
+<sub>以示范页那条 2:26 的视频计算。</sub>
 
-```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js"></script>
+## 开始使用
 
-<good-part src="/goodpart/my-film/film.json">
-  <a href="/goodpart/my-film/full.mp4">观看视频</a>
-</good-part>
-```
-
-`film.json` 在视频文件夹里，每条视频做一次即可（见下一节）。也可以下载 [`dist/good-part.min.js`](dist/good-part.min.js) 放在自己的网站。请通过网址打开页面，直接双击 HTML 文件不会运行。
-
-## 用你的视频做一条
-
-AI 看片、找主题、挑时刻、写说明；程序负责找剪接点、排版、压缩和测试。在任何文件夹，把这句贴到 Claude Code、Codex、Gemini CLI 或 Cursor：
+**1. 做一条。** 把这句贴到 Claude Code、Codex、Gemini CLI 或 Cursor：
 
 ```
 Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
 ```
 
-后面可以加 `放进 PATH/TO/page.html。` 或 `文字用日文。`
+一分钟的视频约 5 分钟。加一句 `放进我的文章 PATH/TO/POST.md。`，它会连文章一起做好。
 
-你会收到一个预览、一个要上传的文件夹、已填好路径的两行代码，以及 AI 写的每一句，不顺就改。
+**2. 或贴两行。** 先用示范视频试：
 
-- **需要**：Python 3.10 或以上、FFmpeg，以及一个能执行命令的 AI 工具。AI 会先检查，缺什么就告诉你怎样装。
-- **时间**：一分钟的视频约 5 分钟，十五分钟的约 15 分钟。
-- **不收**：超过 20 分钟的视频、网站链接（请给视频文件）、从头到尾画面都差不多的视频，例如一个人对镜头说话。
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js"></script>
+<good-part src="https://adamchanadam.github.io/goodpart/examples/caminandes/film.json"></good-part>
+```
+
+**适用于** WordPress、Astro、Hugo、Jekyll、Eleventy 和一般 HTML。[逐个说明](docs/BLOGS.md)
+
+## 特色
+
+- **AI 做剪辑。** 挑场面、定主题、写每一句，你只改想改的。
+- **像你的博客。** 字体、颜色、圆角和深色模式都跟随网页，不用写样式。
+- **手机顺手。** 点、捏、滑、推；电脑用鼠标、滚轮和键盘。
+- **长片变短。** 最长 20 分钟，自动分章。示范页那条 12:51 的视频，按“看重点”只需 3:51。
+- **说读者的语言。** 按钮有 8 种语言，同一条视频可以有几种语言的说明。
+- **属于你。** 一个 50 KB 的文件，没有依赖，不用注册，不跟踪。视频留在你的网站。MIT 许可，免费。
 
 ## 更多
 
-设置、操作方法、托管和接口，见[英文版](README.md#settings)。
+- [使用指南](docs/GUIDE.md)（英文）：设置、手势、托管、接口、浏览器
+- [放进博客](docs/BLOGS.md)（英文）：WordPress、Astro、Hugo、Jekyll、Eleventy
+- [反馈问题](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-- 界面有八种语言；同一条视频可以有几种语言的说明，共用同一批画面。
-- 所用功能见于 Chrome 和 Edge 111、Safari 16.4、Firefox 113 或以上。遇到问题请[在这里反馈](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml)。
+制作视频需要 Python 3.10、FFmpeg 和一个 AI 编程工具；AI 会先检查，缺什么就告诉你怎样装。只收 20 分钟以内的视频文件，不收网站链接。画面从头到尾差不多的视频，例如一个人对镜头说话，不会制作。
 
-## 许可
-
-[MIT](LICENSE.txt)，可自由使用，包括商业用途，只须保留版权声明。示范视频不在此列，见 [NOTICE.txt](NOTICE.txt)。
+<sub>[MIT](LICENSE.txt)。示范视频：*Caminandes: Gran Dillama* © Blender Foundation，CC BY 3.0；NASA Scientific Visualization Studio；Georges Méliès，1902。[详情](NOTICE.txt)</sub>

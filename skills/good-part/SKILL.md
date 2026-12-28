@@ -52,7 +52,9 @@ Stop and say why, only if: a tool is missing and may not be installed; the film 
    If the story breaks a rule, it lists every reason and stops. Fix the story, not the rule.
 4. **Check and look.** `GP check goodpart --slug <name> --shots .goodpart/<name>/shots`
    In under a minute it tests this film in a real browser, in every language, and takes pictures of the wall and of every door, on a phone and a computer. If a check fails, it says which scene and why. Then look at all the pictures. A stranger should follow the story without playing the film. No picture may be black or have a black edge. Each door should show its subject whole on the phone too, with no cut-off lettering. If something is wrong, fix the story, build and check again.
-5. **Put it on the page**, only if the person named one. Copy the page to `.goodpart/<name>/` first. Write `<!--good-part-->` where the film belongs; if they did not say where, choose the paragraph that talks about it. Then `GP embed PAGE.html goodpart --slug <name>`. It adds the tag and copies the film to a `goodpart` folder beside the page. No styling is needed; it follows the page. After any later `build` or `words`, run `embed` again to update that copy.
+5. **Put it on the page**, only if the person named one. Copy the page to `.goodpart/<name>/` first. Write `<!--good-part-->` where the film belongs; if they did not say where, choose the paragraph that talks about it. Then `GP embed PAGE.html goodpart --slug <name>`. It adds the tag and copies the film to a `goodpart` folder beside the page. No styling is needed; it follows the page.
+   If the page is a post in a blog system, add `--public <its folder of static files>`: `public` for Astro, Next and Vite, `static` for Hugo, `.` for Jekyll, the copied folder for Eleventy. The film then goes there and the post gets addresses from the site root. Add `--base /blog` if the site lives under a path. For Hugo, do what the note says. For WordPress, do not use `embed`: tell the person to upload the `goodpart` folder to `wp-content/uploads/` and to paste these lines into a Custom HTML block, with `/wp-content/uploads/goodpart/` in the addresses and `good-part.js` from that folder as the script.
+   After any later `build` or `words`, run `embed` again to update that copy.
 6. **Preview.** Run it in the background, because it keeps running: `GP preview goodpart`, or, if you did step 5, `GP preview <the folder of the page>`. Give the person the address it prints, and say it works only on this computer until you stop it.
 
 ## Hand back
@@ -83,6 +85,8 @@ If you put it on a page of theirs, replace "To put it on your site" with:
 ```
 It is in your page: <page>. To put it online, upload the page and the goodpart folder beside it (<size> MB), keeping them side by side. There is no code to paste.
 ```
+
+In a blog system, say instead: `It is in your post: <post>. Build and publish your blog as usual.`
 
 ## Changing a line, or adding a language
 
