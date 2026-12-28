@@ -32,7 +32,7 @@ Going back, playing, browsing and moving through the film also have buttons or k
 
 Buttons and hints come in English, Traditional and Simplified Chinese, Japanese, Korean, Spanish, French and German. Other languages show English.
 
-One film folder can hold its story in several languages, sharing the same pictures and video. The reader sees the one that matches your page. Try the menu on the [demo](https://adamchanadam.github.io/goodpart/).
+One film folder can hold its story in several languages, sharing the same pictures and video. The reader sees the one that matches your page. Try the menu on the [demo](https://adamchanadam.github.io/goodpart/?lang=en).
 
 To improve a translation, use [this form](https://github.com/Adamchanadam/goodpart/issues/new?template=translation.yml).
 

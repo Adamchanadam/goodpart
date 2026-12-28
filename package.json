@@ -19,7 +19,7 @@
     "eleventy",
     "eleventy-plugin"
   ],
-  "homepage": "https://adamchanadam.github.io/goodpart/",
+  "homepage": "https://adamchanadam.github.io/goodpart/?lang=en",
   "bugs": {
     "url": "https://github.com/Adamchanadam/goodpart/issues"
   },

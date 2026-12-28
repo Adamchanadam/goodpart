@@ -4,9 +4,9 @@
 
 **An AI watches your whole video, sets out its best moments, and makes them a player for your blog.**
 
-**[Try the live demo](https://adamchanadam.github.io/goodpart/)** · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
+**[Try the live demo](https://adamchanadam.github.io/goodpart/?lang=en)** · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
 
-[![The wall, a door for each topic, and the player](promo/hero.webp)](https://adamchanadam.github.io/goodpart/)
+[![The wall, a door for each topic, and the player](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=en)
 
 A `<video>` tag knows a film's cover and its length. GoodPart knows what happens in it.
 

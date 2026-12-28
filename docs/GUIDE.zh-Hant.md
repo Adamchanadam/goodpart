@@ -28,7 +28,7 @@
 
 按鈕和提示有英文、繁體中文、简体中文、日文、韓文、西班牙文、法文和德文，其他語言顯示英文。
 
-同一條影片可以有幾種語言的說明，共用同一批畫面和影片檔，讀者會看到與你網頁相同的一種。可在[示範頁](https://adamchanadam.github.io/goodpart/)右上角試。
+同一條影片可以有幾種語言的說明，共用同一批畫面和影片檔，讀者會看到與你網頁相同的一種。可在[示範頁](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)右上角試。
 
 想改善譯文，請[填這張表](https://github.com/Adamchanadam/goodpart/issues/new?template=translation.yml)。
 
