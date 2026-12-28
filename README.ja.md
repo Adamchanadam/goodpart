@@ -2,13 +2,13 @@
 
 ### Skip to the good part. 見たいところから、すぐに。
 
-**AI があなたの動画を見て、見どころを選び、ブログに置けるプレーヤーにします。**
+**AI が動画を最後まで見て、見どころを読者の前に並べ、ブログに置けるプレーヤーにします。**
 
 **[デモを試す](https://adamchanadam.github.io/goodpart/?lang=ja)** · [English](README.md) · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md)
 
 [![動く場面の壁、話題ごとの扉、プレーヤー](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=ja)
 
-普通のプレーヤーが知っているのは、表紙と長さだけ。GoodPart は、中で何が起きるかを知っています。
+**どの映像にも、キュレーターを。** 普通のプレーヤーが知っているのは、表紙と長さだけ。GoodPart は、中で何が起きるかを知っています。
 
 | 再生する前に | 普通の `<video>` | GoodPart |
 |---|---|---|

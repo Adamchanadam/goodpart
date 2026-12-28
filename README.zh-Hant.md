@@ -2,13 +2,13 @@
 
 ### Skip to the good part. 直接看精彩那一段。
 
-**AI 先看你的影片，揀出值得看的時刻，變成一個放進部落格的播放器。**
+**AI 先看完整條影片，把精彩的時刻排在讀者眼前，做成你部落格裡的播放器。**
 
 **[即刻試用](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)** · [English](README.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
 
 [![影片牆、每個主題一道門、播放器](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)
 
-一般播放器只知道影片的封面和長度。GoodPart 知道片裡發生甚麼事。
+**每條影片，都值得一次策展。** 一般播放器只知道影片的封面和長度。GoodPart 知道片裡發生甚麼事。
 
 | 未按播放之前 | 普通 `<video>` | GoodPart |
 |---|---|---|

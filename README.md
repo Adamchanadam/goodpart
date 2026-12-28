@@ -2,13 +2,13 @@
 
 ### Skip to the good part.
 
-**An AI watches your video, finds the moments worth seeing, and turns them into a player for your blog.**
+**An AI watches your whole video, sets out its best moments, and makes them a player for your blog.**
 
 **[Try the live demo](https://adamchanadam.github.io/goodpart/)** · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
 
 [![The wall, a door for each topic, and the player](promo/hero.webp)](https://adamchanadam.github.io/goodpart/)
 
-A `<video>` tag knows a film's cover and its length. GoodPart knows what happens in it.
+**Every film deserves a curator.** A `<video>` tag knows a film's cover and its length. GoodPart knows what happens in it.
 
 | Before anyone presses play | A `<video>` tag | GoodPart |
 |---|---|---|
