@@ -19,6 +19,37 @@ By hand, every system needs the same two things: the `goodpart` folder among its
 
 If the blog lives under a path such as `example.com/blog/`, add `--base /blog`.
 
+## With npm
+
+```
+npm install "github:Adamchanadam/goodpart#semver:^1.0.0"
+```
+
+This installs the newest 1.x release from GitHub. Run the same line to update.
+
+**Astro**, in an `.astro` page, with the film folder in `public/goodpart/my-film/`:
+
+```astro
+---
+import GoodPart from 'goodpart/astro';
+---
+<GoodPart film="my-film" />
+```
+
+**Eleventy 3**, with the film folder copied to `/goodpart/my-film/`:
+
+```js
+// eleventy.config.js
+import goodpart from 'goodpart/eleventy';
+export default eleventyConfig => { eleventyConfig.addPlugin(goodpart); };
+```
+
+```
+{% goodpart "my-film" %}
+```
+
+**Any bundler**: `import 'goodpart';`, then write `<good-part src="…/film.json">` in your HTML.
+
 ## Hugo
 
 Hugo removes HTML from Markdown by default. Allow it in `hugo.toml`:
