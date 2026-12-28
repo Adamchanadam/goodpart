@@ -2,5 +2,3 @@
 numpy>=2
 Pillow>=11
 playwright>=1.49
-# Optional, writes a transcript of the narration for the AI to read:
-# faster-whisper>=1.1

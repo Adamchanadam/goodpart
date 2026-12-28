@@ -3,7 +3,7 @@
  * Plugin Name:       GoodPart
  * Plugin URI:        https://adamchanadam.github.io/goodpart/
  * Description:       An AI watches the whole film and sets out its best moments. Add the film to a post with one block.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Adam Chan
@@ -11,13 +11,14 @@
  * License:           MIT
  * License URI:       https://opensource.org/license/mit
  * Text Domain:       goodpart
+ * Update URI:        https://github.com/Adamchanadam/goodpart
  */
 
 namespace GoodPart;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.1.1';
+const VERSION = '1.2.0';
 const SLUG    = '[a-z0-9][a-z0-9-]{0,60}';                         // A staging folder starts with "_", so it can never be taken for a film.
 const FILE    = '/^[a-z0-9][a-z0-9_-]{0,60}\.(json|mp4|webp)$/i';  // The only kinds of file in a film folder. Nothing a server could run.
 
@@ -39,6 +40,7 @@ function about( $slug ) {
 	return $film ? array(
 		'slug'     => $slug,
 		'title'    => $film['title'],
+		'panels'   => count( $film['panels'] ),
 		'pictures' => array_map( function ( $p ) use ( $url ) { return $url . '/' . rawurlencode( $p['still'] ); }, array_slice( $film['panels'], 0, 6 ) ),
 	) : null;
 }
@@ -61,7 +63,9 @@ function render( $atts ) {
 	$link = sprintf( '<a href="%s">%s</a>', esc_url( "$url/full.mp4" ), esc_html( $film['title'] ) );
 	if ( is_feed() ) { return "<p>$link</p>"; }
 	wp_enqueue_script_module( 'goodpart', plugins_url( 'good-part.js', __FILE__ ), array(), VERSION );
-	return sprintf( '<good-part src="%s">%s</good-part>', esc_url( "$url/film.json" ), $link );
+	$look = (int) ( $atts['panels'] ?? 0 ) > 0 ? sprintf( ' panels="%d"', $atts['panels'] ) : '';
+	$look .= in_array( $atts['theme'] ?? '', array( 'gallery', 'cinema', 'soft' ), true ) ? sprintf( ' theme="%s"', $atts['theme'] ) : '';
+	return sprintf( '<good-part src="%s"%s>%s</good-part>', esc_url( "$url/film.json" ), $look, $link );
 }
 
 add_action( 'init', function () {
@@ -73,6 +77,36 @@ add_action( 'init', function () {
 	} ) );
 	add_shortcode( 'goodpart', function ( $atts ) { return render( (array) $atts ); } );
 } );
+
+// ── New versions ── They appear on WordPress's own Updates page, and WordPress installs them only when the owner says so.
+// The newest version is read from the release itself, so an update is never offered before its ZIP can be downloaded.
+// Before the plugin enters the wordpress.org directory, a version without "Update URI" and this part must go out here first.
+
+add_filter( 'update_plugins_github.com', function ( $update, $data, $file ) {
+	if ( 'goodpart/goodpart.php' !== $file || plugin_basename( __FILE__ ) !== $file || get_site_transient( 'goodpart_no_answer' ) ) { return $update; }   // Every plugin that lives on GitHub comes through here.
+	$answer = wp_remote_head( 'https://github.com/Adamchanadam/goodpart/releases/latest', array( 'redirection' => 0, 'timeout' => 4, 'user-agent' => 'GoodPart' ) );   // The usual user agent would send this site's address.
+	if ( ! preg_match( '#/Adamchanadam/goodpart/releases/tag/v(\d+\.\d+\.\d+)$#D', (string) wp_remote_retrieve_header( $answer, 'location' ), $found ) ) {
+		set_site_transient( 'goodpart_no_answer', 1, HOUR_IN_SECONDS );
+		return $update;
+	}
+	return array(
+		'slug'    => 'goodpart',
+		'version' => $found[1],
+		'tested'  => '7.2',
+		'url'     => 'https://github.com/Adamchanadam/goodpart/releases/tag/v' . $found[1],
+		'package' => 'https://github.com/Adamchanadam/goodpart/releases/download/v' . $found[1] . '/goodpart-wordpress.zip',
+	);
+}, 10, 3 );
+
+add_filter( 'plugins_api', function ( $result, $action, $args ) {   // "View details": our own release notes, not a plugin of the same name in the wordpress.org directory.
+	return 'plugin_information' !== $action || 'goodpart' !== ( $args->slug ?? '' ) ? $result : (object) array(
+		'name'     => 'GoodPart',
+		'slug'     => 'goodpart',
+		'version'  => '',
+		'homepage' => 'https://github.com/Adamchanadam/goodpart',
+		'sections' => array( 'changelog' => '<p><a href="https://github.com/Adamchanadam/goodpart/releases" target="_blank" rel="noopener">github.com/Adamchanadam/goodpart/releases</a></p>' ),
+	);
+}, 10, 3 );
 
 // ── Adding a film: the editor sends each file in small parts, then asks for the film to be put in place ──
 

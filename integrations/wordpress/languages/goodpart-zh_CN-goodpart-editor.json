@@ -32,8 +32,26 @@
    "Change film": [
     "更换视频"
    ],
-   "Fonts, colours and corners follow your theme. Open the preview to try it.": [
-    "字体、颜色和圆角跟随你的主题。打开预览即可试用。"
+   "Scenes": [
+    "格数"
+   ],
+   "Look": [
+    "风格"
+   ],
+   "Matches your site": [
+    "跟随网站"
+   ],
+   "Gallery": [
+    "画廊"
+   ],
+   "Cinema": [
+    "影院"
+   ],
+   "Soft": [
+    "柔和"
+   ],
+   "Open the preview to try it.": [
+    "打开预览即可试用。"
    ],
    "Delete from this site": [
     "从网站删除"

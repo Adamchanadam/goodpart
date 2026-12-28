@@ -6,6 +6,7 @@ root = Path(__file__).resolve().parent.parent; src = root / 'integrations/wordpr
 subprocess.run([sys.executable, src / 'languages/make.py'], check=True)
 for f, pat in (('goodpart.php', r'Version:\s+(\S+)'), ('goodpart.php', r"VERSION = '(.+?)'"), ('readme.txt', r'Stable tag: (\S+)')):
     if re.search(pat, (src / f).read_text('utf-8'))[1] != v: raise SystemExit(f'✗ {f} 的版本不是 {v}')
+if re.search(r"'tested'\s+=> '(.+?)'", (src / 'goodpart.php').read_text('utf-8'))[1] != re.search(r'Tested up to: (\S+)', (src / 'readme.txt').read_text('utf-8'))[1]: raise SystemExit('✗ goodpart.php 和 readme.txt 的 WordPress 版本不同')
 z = out / 'goodpart-wordpress.zip'
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as o:
     for f in ('goodpart.php', 'block.json', 'editor.js', 'readme.txt', *(str(p.relative_to(src)) for p in sorted(src.glob('languages/*.json')))): o.write(src / f, f'goodpart/{f}')

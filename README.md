@@ -26,7 +26,9 @@ A `<video>` tag knows a film's cover and its length. GoodPart knows what happens
 Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
 ```
 
-About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.md.` and it does that too.
+About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.md.` and it does that too. Add `About the film: …` with names, place and mood, and the lines will use them. [More you can say](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+Making more than one? Run `npx skills add Adamchanadam/goodpart` once. From then on type `/good-part`, and it asks for what it needs.
 
 **2. Or paste two lines.** Try it now with the sample film:
 
@@ -40,7 +42,7 @@ About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.
 ## Why you will like it
 
 - **The AI does the editing.** It picks the scenes, names the topics and writes every line. You change what you want.
-- **It looks like your blog.** Font, colours, corners and dark mode come from your page. Nothing to style.
+- **It looks like your blog.** Font, colours, corners and dark mode come from your page. Any width, 4 scenes or 12. [Try it in your layout](https://adamchanadam.github.io/goodpart/?lang=en).
 - **It feels right on a phone.** Tap, pinch, swipe or push. On a computer: hover, wheel and keys.
 - **Long films get shorter.** Up to 20 minutes, with chapters. The 12:51 film in the demo has a highlights button that plays 3:51.
 - **It speaks your reader's language.** Buttons in 8 languages, and one film can carry its story in several.
@@ -48,7 +50,7 @@ About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.
 
 ## More
 
-- [Guide](docs/GUIDE.md): settings, gestures, hosting, events, making one by hand
+- [Guide](docs/GUIDE.md): settings, updates, gestures, hosting, events, making one by hand
 - [Blogs](docs/BLOGS.md): WordPress, Astro, Hugo, Jekyll, Eleventy
 - [Contributing](CONTRIBUTING.md) · [Report a problem](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [Changelog](CHANGELOG.md)
 

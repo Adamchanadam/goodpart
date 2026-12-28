@@ -32,8 +32,26 @@
    "Change film": [
     "動画を変更"
    ],
-   "Fonts, colours and corners follow your theme. Open the preview to try it.": [
-    "文字、色、角の丸みはテーマに合わせます。プレビューで試せます。"
+   "Scenes": [
+    "場面の数"
+   ],
+   "Look": [
+    "見た目"
+   ],
+   "Matches your site": [
+    "サイトに合わせる"
+   ],
+   "Gallery": [
+    "ギャラリー"
+   ],
+   "Cinema": [
+    "シネマ"
+   ],
+   "Soft": [
+    "ソフト"
+   ],
+   "Open the preview to try it.": [
+    "プレビューで試せます。"
    ],
    "Delete from this site": [
     "サイトから削除"

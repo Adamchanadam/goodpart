@@ -8,7 +8,7 @@
   "description": "Show the best moments of a film in your post.",
   "keywords": ["video", "film", "player"],
   "textdomain": "goodpart",
-  "attributes": { "film": { "type": "string", "default": "" } },
+  "attributes": { "film": { "type": "string", "default": "" }, "panels": { "type": "number" }, "theme": { "type": "string", "default": "" } },
   "supports": { "align": ["wide", "full"], "html": false, "spacing": { "margin": true } },
   "editorScript": "goodpart-editor"
 }

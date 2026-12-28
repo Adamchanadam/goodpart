@@ -3,6 +3,15 @@ import json
 from common import *
 
 SHOTS = ROOT / 'shots'; SHOTS.mkdir(exist_ok=True)
+# 製片程式不可令用戶多裝、多下載或多連線：只用以下套件、程式和網址。要加，先得作者同意，並寫進說明
+import ast
+GP = ROOT / 'skills/good-part/scripts'; src = (GP / 'goodpart.py').read_text('utf-8'); tree = ast.parse(src)
+used = {(n.module if isinstance(n, ast.ImportFrom) else x.name).split('.')[0] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for x in n.names}; extra = sorted(used - set(sys.stdlib_module_names) - {'numpy', 'PIL', 'playwright'})
+ok('製片程式只用 numpy、Pillow、Playwright 三個套件', not extra, extra)
+need = sorted(re.split(r'[<>=!~\[ ]', x)[0].lower() for x in (GP / 'requirements.txt').read_text('utf-8').splitlines() if x.strip() and not x.startswith('#')); ok('requirements.txt 只列這三個', need == ['numpy', 'pillow', 'playwright'], need)
+hidden = re.findall(r'__import__|import_module|\bexec\(|\beval\(|os\.system|Popen|check_output|check_call|urlretrieve|from_pretrained|snapshot_download', src); ok('沒有暗中載入、安裝或下載', not hidden, hidden)
+calls = sorted(set(re.findall(r"\brun[(,] ?'([a-z][a-z0-9-]*)'", src))); ok('只執行 ffmpeg 和 ffprobe，全部經 run()', calls == ['ffmpeg', 'ffprobe'] and src.count('subprocess.') == 1, [calls, src.count('subprocess.')])
+hosts = sorted(set(re.findall(r'https?://([^/\s\'"{]+)', src)) - {'localhost:8000', 'localhost:', '127.0.0.1:'}); ok('只連去 GitHub 查版本（一次）；jsDelivr 只是印出來的網址', hosts == ['cdn.jsdelivr.net', 'github.com'] and src.count('urlopen') == 1 and not re.search(r'\bsocket\b|http\.client|requests|httpx', src), [hosts, src.count('urlopen')])
 with sync_playwright() as pw:
     b, bad = browser(pw), []; url = serve(ROOT, "default-src 'self'; media-src 'self' blob:") + '/examples/'
     for page, w in (('basic.html', 390), ('basic.html', 1100), ('chinese.html', 390), ('chinese.html', 1100)):
@@ -14,6 +23,15 @@ with sync_playwright() as pw:
         got = g.evaluate("l=>{document.documentElement.lang=l;return document.querySelector('good-part').t('瀏覽全片')}", lang); ok(f'語言 {lang}：{got}', got == want, want)
     c.close(); ok('嚴格 CSP 下沒有程式錯誤', not bad, bad)
     g = b.new_page(); g.route('**/film.json', lambda r: r.abort()); g.goto(url + 'basic.html'); g.wait_for_timeout(800); ok('讀不到資料時，仍看得見影片連結', g.locator('good-part a').is_visible())
+    # 升級的承諾：任何 1.x 元件都播得到 1.0 做的影片。這份 film-1.0.json 永遠不改；要改它，便是 2.0
+    old = json.loads((ROOT / 'tests/film-1.0.json').read_text('utf-8')); c = b.new_context(viewport=dict(width=390, height=780)); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); g.route('**/film.json', lambda r: r.fulfill(json=old)); g.goto(url + 'basic.html'); until(g, f'{Q}?.wall'); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_timeout(1500); g.locator('good-part .cell').nth(2).click(); g.wait_for_timeout(1800); s = g.evaluate(STATE); g.keyboard.press('Escape'); g.wait_for_timeout(1400); g.locator('good-part .row button').first.click(); g.wait_for_timeout(1800); ok('1.0 的影片資料：播得到，也瀏覽得到', s['layer'] == 'play' and g.evaluate(STATE)['layer'] == 'browse', s); c.close()
+    # 反過來：讀者的瀏覽器或網站仍是 1.0 的播放器，也要播得到今天做的影片；新舊播放器同在一頁也不出錯
+    free = serve(ROOT); was = (ROOT / 'tests/player-1.0.js').read_text('utf-8')
+    for page, name in (('/examples/basic.html', '短片'), ('/index.html#trip-1902', '長片')):
+        bad2 = []; c = b.new_context(viewport=dict(width=390, height=780)); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); g.on('pageerror', lambda e: bad2.append(str(e)[:200])); g.route('**/good-part*.js', lambda r: r.fulfill(body=was, content_type='text/javascript')); g.goto(free + page); until(g, f'{Q}?.wall'); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_timeout(1500); g.locator('good-part .cell').nth(2).click(); g.wait_for_timeout(2200); s = g.evaluate(STATE); g.keyboard.press('Escape'); g.wait_for_timeout(1500); g.locator('good-part .row button').first.click(); g.wait_for_timeout(2000); ok(f"1.0 的播放器播今天的{name}", g.evaluate("customElements.get('good-part').version") == '1.0.0' and s['layer'] == 'play' and g.evaluate(STATE)['layer'] == 'browse' and not bad2, [s, bad2]); c.close()
+    for first in ('old', 'new'):
+        bad2 = []; g = b.new_page(); g.on('pageerror', lambda e: bad2.append(str(e)[:200])); g.route('**/player-old.js', lambda r: r.fulfill(body=was, content_type='text/javascript')); g.goto(url + 'basic.html') if first == 'new' else (g.route('**/good-part*.js', lambda r: r.fulfill(body=was, content_type='text/javascript')), g.goto(url + 'basic.html')); until(g, f'{Q}?.wall'); g.unroute('**/good-part*.js') if first == 'old' else None
+        g.evaluate("src=>import(src)", '/player-old.js' if first == 'new' else '/dist/good-part.min.js?again'); g.wait_for_timeout(500); g.locator('good-part .cell').nth(1).click(); g.wait_for_timeout(1500); ok(f'同一頁有兩個版本（先載入{"舊" if first == "old" else "新"}的）', g.evaluate(STATE)['layer'] == 'play' and not bad2, bad2); g.close()
     # 長片放在不支援分段讀取的伺服器：不下載整條，並講清楚原因
     import http.server
     class Plain(http.server.SimpleHTTPRequestHandler):

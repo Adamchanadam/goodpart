@@ -14,8 +14,9 @@ The aim: someone who never presses play still follows the story, and is left wit
 - Put `"lang"` at the top level: `en`, `zh-Hant`, `ja`. All text is in that one language.
 - Length is counted in **units**. A Chinese, Japanese or Korean character is 1 unit; any other letter or mark is half; spaces are 0. So 22 units is about 44 English letters.
 - Write what a native speaker would say. Do not translate word for word.
-- Concrete, spoken, one thing per line. No "stunning" or "amazing", nothing that is not in the film.
+- Concrete, spoken, one thing per line. No "stunning" or "amazing". Nothing that is neither in the film nor in the person's brief.
 - Use that language's own punctuation and quotation marks.
+- With a brief, be specific: "Mei opens the shop at six", not "A woman opens a shop". `note` still says what the picture shows, for people who cannot see it.
 - Use short everyday words. A name or term that a reader may not know needs its meaning beside it.
 
 ## Panels: the wall
@@ -33,7 +34,7 @@ The aim: someone who never presses play still follows the story, and is left wit
 - `say`: sets the scene. At most one, at the start.
 - `ask`: a question whose answer really is in the film. `to` is the panel to open: the one with the answer, or the one that leads straight into it. `answer_at` is the second the answer appears. That panel's `peek` must end before it; the program checks.
 - `before`: the panel number the text comes before. For the very end, use the number of panels plus 1.
-- Transcripts are made by machine. Check names, terms and times against the picture. If the lines repeat or have nothing to do with the picture, they are probably song lyrics; ignore them.
+- You do not hear the film. Use what is said in it only when the brief holds a script or subtitles. Take times from the picture; subtitle times are a guide.
 
 ```json
 {

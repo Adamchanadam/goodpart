@@ -1,12 +1,38 @@
 # Guide
 
-[Settings](#settings) · [How readers use it](#how-readers-use-it) · [Languages](#languages) · [Hosting](#hosting) · [Control and events](#control-and-events) · [Browsers](#browsers) · [Make a film folder by hand](#make-a-film-folder-by-hand)
+[How it goes](#how-it-goes) · [Tell the AI about your film](#tell-the-ai-about-your-film) · [Settings](#settings) · [Update](#update) · [How readers use it](#how-readers-use-it) · [Languages](#languages) · [Hosting](#hosting) · [Control and events](#control-and-events) · [Browsers](#browsers) · [Make a film folder by hand](#make-a-film-folder-by-hand)
 
 To put it in WordPress, Astro, Hugo, Jekyll or Eleventy, see [Blogs](BLOGS.md).
 
+## How it goes
+
+You only type in your AI tool, in your own words and language. If you installed the skill, `/good-part` is enough (`$good-part` in Codex).
+
+1. **You give a film.** `/good-part`, then drag the video in or paste its path. If you type nothing more, the AI asks which video, once.
+2. **The AI works**, about 5 minutes for a one-minute film. If a tool is missing, it tells you which, and asks before installing.
+3. **You get a preview**, and what the film did not tell:
+
+   ```
+   - 0:42, the woman in the blue coat: who is she?
+   - 1:10, the harbour: which town?
+   ```
+
+4. **You answer as in a chat**: "She is Mei's mother. Leave the harbour out. Call the second topic First loaf. Show 6 scenes." Reload the preview and it is there.
+
+## Tell the AI about your film
+
+This is optional. The AI looks at the pictures of the film. It does not hear it, and it cannot know who someone is, which town it is, when it was, or how it should feel. Tell it in the same message:
+
+```
+About the film: Mei opens her bakery in Porto for the first time, May 2026. Her father bakes. Warm, not salesy. Call it "the shop", not "the store".
+```
+
+- For a longer brief, put a text file with the same name beside the video: `my-film.mp4` and `my-film.txt`. If the story is told in words, put the script or a subtitle file there (`my-film.srt`, `.vtt`): that is how the AI learns what is said.
+- You need not think of everything first. Adding or correcting a name later takes seconds. The film is not made again.
+
 ## Settings
 
-All optional.
+All optional. Try them on the preview page of your film, or on the [demo](https://adamchanadam.github.io/goodpart/?lang=en): move the controls and copy the code. Or tell your AI, for example: "show 6 scenes, use the cinema look, keep it 600 px wide".
 
 | Attribute | Values | Default |
 |---|---|---|
@@ -14,7 +40,20 @@ All optional.
 | `theme` | `gallery`, `cinema`, `soft` | matches your page |
 | `lang` | a language code | the page's language, then the film's |
 
+The wall fills the column it is in and arranges its scenes again when the width changes. To make it narrower, add `style="max-width:600px"`.
+
 To adjust the look by hand, set any of `--gp-accent`, `--gp-radius`, `--gp-gap`, `--gp-font` in your CSS.
+
+## Update
+
+| You use | To get the newest version |
+|---|---|
+| The two lines with `@1` | Nothing to do. It arrives by itself, within about a week |
+| A `goodpart` folder on your own site | Ask your AI to "update the GoodPart player on my site", or run `goodpart.py update PATH/TO/goodpart` |
+| The WordPress plugin | **Dashboard → Updates**. From 1.1.1 or older, upload the [new ZIP](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip) once and choose to replace |
+| The AI skill | It looks for a new version when it starts and asks you. By hand: `npx skills update good-part`, or get it again |
+
+Your films stay as they are. Every 1.x player plays every 1.x film, old or new. The player never looks for updates in your readers' browsers.
 
 ## How readers use it
 
@@ -44,7 +83,7 @@ To improve a translation, use [this form](https://github.com/Adamchanadam/goodpa
 - If the film folder is on another domain, that domain must allow cross-origin reads (CORS).
 - Works under a strict content policy: `default-src 'self'; media-src 'self' blob:`. Add the CDN to `script-src` if you use it.
 
-You can also download [`dist/good-part.min.js`](../dist/good-part.min.js) and host it yourself. The link inside the tag is what readers get if the component cannot run.
+You can also download [`dist/good-part.min.js`](../dist/good-part.min.js) and host it yourself. The link inside the tag is what readers get if the component cannot run. Open your page through a web address: double-clicking an HTML file does not work.
 
 ## Control and events
 
@@ -62,9 +101,11 @@ Events: `gp-layer`, `gp-play`, `gp-pause`, `gp-ended`, `gp-error`. They bubble, 
 
 Uses features found in Chrome and Edge 111, Safari 16.4, Firefox 113 and later. Browsing needs WebGL2. Without it that button is hidden, and the wall and player still work.
 
-Any 1.x component plays any film folder made by 1.x. Found a problem? [Report it here](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml).
+Found a problem? [Report it here](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml).
 
 ## Make a film folder by hand
+
+The first line downloads about 85 MB, sample films included.
 
 ```
 git clone --depth 1 https://github.com/Adamchanadam/goodpart goodpart-tool
@@ -82,6 +123,6 @@ python skills/good-part/scripts/goodpart.py check out --slug my-film
 python skills/good-part/scripts/goodpart.py preview out
 ```
 
-`check` tests the film in a browser and takes pictures of it. To change only the words later, edit `story.json` and run `words` instead of `build`.
+`check` tests the film in a browser and takes pictures of it; only this step needs Playwright. To change only the words later, edit `story.json` and run `words` instead of `build`.
 
 On macOS and Linux the command is usually `python3`. If the story breaks a rule, `build` tells you which one.

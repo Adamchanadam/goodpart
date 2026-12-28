@@ -7,7 +7,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 Put it in my blog post PATH/TO/POST.md.
 ```
 
-By hand, every system needs the same two things: the `goodpart` folder among its static files, and a few lines in the post. `embed` does both. Write `<!--good-part-->` in the post where the film belongs, then run the line for your system. After you change the film, run it again and the post is updated.
+By hand, every system needs the same two things: the `goodpart` folder among its static files, and a few lines in the post. The `embed` command of [the program that makes films](GUIDE.md#make-a-film-folder-by-hand) does both. Write `<!--good-part-->` in the post where the film belongs, then run the line for your system. After you change the film, run it again and the post is updated.
 
 | System | Command | The film goes to |
 |---|---|---|

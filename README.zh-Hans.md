@@ -26,7 +26,9 @@
 Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
 ```
 
-一分钟的视频约 5 分钟。加一句 `放进我的文章 PATH/TO/POST.md。`，它会连文章一起做好。
+一分钟的视频约 5 分钟。加一句 `放进我的文章 PATH/TO/POST.md。`，它会连文章一起做好。加 `视频背景：…`，写上人名、地点和气氛，说明就会用上。[还可以说什么](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+要做不止一条？运行一次 `npx skills add Adamchanadam/goodpart`，以后输入 `/good-part`，它会问你需要什么。
 
 **2. 或贴两行。** 先用示范视频试：
 
@@ -40,7 +42,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 ## 特色
 
 - **AI 做剪辑。** 挑场面、定主题、写每一句，你只改想改的。
-- **像你的博客。** 字体、颜色、圆角和深色模式都跟随网页，不用写样式。
+- **像你的博客。** 字体、颜色、圆角和深色模式都跟随网页。宽窄都可以，4 格至 12 格随你选。[放进你的版面试试](https://adamchanadam.github.io/goodpart/?lang=zh-Hans)。
 - **手机顺手。** 点、捏、滑、推；电脑用鼠标、滚轮和键盘。
 - **长片变短。** 最长 20 分钟，自动分章。示范页那条 12:51 的视频，按“看重点”只需 3:51。
 - **说读者的语言。** 按钮有 8 种语言，同一条视频可以有几种语言的说明。
@@ -48,7 +50,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 
 ## 更多
 
-- [使用指南](docs/GUIDE.md)（英文）：设置、手势、托管、接口、浏览器
+- [使用指南](docs/GUIDE.md)（英文）：设置、更新、手势、托管、接口、浏览器
 - [放进博客](docs/BLOGS.md)（英文）：WordPress、Astro、Hugo、Jekyll、Eleventy
 - [反馈问题](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 

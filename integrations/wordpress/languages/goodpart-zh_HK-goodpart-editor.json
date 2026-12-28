@@ -32,8 +32,26 @@
    "Change film": [
     "更換影片"
    ],
-   "Fonts, colours and corners follow your theme. Open the preview to try it.": [
-    "字體、顏色和圓角跟隨你的佈景主題。打開預覽便可試用。"
+   "Scenes": [
+    "格數"
+   ],
+   "Look": [
+    "風格"
+   ],
+   "Matches your site": [
+    "跟隨網站"
+   ],
+   "Gallery": [
+    "畫廊"
+   ],
+   "Cinema": [
+    "戲院"
+   ],
+   "Soft": [
+    "柔和"
+   ],
+   "Open the preview to try it.": [
+    "打開預覽便可試用。"
    ],
    "Delete from this site": [
     "由網站刪除"

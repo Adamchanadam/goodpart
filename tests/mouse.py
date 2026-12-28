@@ -6,6 +6,7 @@ with sync_playwright() as pw:
     rest = lambda: until(g, f'!{Q}.space||Math.abs({Q}.space.to-{Q}.space.c)<.01&&Math.abs({Q}.space.tX-{Q}.space.X)<.01'); wheel = lambda dx, dy, t=1300: (g.mouse.wheel(dx, dy), g.wait_for_timeout(t), rest(), st())[-1]   # 慢電腦上等它停定才讀
     key = lambda k: (g.keyboard.press(k), g.wait_for_timeout(1300), rest(), st())[-1]
     cell = lambda k: g.evaluate(f"(()=>{{const c={Q}.cells[{Q}.shown[{k}]].getBoundingClientRect();return [c.x+c.width/2,c.y+c.height/2]}})()")
+    ok('這個瀏覽器有 WebGL2（沒有顯示卡的電腦跑 Firefox，要在前面加 xvfb-run）', g.evaluate("!!document.createElement('canvas').getContext('webgl2')"))
     x, y = cell(2); g.mouse.move(x - 20, y); g.mouse.move(x, y, steps=5); g.wait_for_timeout(700); ok('滑鼠移過去，只有那格預覽', g.evaluate(f"{Q}.cells.filter(c=>c.matches('.hot.live')).length===1&&{Q}.peeks.filter(v=>!v.paused).length===1"))
     g.mouse.click(x, y); g.wait_for_timeout(1800); ok('點一下便播放', st()['layer'] == 'play', st()); g.mouse.move(W / 2, 250); s = wheel(0, 100, 1800); ok('播放時向下滾，回到瀏覽', s['layer'] == 'browse', s)
     g.evaluate(f'{Q}.space.turn(0)'); rest(); g.wait_for_timeout(500); g.evaluate(f'{Q}.space.go(1)'); g.wait_for_timeout(500); rest(); a = st()['at']; s = wheel(0, 100);   # 由第一個主題的第一格開始，免得一滾便到了下一道門

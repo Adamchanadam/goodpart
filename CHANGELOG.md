@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 (2026-12-28)
+
+- The demo page lets you change the number of scenes, the width and the look. The code and the sentence for your AI follow.
+- The preview page has the same controls for the scenes and the look.
+- Tell the AI what the film does not show: names, place, date, mood. It uses them in every line, and lists what it could not tell. [How](docs/GUIDE.md#tell-the-ai-about-your-film)
+- `embed` takes `--panels`, `--theme` and `--width`. The WordPress block has the same settings.
+- New versions: `doctor` says when one is out, `goodpart.py update` puts the newest player in a site's folder, and the WordPress plugin shows on the Updates page. [How to update](docs/GUIDE.md#update)
+- Type `/good-part` and nothing else: the AI finds or asks for the film, once, and starts. It asks before installing a missing tool, and works without the final check if you prefer. [How it goes](docs/GUIDE.md#how-it-goes)
+- A health check for contributors: `python tests/health.py`, and `skills/good-part-health` for the part that needs reading.
+- `embed` never puts an older player over a newer one.
+- The final check opens the Chrome or Edge you already have, on Windows, macOS and Linux.
+- Speech recognition is removed, so making a film never downloads a speech model. The AI works from the pictures; to give it what is said, put a script or a subtitle file (`.srt`, `.vtt`, `.txt`) with the film's name beside the video. [How](docs/GUIDE.md#tell-the-ai-about-your-film)
+
 ## 1.1.1 (2026-12-28)
 
 - A question on the wall now shows a play mark and the time it plays from, instead of a "See the answer" link.

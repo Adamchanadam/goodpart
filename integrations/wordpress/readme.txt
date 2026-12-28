@@ -4,7 +4,7 @@ Tags: video, player, block, gallery, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -18,16 +18,16 @@ An AI watches the whole film and sets out its best moments. Add the film to a po
 
 * One block. No code, no FTP.
 * Large films upload on any host, because they are sent in small parts.
-* Fonts, colours, corners and dark mode follow your theme.
+* Fonts, colours, corners and dark mode follow your theme. Choose how many scenes to show, or one of three looks.
 * Works on phones, with a mouse and with a keyboard. Buttons in eight languages.
-* Films stay on your own site. No account, no tracking, no other server.
+* Films stay on your own site. No account, no tracking. Your readers' browsers talk to no other server.
 
 = How it works =
 
 1. On your computer, ask an AI coding tool (Claude Code, Codex, Gemini CLI or Cursor): "Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4". It makes a folder.
 2. In your post, add the GoodPart block and choose that folder.
 
-In the classic editor or a page builder, use `[goodpart film="my-film"]`, where `my-film` is the name of the folder.
+In the classic editor or a page builder, use `[goodpart film="my-film"]`, where `my-film` is the name of the folder. You can add `panels="6"` and `theme="cinema"`.
 
 == Installation ==
 
@@ -40,6 +40,10 @@ In the classic editor or a page builder, use `[goodpart film="my-film"]`, where 
 
 No. The AI needs the video file on your computer to make the film folder.
 
+= How do I get new versions? =
+
+They appear under Dashboard, Updates, like any other plugin, and you can turn on automatic updates. When WordPress looks for updates, the plugin asks GitHub for its newest version number. That question does not carry your site's address. If you have version 1.1.1 or older, upload the new ZIP once and choose to replace the old one.
+
 = Who can add a film? =
 
 Anyone who can upload media. Replacing or deleting a film needs an editor, because other posts may use it.
@@ -49,6 +53,10 @@ Anyone who can upload media. Replacing or deleting a film needs an editor, becau
 They stay in `wp-content/uploads/goodpart/`. Posts show nothing in their place until the plugin is back.
 
 == Changelog ==
+
+= 1.2.0 =
+* Choose the number of scenes and the look in the block's settings.
+* New versions now appear on the Updates page.
 
 = 1.1.1 =
 * The question on the wall now shows the time it plays from.

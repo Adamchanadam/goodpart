@@ -1,6 +1,6 @@
 ( ( { apiFetch, blockEditor, blocks, components, element, i18n } ) => {
 	const { createElement: h, useEffect, useRef, useState } = element, { __, sprintf } = i18n;
-	const { BlockControls, InspectorControls, useBlockProps } = blockEditor, { Button, Notice, PanelBody, Placeholder, SelectControl, Spinner, ToolbarButton, ToolbarGroup } = components;
+	const { BlockControls, InspectorControls, useBlockProps } = blockEditor, { Button, Notice, PanelBody, Placeholder, RangeControl, SelectControl, Spinner, ToolbarButton, ToolbarGroup } = components;
 	const API = '/goodpart/v1/films', PART = 900 * 1024;      // Small enough for any host's upload limit.
 	const say = ( e ) => ( {
 		goodpart_film: __( 'This is not a GoodPart film folder. Choose the folder that holds film.json.', 'goodpart' ),
@@ -25,13 +25,13 @@
 		return apiFetch( { path: `${ API }/${ slug }`, method: 'POST' } );
 	}
 
-	function Edit( { attributes: { film }, setAttributes, clientId } ) {
+	function Edit( { attributes: { film, panels, theme }, setAttributes, clientId } ) {
 		const [ films, setFilms ] = useState( null ), [ pct, setPct ] = useState( null ), [ error, setError ] = useState( '' ), input = useRef(), props = useBlockProps();
 		const load = () => apiFetch( { path: API } ).then( setFilms, () => setFilms( [] ) ); useEffect( () => { load(); }, [] );
 		const mine = films?.find( ( f ) => f.slug === film );
 		const pick = async ( e ) => {
 			const list = [ ...e.target.files ]; e.target.value = ''; if ( ! list.length ) return; setError( '' );
-			try { const made = await send( list, films || [], setPct ); if ( made ) { await load(); setAttributes( { film: made.slug } ); } } catch ( x ) { setError( say( x ) ); }
+			try { const made = await send( list, films || [], setPct ); if ( made ) { await load(); setAttributes( { film: made.slug, panels: undefined } ); } } catch ( x ) { setError( say( x ) ); }
 			setPct( null );
 		};
 		const drop = async () => {
@@ -41,7 +41,10 @@
 		if ( ! films ) return h( 'div', props, h( Placeholder, { icon: 'video-alt3', label: 'GoodPart' }, h( Spinner ) ) );
 		if ( mine ) return h( 'div', props,
 			h( BlockControls, null, h( ToolbarGroup, null, h( ToolbarButton, { onClick: () => setAttributes( { film: '' } ) }, __( 'Change film', 'goodpart' ) ) ) ),
-			h( InspectorControls, null, h( PanelBody, { title: mine.title }, h( 'p', null, __( 'Fonts, colours and corners follow your theme. Open the preview to try it.', 'goodpart' ) ), h( Button, { variant: 'secondary', isDestructive: true, onClick: drop }, __( 'Delete from this site', 'goodpart' ) ) ) ),
+			h( InspectorControls, null, h( PanelBody, { title: mine.title }, 
+				h( RangeControl, { label: __( 'Scenes', 'goodpart' ), value: Math.min( panels || mine.panels, mine.panels ), min: 4, max: mine.panels, onChange: ( n ) => setAttributes( { panels: n >= mine.panels ? undefined : n } ), __next40pxDefaultSize: true, __nextHasNoMarginBottom: true } ),
+				h( SelectControl, { label: __( 'Look', 'goodpart' ), value: theme, options: [ [ '', __( 'Matches your site', 'goodpart' ) ], [ 'gallery', __( 'Gallery', 'goodpart' ) ], [ 'cinema', __( 'Cinema', 'goodpart' ) ], [ 'soft', __( 'Soft', 'goodpart' ) ] ].map( ( [ value, label ] ) => ( { value, label } ) ), onChange: ( v ) => setAttributes( { theme: v } ), __next40pxDefaultSize: true, __nextHasNoMarginBottom: true } ),
+				h( 'p', { style: { margin: '12px 0' } }, __( 'Open the preview to try it.', 'goodpart' ) ), h( Button, { variant: 'secondary', isDestructive: true, onClick: drop }, __( 'Delete from this site', 'goodpart' ) ) ) ),
 			error && h( Notice, { status: 'error', isDismissible: false }, error ),
 			h( 'div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 } }, mine.pictures.map( ( src ) => h( 'img', { key: src, src, alt: '', style: { display: 'block', width: '100%', aspectRatio: '4/3', objectFit: 'cover', borderRadius: 4 } } ) ) ),
 			h( 'p', { style: { margin: '8px 0 0', fontSize: '.85em', opacity: .75 } }, mine.title ) );

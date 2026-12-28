@@ -26,7 +26,9 @@
 Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
 ```
 
-1分の動画で約5分。`記事 PATH/TO/POST.md に入れてください。` と足せば、記事への配置まで行います。
+1分の動画で約5分。`記事 PATH/TO/POST.md に入れてください。` と足せば、記事への配置まで行います。`動画について：…` と人名、場所、雰囲気を足せば、説明に反映されます。[ほかに伝えられること](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+何本も作るなら、`npx skills add Adamchanadam/goodpart` を一度実行します。次からは `/good-part` と入力すれば、必要なことを聞いてくれます。
 
 **2. または2行を貼る。** 見本の動画ですぐ試せます。
 
@@ -40,7 +42,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 ## 特長
 
 - **編集は AI が。** 場面を選び、話題に名前を付け、すべての文を書きます。直したいところだけ直せます。
-- **ブログになじむ。** フォント、色、角の丸み、ダークモードはページに合わせます。
+- **ブログになじむ。** フォント、色、角の丸み、ダークモードはページに合わせます。幅は自由、場面は4つから12まで。[自分のレイアウトで試す](https://adamchanadam.github.io/goodpart/?lang=ja)。
 - **スマートフォンで気持ちよく。** タップ、ピンチ、スワイプ。パソコンではマウス、ホイール、キー。
 - **長い動画も短く。** 20分まで、章付き。デモの12分51秒の映画は、見どころだけなら3分51秒。
 - **読者の言葉で。** ボタンは8言語。1本の動画に複数の言語の説明を入れられます。
@@ -48,7 +50,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 
 ## もっと詳しく
 
-- [ガイド](docs/GUIDE.md)（英語）：設定、操作、ホスティング、API、ブラウザ
+- [ガイド](docs/GUIDE.md)（英語）：設定、更新、操作、ホスティング、API、ブラウザ
 - [ブログに置く](docs/BLOGS.md)（英語）：WordPress、Astro、Hugo、Jekyll、Eleventy
 - [問題を報告](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [開発に参加](CONTRIBUTING.md) · [更新履歴](CHANGELOG.md)
 

@@ -1,6 +1,6 @@
 {
   "name": "goodpart",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "An AI finds the moments worth seeing in your video. GoodPart turns them into a player for your blog: moving scenes, a door for each topic, and a start where you choose.",
   "keywords": [
     "video",
@@ -55,7 +55,7 @@
   "sideEffects": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "start": "npx --yes serve .",
+    "start": "npx serve .",
     "test": "python tests/run.py",
     "test:full": "python tests/run.py --full"
   },

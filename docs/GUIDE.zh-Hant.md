@@ -2,9 +2,35 @@
 
 要放進 WordPress、Astro、Hugo、Jekyll 或 Eleventy，見 [Blogs](BLOGS.md)（英文）。
 
+## 由開始到完成
+
+你只要在 AI 工具裡用自己的說話打字。裝了技能的話，輸入 `/good-part` 便可（Codex 是 `$good-part`）。
+
+1. **你給影片。** 輸入 `/good-part`，再把影片拖進來或貼上位置。甚麼都沒有寫，AI 會問一次用哪條影片。
+2. **AI 製作**，一分鐘的影片約 5 分鐘。欠工具時，它會說明欠甚麼，你同意才安裝。
+3. **你收到預覽**，和影片沒有說明的事：
+
+   ```
+   - 0:42 穿藍衣的女士是誰？
+   - 1:10 這是哪個海港？
+   ```
+
+4. **像聊天一樣回覆**：「她是阿美的媽媽。海港不用寫。第二個主題改叫『第一爐麵包』。只要 6 格。」重新整理預覽頁便見到。
+
+## 告訴 AI 這條影片的背景
+
+可以不寫。AI 只看畫面，聽不到聲音，也不會知道片中人是誰、在哪個城市、何時拍、想要甚麼氣氛。在同一個訊息告訴它便可：
+
+```
+影片背景：阿美 2026 年 5 月第一日開麵包店，地點在 Porto。做麵包的是她爸爸。語氣溫暖，不要像廣告。稱它「小店」，不要叫「商店」。
+```
+
+- 資料較多，便在影片旁邊放一個同名的文字檔：`my-film.mp4` 和 `my-film.txt`。影片主要靠說話交代內容的話，把講稿或字幕檔放在那裡（`my-film.srt`、`.vtt`），AI 才知道片中說了甚麼。
+- 不用一開始就想齊。日後補一個名字或改一句，只需幾秒，不用重做影片。
+
 ## 設定
 
-全部可以不寫。
+全部可以不寫。先在影片的預覽頁或[示範頁](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)拖一拖控制，再複製代碼；或者直接對 AI 說，例如：「只要 6 格，用戲院風格，放進 600 像素闊的欄位」。
 
 | 屬性 | 可填 | 不寫時 |
 |---|---|---|
@@ -12,7 +38,20 @@
 | `theme` | `gallery`、`cinema`、`soft` | 跟隨你的網頁 |
 | `lang` | 語言代碼 | 先跟網頁，再跟影片 |
 
+影片牆會填滿所在的欄位，闊度一變便重新排列。想窄一些，加 `style="max-width:600px"`。
+
 想自己調外觀，可在 CSS 寫 `--gp-accent`（主色）、`--gp-radius`（圓角）、`--gp-gap`（間距）、`--gp-font`（字體）。
+
+## 更新
+
+| 你用的是 | 怎樣取得新版 |
+|---|---|
+| 有 `@1` 的兩行代碼 | 不用做任何事，大約一星期內自動更新 |
+| 放在自己網站的 `goodpart` 資料夾 | 對 AI 說「更新我網站的 GoodPart 播放器」，或執行 `goodpart.py update 資料夾位置` |
+| WordPress 外掛 | 後台的「更新」頁。由 1.1.1 或更舊的版本升級，先上載一次[新壓縮檔](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip)，選擇取代 |
+| AI 技能 | 開始時會自己查有沒有新版，並先問你。也可執行 `npx skills update good-part`，或重新取得一次 |
+
+影片不用重做：任何 1.x 播放器都播得到任何 1.x 影片，新舊皆可。播放器不會在讀者的瀏覽器檢查更新。
 
 ## 讀者怎樣用
 
@@ -47,4 +86,4 @@
 
 所用功能見於 Chrome 和 Edge 111、Safari 16.4、Firefox 113 或以上。「瀏覽全片」需要 WebGL2；沒有便收起那個按鈕，影片牆和播放照常。
 
-任何 1.x 元件都能播放任何 1.x 做的影片資料夾。遇到問題，請[在這裡回報](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml)。
+遇到問題，請[在這裡回報](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml)。

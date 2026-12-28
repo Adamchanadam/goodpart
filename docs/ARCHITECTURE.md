@@ -71,7 +71,8 @@
 
 | 指令 | 查甚麼 | 時間 |
 |---|---|---|
-| `python tests/run.py` | 手機手勢、滑鼠鍵盤、套件、語言、嚴格 CSP、後備 | 約 3 分鐘 |
+| `python tests/health.py` | 程式、元件、外掛、示範頁和所有文件是否一致。不用裝任何套件 | 約 1 秒 |
+| `python tests/run.py` | 上述，另加手機手勢、滑鼠鍵盤、套件、語言、嚴格 CSP、後備 | 約 3 分鐘 |
 | `python tests/run.py --full` | 上述，另對三個範例完整驗收 | 約 30 分鐘 |
 | `goodpart.py check out --slug 名` | 只查這條片：檔案大小、每種語言和格數的排版、每道門和每一刻、播放，並拍圖。用戶做片時用 | 約 20 秒，每多一種語言約加 8 秒 |
 | `goodpart.py check out --slug 名 --full` | 元件的完整驗收，三層進退用預設的「顯像」；設環境變數 `GP_MOTION=space` 可查另一種。改了元件才用 | 每條約 7 分鐘 |
@@ -79,5 +80,5 @@
 - 測試用軟件繪圖，桌面大小的畫面會慢數倍，所以動作快慢要在真裝置判斷。
 - 截圖在 `shots/`。改了版面，除了看測試結果，也要親眼看圖。
 - WordPress 外掛在 `integrations/wordpress/`，`python scripts/wordpress.py` 做壓縮檔。網站沒有 MySQL 也可以測：WordPress 加 sqlite-database-integration，用 `php -d upload_max_filesize=2M -S` 開站。改了外掛要試：上載、欠檔、假檔、取代、刪除、作者權限、短代碼、6.5 舊版。
-- 換瀏覽器測試：`GP_BROWSER=firefox python tests/run.py`，或 `webkit`；手勢測試只限 Chromium。
+- 換瀏覽器測試：`GP_BROWSER=firefox python tests/run.py`，或 `webkit`；手勢測試只限 Chromium。沒有顯示卡的 Linux 跑 Firefox，前面加 `xvfb-run`，否則沒有 WebGL2。
 - 兩個 WebKit 的陷阱：`overflow:hidden` 的層仍會被焦點捲動，要用 `clip`；畫布移走再放回會見到最後一幀，沒有內容時要設為不可見。
