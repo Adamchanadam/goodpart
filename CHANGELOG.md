@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2 (2026-12-29)
+
+- `/good-part update` looks for a new version, gets it, and tells you which one you have. It does not ask for a film.
+- `doctor` always shows the version, and whether it is the newest.
+
 ## 1.4.1 (2026-12-29)
 
 - When `build` stops because the story breaks a rule, you can fix the story and build again. In 1.4.0 the second try could be refused with "holds other files".

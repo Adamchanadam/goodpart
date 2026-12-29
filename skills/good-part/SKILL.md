@@ -1,6 +1,6 @@
 ---
 name: good-part
-description: Turns a video file into a GoodPart, a web component that shows what the film is about before anyone presses play - a moving wall of scenes, a door for each topic, and a player that starts at the chosen moment. Use when someone gives a video file and wants it embedded, presented or quoted in an article or web page, asks for a "video wall", "storyboard" or "GoodPart", or does not want a plain cover-and-timeline player. Works in any language. 把影片做成可放進網頁的分鏡牆。
+description: Turns a video file into a GoodPart, a web component that shows what the film is about before anyone presses play - a moving wall of scenes, a door for each topic, and a player that starts at the chosen moment. Use when someone gives a video file and wants it embedded, presented or quoted in an article or web page, asks for a "video wall", "storyboard" or "GoodPart", wants to check for or get a new version of GoodPart, or does not want a plain cover-and-timeline player. Works in any language. 把影片做成可放進網頁的分鏡牆。
 license: MIT
 ---
 
@@ -26,6 +26,8 @@ Run `GP doctor` before you say anything else, so that everything you need to ask
 - A new version is out: offer it once, and carry on either way. To update, download the file above again and run its `GP setup`.
 
 If the person asked only to install, do that, then ask which video to begin with.
+
+If the person asked only to check for a new version or to update (`/good-part update`, or the same in any words), that is their yes. If `doctor` says a new version is out, get it, and run the new one's `GP doctor`. Then say in one line which version they have now and whether it is the newest, and stop. Do not ask for a video. If `doctor` could not look, say that, not that it is the newest.
 
 ## Start
 

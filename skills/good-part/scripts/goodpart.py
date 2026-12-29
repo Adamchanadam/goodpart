@@ -708,6 +708,7 @@ def doctor(a):
     row(seen, 'Browser for the check', 'Chrome or Edge is used for the final check only. Films can be made without it')
     mine, new = version(ROOT / 'assets/good-part.js'), newest()
     if new > mine: print(f'  new       GoodPart {dots(new)} is out, this is {dots(mine)}. To update, download {ZIP}, unpack it, and run its goodpart.py setup')
+    else: print(f'  {"ok      " if any(new) else "unknown "}  GoodPart {dots(mine):<15}' + ('  the newest version' if any(new) else '  could not reach GitHub to look for a newer one'))
     print('Not ready. Python is too old.' if old else 'Not set up yet.' if need else 'Ready.' if seen else 'Ready, without the final check.'); sys.exit(1 if need or old else 0)
 
 def check_all(a):                            # 開發元件時用：約 7 分鐘

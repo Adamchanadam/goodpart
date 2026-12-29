@@ -4,6 +4,8 @@ __pycache__/
 /out/
 /shots/
 /goodpart/
+/windows-test/
+/promo/*.jpg
 /.goodpart/
 .DS_Store
 Thumbs.db
