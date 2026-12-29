@@ -50,6 +50,10 @@ In the same message you can add names, place and mood, or a blog post to put it 
 - **It speaks your reader's language.** Buttons in 8 languages, and one film can carry its story in several.
 - **It is yours.** One 50 KB file, no dependencies, no account, no tracking. Your video stays on your site. Free under MIT.
 
+## Why I made it
+
+I'm not a YouTuber. I only share a video now and then. Doing it, I noticed that the big platforms mostly start from streaming and playback, and rarely from the content. The good moments are spread all through a film, and the reader sees one cover. They have to guess what is inside, and how long to wait for it. GoodPart puts those moments on the page before anyone presses play.
+
 ## More
 
 - [Guide](docs/GUIDE.md): settings, updates, gestures, hosting, events, making one by hand
