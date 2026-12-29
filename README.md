@@ -20,15 +20,17 @@ A `<video>` tag knows a film's cover and its length. GoodPart knows what happens
 
 ## Get started
 
-**1. Make one.** Paste this into Claude Code, Codex, Gemini CLI or Cursor:
+**1. Make one.** Say this to Claude Code, Codex, Antigravity, Gemini CLI or Cursor:
 
 ```
-Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
+Install GoodPart from https://github.com/Adamchanadam/goodpart and make one from my video. Ask me for the video.
 ```
 
-About 5 minutes for a one-minute film. Add `Put it in my blog post PATH/TO/POST.md.` and it does that too. Add `About the film: …` with names, place and mood, and the lines will use them. [More you can say](docs/GUIDE.md#tell-the-ai-about-your-film)
+The AI sets everything up by itself (usually under 60 MB, once; what you already have is not downloaded again) and asks for your video: drag it in. A one-minute film takes about 5 minutes. From then on, type `/good-part` in any folder.
 
-Making more than one? Run `npx skills add Adamchanadam/goodpart` once. From then on type `/good-part`, and it asks for what it needs.
+In the same message you can add names, place and mood, or a blog post to put it in. [What you can say](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+<sub>AI agents: read [SKILL.md](skills/good-part/SKILL.md) first, from "Setup".</sub>
 
 **2. Or paste two lines.** Try it now with the sample film:
 
@@ -54,7 +56,7 @@ Making more than one? Run `npx skills add Adamchanadam/goodpart` once. From then
 - [Blogs](docs/BLOGS.md): WordPress, Astro, Hugo, Jekyll, Eleventy
 - [Contributing](CONTRIBUTING.md) · [Report a problem](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [Changelog](CHANGELOG.md)
 
-You need Python 3.10, FFmpeg and an AI coding tool to make a film folder; the AI checks and tells you what to install. It takes video files up to 20 minutes, not YouTube links. Films that never change picture, such as one person talking to camera, are refused.
+You need a computer and one of these AI tools; the AI brings the rest. It takes video files up to 20 minutes, not YouTube links. Films that never change picture, such as one person talking to camera, are refused.
 
 Made by [Adam Chan](https://github.com/Adamchanadam), AI life curator. If GoodPart helps you, [buy me a coffee](https://ko-fi.com/adamchanadam).
 

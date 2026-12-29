@@ -3,8 +3,8 @@
 The easy way is to let your AI do it. In the folder of your blog:
 
 ```
-Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
-Put it in my blog post PATH/TO/POST.md.
+Install GoodPart from https://github.com/Adamchanadam/goodpart and make one from my video. Ask me for the video.
+Put it in my newest blog post.
 ```
 
 By hand, every system needs the same two things: the `goodpart` folder among its static files, and a few lines in the post. The `embed` command of [the program that makes films](GUIDE.md#make-a-film-folder-by-hand) does both. Write `<!--good-part-->` in the post where the film belongs, then run the line for your system. After you change the film, run it again and the post is updated.

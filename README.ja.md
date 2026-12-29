@@ -20,15 +20,17 @@
 
 ## はじめる
 
-**1. 作る。** この一文を Claude Code、Codex、Gemini CLI、Cursor に貼り付けます。
+**1. 作る。** Claude Code、Codex、Antigravity、Gemini CLI、Cursor のどれかに、こう伝えます：
 
 ```
-Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
+https://github.com/Adamchanadam/goodpart から GoodPart をインストールして、私の動画で一つ作ってください。動画は私に聞いてください。
 ```
 
-1分の動画で約5分。`記事 PATH/TO/POST.md に入れてください。` と足せば、記事への配置まで行います。`動画について：…` と人名、場所、雰囲気を足せば、説明に反映されます。[ほかに伝えられること](docs/GUIDE.md#tell-the-ai-about-your-film)
+AI が必要なものを自動で用意し（通常60 MB 未満、初回のみ。すでにあるものは使います）、動画を聞いてきます。ドラッグして渡してください。1分の動画で約5分です。次からは、どのフォルダでも `/good-part` と入力するだけです。
 
-何本も作るなら、`npx skills add Adamchanadam/goodpart` を一度実行します。次からは `/good-part` と入力すれば、必要なことを聞いてくれます。
+同じメッセージに、人名、場所、雰囲気や、入れたい記事を書き添えることもできます。[伝えられること](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+<sub>AI agents: read [SKILL.md](skills/good-part/SKILL.md) first, from "Setup".</sub>
 
 **2. または2行を貼る。** 見本の動画ですぐ試せます。
 
@@ -54,7 +56,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 - [ブログに置く](docs/BLOGS.md)（英語）：WordPress、Astro、Hugo、Jekyll、Eleventy
 - [問題を報告](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [開発に参加](CONTRIBUTING.md) · [更新履歴](CHANGELOG.md)
 
-制作には Python 3.10、FFmpeg、AI コーディングツールが必要です。最初に AI が確認し、足りないものを知らせます。対象は20分までの動画ファイルで、YouTube のリンクは使えません。カメラに向かって話すだけのように、画面がほとんど変わらない動画は作りません。
+必要なのは、パソコンと上記の AI ツールのどれか一つだけです。残りは AI が用意します。対象は20分までの動画ファイルで、YouTube のリンクは使えません。カメラに向かって話すだけのように、画面がほとんど変わらない動画は作りません。
 
 制作：[Adam Chan](https://github.com/Adamchanadam)｜AI 生活策展人（AI ライフ・キュレーター）。気に入ったら[コーヒーを一杯](https://ko-fi.com/adamchanadam)。
 

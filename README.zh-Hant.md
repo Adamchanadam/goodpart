@@ -4,7 +4,7 @@
 
 **AI 先看完整條影片，把精彩的時刻排在讀者眼前，做成你部落格裡的播放器。**
 
-**[即刻試用](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)** · [English](README.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
+**[立即試用](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)** · [English](README.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
 
 [![影片牆、每個主題一道門、播放器](promo/hero.webp)](https://adamchanadam.github.io/goodpart/?lang=zh-Hant)
 
@@ -20,15 +20,17 @@
 
 ## 開始使用
 
-**1. 做一條。** 把這句貼到 Claude Code、Codex、Gemini CLI 或 Cursor：
+**1. 做一條。** 對 Claude Code、Codex、Antigravity、Gemini CLI 或 Cursor 說這一句：
 
 ```
-Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
+請由 https://github.com/Adamchanadam/goodpart 安裝 GoodPart，然後用我的影片做一個。影片請向我要。
 ```
 
-一分鐘的影片約 5 分鐘。加一句 `放進我的文章 PATH/TO/POST.md。`，它會連文章一併做好。加 `影片背景：…`，寫上人名、地點和氣氛，說明便會用上。[還可以說甚麼](docs/GUIDE.zh-Hant.md#告訴-ai-這條影片的背景)
+AI 會自己裝好所需工具（通常不到 60 MB，只需一次；已有的不會重複下載），然後向你要影片：拖進去便可。一分鐘的影片約 5 分鐘做好。以後在任何資料夾輸入 `/good-part` 就行。
 
-會做多過一條？執行一次 `npx skills add Adamchanadam/goodpart`，以後輸入 `/good-part`，它會問你要甚麼。
+同一則訊息可以加上人名、地點和氣氛，或指明放進哪篇文章。[可以說甚麼](docs/GUIDE.zh-Hant.md#告訴-ai-這條影片的背景)
+
+<sub>AI agents: read [SKILL.md](skills/good-part/SKILL.md) first, from "Setup".</sub>
 
 **2. 或貼兩行。** 先用示範影片試：
 
@@ -54,7 +56,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 - [放進部落格](docs/BLOGS.md)：WordPress、Astro、Hugo、Jekyll、Eleventy
 - [回報問題](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [參與開發](CONTRIBUTING.md) · [更新紀錄](CHANGELOG.md)
 
-製作影片需要 Python 3.10、FFmpeg 和一個 AI 編程工具；AI 會先檢查，欠甚麼便告訴你怎樣裝。只收 20 分鐘以內的影片檔，不收 YouTube 連結。畫面由頭到尾差不多的影片，例如一個人對鏡頭說話，不會製作。
+你只需要一部電腦和上述其中一個 AI 工具，其餘由 AI 處理。只收 20 分鐘以內的影片檔，不收 YouTube 連結。畫面由頭到尾差不多的影片，例如一個人對鏡頭說話，不會製作。
 
 由 [Adam Chan](https://github.com/Adamchanadam)｜AI 生活策展人 製作。覺得有用，可以[請我喝杯咖啡](https://ko-fi.com/adamchanadam)。
 

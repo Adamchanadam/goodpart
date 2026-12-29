@@ -4,10 +4,10 @@
 
 ## 由開始到完成
 
-你只要在 AI 工具裡用自己的說話打字。裝了技能的話，輸入 `/good-part` 便可（Codex 是 `$good-part`）。
+你只要用自己的說話跟 AI 工具講。第一次說：「請由 https://github.com/Adamchanadam/goodpart 安裝 GoodPart」。以後在任何資料夾輸入 `/good-part` 便可（Codex 是 `$good-part`）。
 
-1. **你給影片。** 輸入 `/good-part`，再把影片拖進來或貼上位置。甚麼都沒有寫，AI 會問一次用哪條影片。
-2. **AI 製作**，一分鐘的影片約 5 分鐘。欠工具時，它會說明欠甚麼，你同意才安裝。
+1. **你給影片。** 輸入 `/good-part`，再把影片拖進來。甚麼都沒有寫，AI 會問一次用哪條影片。
+2. **AI 製作**，一分鐘的影片約 5 分鐘。第一次在一部電腦使用時，它會補上欠缺的工具：通常不到 60 MB，只需一次，放在自己的資料夾；已有的不會重複下載。
 3. **你收到預覽**，和影片沒有說明的事：
 
    ```
@@ -51,7 +51,7 @@
 | 有 `@1` 的兩行代碼 | 不用做任何事，大約一星期內自動更新 |
 | 放在自己網站的 `goodpart` 資料夾 | 對 AI 說「更新我網站的 GoodPart 播放器」，或執行 `goodpart.py update 資料夾位置` |
 | WordPress 外掛 | 後台的「更新」頁。由 1.1.1 或更舊的版本升級，先上載一次[新壓縮檔](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip)，選擇取代 |
-| AI 技能 | 開始時會自己查有沒有新版，並先問你。也可執行 `npx skills update good-part`，或重新取得一次 |
+| AI 技能 | 開始時會自己查有沒有新版，並先問你。你同意，AI 便會更新 |
 
 影片不用重做：任何 1.x 播放器都播得到任何 1.x 影片，新舊皆可。播放器不會在讀者的瀏覽器檢查更新。
 

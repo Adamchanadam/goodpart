@@ -8,6 +8,7 @@
 - The program that makes films is `skills/good-part/scripts/goodpart.py`.
 - Run `python -m pip install -r requirements.txt`, then `python tests/run.py` (about 3 minutes). Add `--full` before a release (about half an hour); it runs `check --full`, which tries every step of the component. The plain `check` looks only at one film.
 - Run `python tests/health.py` often: in a second it finds versions, commands, settings, links and translations that no longer agree. Before a release, ask your AI: `Follow skills/good-part-health/SKILL.md`. It reads everything from top to bottom, for contradictions, repeats and gaps.
+- `python scripts/skill.py` and `python scripts/wordpress.py` make the two files that go with every release: `good-part.zip` and `goodpart-wordpress.zip`.
 - If a film folder comes out wrong, fix the rule or the story, not the output.
 - No new dependencies in the component.
 

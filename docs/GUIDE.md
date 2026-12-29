@@ -6,10 +6,10 @@ To put it in WordPress, Astro, Hugo, Jekyll or Eleventy, see [Blogs](BLOGS.md).
 
 ## How it goes
 
-You only type in your AI tool, in your own words and language. If you installed the skill, `/good-part` is enough (`$good-part` in Codex).
+You only talk to your AI tool, in your own words and language. The first time, say: "Install GoodPart from https://github.com/Adamchanadam/goodpart". After that `/good-part` is enough, in any folder (`$good-part` in Codex).
 
-1. **You give a film.** `/good-part`, then drag the video in or paste its path. If you type nothing more, the AI asks which video, once.
-2. **The AI works**, about 5 minutes for a one-minute film. If a tool is missing, it tells you which, and asks before installing.
+1. **You give a film.** `/good-part`, then drag the video in. If you type nothing more, the AI asks which video, once.
+2. **The AI works**, about 5 minutes for a one-minute film. The first time on a computer it also gets the tools that are missing: usually under 60 MB, once, in a folder of their own.
 3. **You get a preview**, and what the film did not tell:
 
    ```
@@ -53,7 +53,7 @@ To adjust the look by hand, set any of `--gp-accent`, `--gp-radius`, `--gp-gap`,
 | The two lines with `@1` | Nothing to do. It arrives by itself, within about a week |
 | A `goodpart` folder on your own site | Ask your AI to "update the GoodPart player on my site", or run `goodpart.py update PATH/TO/goodpart` |
 | The WordPress plugin | **Dashboard → Updates**. From 1.1.1 or older, upload the [new ZIP](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip) once and choose to replace |
-| The AI skill | It looks for a new version when it starts and asks you. By hand: `npx skills update good-part`, or get it again |
+| The AI skill | It looks for a new version when it starts, and asks you. Say yes, and the AI does it |
 
 Your films stay as they are. Every 1.x player plays every 1.x film, old or new. The player never looks for updates in your readers' browsers.
 
@@ -107,24 +107,21 @@ Found a problem? [Report it here](https://github.com/Adamchanadam/goodpart/issue
 
 ## Make a film folder by hand
 
-The first line downloads about 85 MB, sample films included.
+For people who like to do it themselves, without an AI. You need Python 3.10 or newer. Download [good-part.zip](https://github.com/Adamchanadam/goodpart/releases/latest/download/good-part.zip) and unpack it. `setup` gets the tools that are missing, usually under 60 MB, into `~/.goodpart`.
 
 ```
-git clone --depth 1 https://github.com/Adamchanadam/goodpart goodpart-tool
-cd goodpart-tool
-python -m pip install -r requirements.txt
-python skills/good-part/scripts/goodpart.py doctor
-python skills/good-part/scripts/goodpart.py analyze VIDEO.mp4 work/my-film
+python good-part/scripts/goodpart.py setup
+python good-part/scripts/goodpart.py analyze VIDEO.mp4 work/my-film
 ```
 
 Now write `work/my-film/story.json`, following [the story rules](../skills/good-part/references/story-rules.md). The three [examples](../stories) show finished ones. Then:
 
 ```
-python skills/good-part/scripts/goodpart.py build work/my-film out --slug my-film
-python skills/good-part/scripts/goodpart.py check out --slug my-film
-python skills/good-part/scripts/goodpart.py preview out
+python good-part/scripts/goodpart.py build work/my-film out --slug my-film
+python good-part/scripts/goodpart.py check out --slug my-film
+python good-part/scripts/goodpart.py preview out
 ```
 
-`check` tests the film in a browser and takes pictures of it; only this step needs Playwright. To change only the words later, edit `story.json` and run `words` instead of `build`.
+`check` tests the film in your own Chrome or Edge and takes pictures of it. To change only the words later, edit `story.json` and run `words` instead of `build`.
 
 On macOS and Linux the command is usually `python3`. If the story breaks a rule, `build` tells you which one.

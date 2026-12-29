@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """GoodPart: turn a video file into a film folder for the <good-part> web component.
   goodpart.py doctor                           check that this computer has what is needed
+  goodpart.py setup                            get what is missing, and add the skill to the AI tools here; needs no admin rights
   goodpart.py analyze VIDEO WORK               measure the film, find the cuts, draw overview sheets
+  goodpart.py frame   WORK SECOND ...          take single frames out, to look at
   (then write WORK/story.json, following references/story-rules.md)
   goodpart.py build   WORK OUT --slug NAME     check the story, lay out, compress, assemble OUT/NAME/
   goodpart.py words   WORK OUT --slug NAME     apply changed lines or more languages (WORK/story.<lang>.json) without re-encoding
@@ -11,12 +13,15 @@
 """
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
-import argparse, functools, http.server, importlib.util, json, math, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, functools, http.server, importlib, json, math, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
+LIB = Path.home() / f'.goodpart/py{sys.version_info.major}{sys.version_info.minor}'   # setup 把套件放在這裡，不碰系統的 Python；按 Python 版本分開，換了版本也不會撞
+if LIB.is_dir(): sys.path.insert(0, str(LIB))
 try: import numpy as np
-except ImportError: np = None                # 未裝套件時，doctor 仍要能執行
+except ImportError: np = None                # 未裝套件時，doctor 和 setup 仍要能執行
 
 ROOT = Path(__file__).resolve().parent.parent
+ZIP = 'https://github.com/Adamchanadam/goodpart/releases/latest/download/good-part.zip'
 DOOR = .8                                    # 門的闊高比
 MIN_PANELS, MAX_PANELS = 4, 12   # 預先排好 4 格至全部；1 至 3 格由元件自己排（few()），所以不用寫進 film.json
 SEE = .82                         # 每格重點範圍至少要看得見的比例
@@ -38,7 +43,7 @@ def browser(pw):                             # 真的開一次：先用電腦已
     for how in ({'channel': 'chrome'}, {'channel': 'msedge'}, *({'executable_path': x} for x in map(shutil.which, ('google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser')) if x), {}):
         try: return pw.chromium.launch(**how, **gl)
         except Exception as e: why = str(e)
-    raise SystemExit(f'✗ No browser could be started. Run "goodpart.py doctor" to see how to install one\n{why[:300]}')
+    raise SystemExit(f'✗ No browser could be started. Google Chrome or Microsoft Edge will do\n{why[:300]}')
 def die(msg): sys.exit('✗ ' + msg)
 # ───────── 版本 ───────── 只有一個來源：元件內的 static version
 def version(p): m = re.search(r'static version ?= ?[\'"](\d+)\.(\d+)\.(\d+)', Path(p).read_text('utf-8', 'replace')) if Path(p).is_file() else None; return tuple(map(int, m.groups())) if m else (0, 0, 0)
@@ -62,11 +67,32 @@ def update(a):
     if not (d / 'good-part.js').is_file(): die(f'There is no good-part.js in {d}' + ('. This site uses good-part.min.js: download the new one from https://cdn.jsdelivr.net/gh/Adamchanadam/goodpart@1/dist/good-part.min.js' if (d / 'good-part.min.js').is_file() else ''))
     was, now = player(d); print(f'✓ The player in {d} is {dots(now)}. ' + ('It was already up to date.' if was == now else ('Its version could not be read before. ' if was == (0, 0, 0) else f'It was {dots(was)}. ') + 'Publish the site as usual. The films did not change.'))
 def size(x): return math.ceil(sum(1 if ord(c) > 0x2E7F else .5 for c in x or '' if not c.isspace()))   # 字數：中日韓字計 1，其他字母和符號計半個，所以各種語言用同一把尺
-def run(*a):
-    if not shutil.which(a[0]): die(f'{a[0]} was not found. Run "goodpart.py doctor" to see how to install it')
-    r = subprocess.run([str(x) for x in a], capture_output=True, encoding='utf-8', errors='replace')
-    if r.returncode: die(f'{a[0]} failed: {r.stderr[-600:]}')
+@functools.lru_cache(None)
+def ffmpeg():                                # 電腦原有的若功能齊全便用它，不用下載；否則用 setup 附來的。兩者都要查：舊版附來的也可能欠功能
+    def bundled():
+        os.environ.pop('IMAGEIO_FFMPEG_EXE', None)
+        try: import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception: return None
+    for find in (lambda: shutil.which('ffmpeg'), bundled):
+        exe = find()
+        if not exe: continue
+        try: has = ''.join(subprocess.run([exe, '-hide_banner', x], capture_output=True, encoding='utf-8', errors='replace').stdout for x in ('-encoders', '-filters'))
+        except OSError: continue
+        if all(re.search(rf'^ \S+ +{x} ', has, re.M) for x in ('libx264', 'libwebp', 'aac', 'drawtext', 'gblur')): return exe
+def run(*a, fine=False):
+    if not ffmpeg(): die('FFmpeg was not found. Run "goodpart.py setup"')
+    r = subprocess.run([ffmpeg(), *map(str, a[1:])], capture_output=True, encoding='utf-8', errors='replace')
+    if r.returncode and not fine: die(f'{a[0]} failed: {r.stderr[-600:]}')
     return r
+def probe(src):                              # 只用 ffmpeg 讀影片資料，不用另一個程式 ffprobe
+    s = run('ffmpeg', '-hide_banner', '-i', src, fine=True).stderr; d = re.search(r'^  Duration: (?:(\d+):(\d+):([\d.]+)|N/A)', s, re.M); v = re.search(r'^  Stream #[^\n]*?: Video: (?![^\n]*attached pic)[^\n]*?[ ,](\d{2,5})x(\d{2,5})[ ,\[][^\n]*((?:\n {4,}[^\n]*)*)', s, re.M)      # 只認行首固定的縮排：標題和檔名內相似的字不算
+    if not d or not v: die('This file has no video in it that can be read')
+    if not d[1]: die('This file does not say how long it is, as some screen recordings do not. Save it again as MP4, and use that')
+    turn = re.search(r'rotat\w*\s*(?:of|:)\s*(-?\d+)', v[3]); tags = {}
+    for k, x in re.findall(r'^    (\w+)\s*: (.*)$', s[:d.start()], re.M): tags.setdefault(k.lower(), x.strip())
+    return dict(duration=int(d[1]) * 3600 + int(d[2]) * 60 + float(d[3]), w=int(v[1]), h=int(v[2]), turn=abs(int(turn[1])) if turn else 0, audio=bool(re.search(r'^  Stream #[^\n]*?: Audio: ', s, re.M)), tags=tags)
+def frame(a):
+    A = analysis(Path(a.work)); [run('ffmpeg', '-v', 'error', '-y', '-ss', t, '-i', A['source'], '-frames:v', 1, '-vf', "scale='min(1280,iw)':-2", '-q:v', 3, Path(a.work) / f'frame_{t:g}.jpg') for t in a.seconds]; print('✓', *[f'{a.work}/frame_{t:g}.jpg' for t in a.seconds])
 def many(jobs):                              # 幾個 ffmpeg 同時跑；先後不影響結果
     with ThreadPoolExecutor(max(2, min(4, os.cpu_count() or 2))) as ex: return [f.result() for f in [ex.submit(j) for j in jobs]]
 def load(p): return json.loads(Path(p).read_text('utf-8'))
@@ -82,18 +108,16 @@ FONT = next((f for f in ('C:/Windows/Fonts/arial.ttf', '/System/Library/Fonts/Su
 # ───────── 1 analyze ─────────
 def analyze(a):
     src, w = Path(a.video).resolve(), Path(a.work); w.mkdir(parents=True, exist_ok=True)
-    info = json.loads(run('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', src).stdout)
-    v = next((s for s in info['streams'] if s['codec_type'] == 'video'), None) or die('This file has no video in it')
-    dur = float(info['format']['duration'])
+    if not src.is_file(): die(f'There is no file {src}')
+    info = probe(src); dur = info['duration']
     if dur > MAX_SECONDS: die(f'This film is {dur / 60:.1f} minutes long. The limit is {MAX_SECONDS // 60}. Cut it, or use only the part you want')
-    rot = next((abs(int(x.get('rotation', 0))) for x in v.get('side_data_list', []) if 'rotation' in x), 0)
-    W, H = (v['height'], v['width']) if rot in (90, 270) else (v['width'], v['height'])
+    W, H = (info['h'], info['w']) if info['turn'] in (90, 270) else (info['w'], info['h'])
     # 影片只讀一次，同時得出：剪接點、亮度、固定邊緣、總覽圖
     for old in w.glob('sheet_*.jpg'): old.unlink()
     sw, sh = 160, max(2, round(160 * H / W / 2) * 2); n = 48; step = max(1.0, dur / (64 if dur <= LONG else 160)); cols = 8 if H > W else 4; tw = 216 if H > W else 430; font = "fontfile='" + FONT.replace(':', '\\:') + "':" if FONT else ''
-    log = run('ffmpeg', '-v', 'info', '-y', '-i', src, '-filter_complex', f"[0:v]split=4[a][b][c][d];[a]scale=270:-2,select='gt(scene,0.25)',metadata=print[s];[b]fps=10,scale=32:18,format=gray[l];[c]fps={n/dur:.5f},scale={sw}:{sh},format=gray[f];[d]scale={tw}:-2,drawtext={font}text='%{{pts\\:hms}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black:x=4:y=4,fps=1/{step:.4f}:round=down,tile={cols}x4[t]",
+    log = run('ffmpeg', '-v', 'info', '-y', '-i', src, '-filter_complex', f"[0:v]split=4[a][b][c][d];[a]scale=270:-2,select='eq(n,0)+gt(scene,0.25)',metadata=print[s];[b]fps=10,scale=32:18,format=gray[l];[c]fps={n/dur:.5f},scale={sw}:{sh},format=gray[f];[d]scale={tw}:-2,drawtext={font}text='%{{pts\\:hms}}':fontcolor=yellow:fontsize=20:box=1:boxcolor=black:x=4:y=4,fps=1/{step:.4f}:round=down,tile={cols}x4[t]",
         '-map', '[s]', '-f', 'null', '-', '-map', '[l]', '-f', 'rawvideo', w / 'lum.raw', '-map', '[f]', '-f', 'rawvideo', w / 'edge.raw', '-map', '[t]', '-q:v', '3', w / 'sheet_%d.jpg').stderr
-    cuts = [0.0] + [round(float(t), 3) for t in re.findall(r'pts_time:([\d.]+)', log)]
+    cuts = [0.0] + [round(float(t), 3) for t in re.findall(r'pts_time:([\d.]+)', log)[1:]]   # 第一格必選：整條片沒有換鏡時，新版 ffmpeg 見到沒有輸出便當作失敗
     # 淡出淡入沒有硬剪接，靠亮度找：暗到近乎全黑，兩邊都明顯較亮，最暗一刻便是換場
     g = (w / 'lum.raw').read_bytes(); raw = (w / 'edge.raw').read_bytes(); (w / 'lum.raw').unlink(); (w / 'edge.raw').unlink()
     lum = np.frombuffer(g, np.uint8)[:len(g)//576*576].reshape(-1, 576).astype(np.float32).mean(1)
@@ -115,8 +139,8 @@ def analyze(a):
     (y0, y1), (x0, x1) = span(move.mean(1)), span(move.mean(0))
     px, py = 1 / sw, 1 / sh   # 量度時一點的大小；收入一點，格邊才不會見到黑線
     safe = [x0 and x0 + px, y0 and y0 + py, 0, 0]; safe[2] = (x1 if x1 == 1 else x1 - px) - safe[0]; safe[3] = (y1 if y1 == 1 else y1 - py) - safe[1]
-    out = dict(source=str(src), duration=round(dur, 3), w=W, h=H, cuts=cuts, safe=[round(float(x), 3) for x in safe], audio=any(s['codec_type'] == 'audio' for s in info['streams']))
-    tags = {k.lower(): v for k, v in (info['format'].get('tags') or {}).items() if k.lower() in ('title', 'artist', 'copyright', 'comment', 'description')}
+    out = dict(source=str(src), duration=round(dur, 3), w=W, h=H, cuts=cuts, safe=[round(float(x), 3) for x in safe], audio=info['audio'])
+    tags = {k: v for k, v in info['tags'].items() if k in ('title', 'artist', 'copyright', 'comment', 'description')}
     if tags: out['tags'] = tags
     # 畫面種類：由頭到尾幾乎同一個畫面的片（例如對鏡說話），多格預覽只會重複
     small = f[:, ::4, ::4].reshape(len(f), -1); gap = np.abs(small[:, None] - small[None]).mean(2); out['variety'] = round(float(np.median(gap[np.triu_indices(len(f), 1)])), 1)
@@ -214,8 +238,12 @@ def layout(s, A, n):
     return {m: solve(seq, M) for m, M in MODES.items()}
 
 # ───────── 2 build：壓縮與組裝 ─────────
+def mine(f): return '<title>GoodPart preview</title>' in f.read_text('utf-8', 'replace')
+def ours(out, med):                          # 之後會清空 med、改寫 index.html：先確定兩者都是 GoodPart 自己做的
+    if med.exists() and not (med / 'film.json').is_file() and any(not re.fullmatch(r'(p?\d+|full|fold|(door|map|strip)\d*)\.(webp|mp4)', f.name) for f in med.iterdir()): die(f'{med} holds other files. Choose another --slug or another folder')
+    if (i := out / 'index.html').is_file() and not mine(i): die(f'{i} is a page of your own. Choose another folder for the films, such as goodpart')
 def build(a):
-    w, out = Path(a.work), Path(a.out); A, s = analysis(w), load(w / 'story.json'); validate(s, A)
+    w, out = Path(a.work), Path(a.out); ours(out, out / a.slug); A, s = analysis(w), load(w / 'story.json'); validate(s, A)
     for i, p in enumerate(s['panels'], 1):
         x = [c for c in A['cuts'] if p['peek'][0] + .2 < c < p['peek'][1] - .2]
         if x: print(f'  note: the preview of panel {i} runs across a cut at {x[0]}')
@@ -564,7 +592,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             with f.open('rb') as h: h.seek(lo); s.wfile.write(h.read(hi - lo + 1))
         except OSError: pass
 def preview(a):                              # 影片資料夾有預覽頁；別的資料夾便當成網站，原樣打開
-    out = Path(a.out).resolve(); films = list(out.glob('*/film.json')); pages = sorted(out.glob('*.html'))
+    out = Path(a.out).resolve(); films = list(out.glob('*/film.json')); pages = sorted(out.glob('*.html')); films = films if not (out / 'index.html').is_file() or mine(out / 'index.html') else []      # 用戶自己的首頁：當成網站打開，不改寫
     if not films and not pages: die(f'No films and no web pages in {out}')
     if films: page(out, 'preview.html', out / 'index.html')
     for port in range(a.port, a.port + 20):      # 這個埠已有人用，便試下一個
@@ -579,9 +607,9 @@ def preview(a):                              # 影片資料夾有預覽頁；別
 def check(a):
     """只查這條片：檔案大小、每種語言和格數的排版、每道門和每一刻、播放。順便拍下手機和電腦看到甚麼。元件本身的完整測試用 --full。"""
     if a.full: return check_all(a)
-    try: from playwright.sync_api import sync_playwright
-    except ImportError: die('The check needs Playwright, and it is not installed. The film folder is already made and is not changed. Run "goodpart.py doctor" to see how to install it')
     from PIL import Image
+    from chrome import Chrome, Page
+    import signal; signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))      # 被 AI 工具限時中止時，也會先關掉瀏覽器
     import threading
     out = Path(a.out); q = load(out / a.slug / 'film.json'); shots = Path(a.shots or tempfile.mkdtemp()); shots.mkdir(parents=True, exist_ok=True); Q = "document.querySelector('good-part')"; walls, doors, bad, count = [], [], [], 0
     def ok(good, why):
@@ -596,10 +624,11 @@ def check(a):
         return x
     h = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('R', (H,), dict(ranged=True, pages={'/check.html': page(out, 'preview.html')})), directory=str(out))); threading.Thread(target=h.serve_forever, daemon=True).start()
     langs = [q.get('lang') or 'en', *q.get('words', {})]; still = f'{Q}.p===.5&&{Q}.goal===.5&&{Q}.space.calm'
-    with sync_playwright() as pw:
-        b = browser(pw)
+    try: b = Chrome()
+    except (RuntimeError, OSError) as e: die(f'{e}. The film folder is already made and is not changed')
+    try:
         for W, Hh in ((390, 780), (1200, 780)):
-            where = 'phone' if W < 700 else 'computer'; c = b.new_context(viewport=dict(width=W, height=Hh), has_touch=W < 700, is_mobile=W < 700); c.add_init_script("localStorage.setItem('gp-pinch',9)"); g = c.new_page(); g.on('pageerror', lambda e: bad.append(f'page error: {e}')); g.goto(f'http://127.0.0.1:{h.server_port}/check.html#{a.slug}')
+            where = 'phone' if W < 700 else 'computer'; g = Page(b, W, Hh, W < 700, "localStorage.setItem('gp-pinch',9)", lambda e: bad.append(f'page error: {e}')); g.goto(f'http://127.0.0.1:{h.server_port}/check.html#{a.slug}')
             for L in langs:
                 if L != langs[0]: g.evaluate(f'(lang={json.dumps(L)},show())')
                 g.wait_for_function(f'!!{Q}?.wall', timeout=60000); g.evaluate(f'{Q}.scrollIntoView()'); g.wait_for_function(f'!{Q}.arriving&&{Q}.v.readyState>1&&{Q}.mapImg?.complete!==false', timeout=60000)
@@ -607,22 +636,22 @@ def check(a):
                     g.evaluate(f"{Q}.setAttribute('panels',{n})"); g.wait_for_timeout(60); x = g.evaluate(FIT); at = f'{where}, {L}, {n} panels'
                     ok(x['over'] <= 0, f'{at}: the page scrolls sideways'); ok(x['text'] <= 1, f'{at}: a text does not fit'); ok(x['see'] >= SEE - .03, f'{at}: panel {x["at"]} shows only {x["see"]:.0%} of its focus')
                 g.evaluate(f"{Q}.removeAttribute('panels')"); g.wait_for_timeout(200)
-                if L == langs[0]: g.evaluate(f"{Q}.halt()"); g.wait_for_timeout(450); f = shots / f'_w{W}.png'; g.locator('good-part').screenshot(path=f); walls.append(Image.open(f).convert('RGB'))
+                if L == langs[0]: g.evaluate(f"{Q}.halt()"); g.wait_for_timeout(450); f = shots / f'_w{W}.png'; g.screenshot(f, Q); walls.append(Image.open(f).convert('RGB'))
                 if q.get('map') and not g.evaluate(f'{Q}.mapBtn.hidden'):
                     g.evaluate(f'{Q}.explore()'); g.wait_for_function(still, timeout=20000); found = g.evaluate(REST); ok(not found, '; '.join(f'{where}, {L}, "{x[1]}": {plain(", ".join(map(str, x[2:])))}' for x in found)); count += g.evaluate(f'{Q}.space.st.length') - 1
                     if L == langs[0]:
                         row = []
-                        for k in range(g.evaluate(f'{Q}.space.doors.length')): g.evaluate(f'{Q}.space.jump({Q}.space.doors[{k}].i,true)'); g.wait_for_timeout(250); g.wait_for_function(still, timeout=9000); f = shots / f'_d{W}-{k}.png'; g.screenshot(path=f); row.append(Image.open(f).convert('RGB'))
+                        for k in range(g.evaluate(f'{Q}.space.doors.length')): g.evaluate(f'{Q}.space.jump({Q}.space.doors[{k}].i,true)'); g.wait_for_timeout(250); g.wait_for_function(still, timeout=9000); f = shots / f'_d{W}-{k}.png'; g.screenshot(f); row.append(Image.open(f).convert('RGB'))
                         doors.append(row)
                     g.evaluate(f"{Q}.go('article')"); g.wait_for_function(f'{Q}.mode==="idle"||{Q}.mode==="relay"', timeout=20000)
                 if L == langs[0]:
-                    k = len(q['panels']) // 2; T = q['panels'][k]['t']; cell = g.locator('good-part .cell').nth(k); cell.scroll_into_view_if_needed(); cell.click()
+                    k = len(q['panels']) // 2; T = q['panels'][k]['t']; g.click(f'{Q}.cells[{k}]')
                     try: g.wait_for_function(f'!{Q}.v.paused&&{Q}.v.currentTime>{T}&&{Q}.v.currentTime<{T}+8&&!{Q}.v.muted', timeout=20000); good = True
                     except Exception: good = False
                     ok(good, f'{where}: panel {k + 1} does not play from {T}'); g.evaluate(f"{Q}.go('article')"); g.wait_for_function(f'{Q}.mode==="idle"||{Q}.mode==="relay"', timeout=20000)
-            c.close()
-        b.close()
-    h.shutdown()
+            g.close()
+    except (RuntimeError, TimeoutError) as e: die(f'The film did not work in the browser. {e}' + ''.join('\n  ✗ ' + x for x in bad))
+    finally: b.close(); h.shutdown()
     def join(rows, name):
         S = Image.new('RGB', (max(sum(i.width + 8 for i in r) for r in rows), sum(max(i.height for i in r) + 8 for r in rows)), '#888'); y = 0
         for r in rows:
@@ -632,32 +661,58 @@ def check(a):
         S.save(shots / name)
     small = lambda i, w: i.resize((w, round(i.height * w / i.width))); join([[walls[0], small(walls[1], 900)]], 'wall.png'); names = ['wall.png']
     for row, name, w, n in zip(doors, ('doors-phone.png', 'doors-computer.png'), (300, 640), (5, 3)): I = [small(i, w) for i in row]; join([I[k:k + n] for k in range(0, len(I), n)], name); names.append(name)
-    for f in shots.glob('_*.png'): f.unlink()
+    for f in shots.glob('_[wd][0-9]*.png'): f.unlink()
     print(f'Checks: {count - len(bad)} of {count} passed.', *['✗ ' + x for x in bad], 'Now look at these pictures:', *[str(shots / n) for n in names], sep='\n  '); sys.exit(1 if bad else 0)
 
-def doctor(a):
-    osx, win = sys.platform == 'darwin', os.name == 'nt'; py = next((n for n in ('python3', 'python', 'py') if (w := shutil.which(n)) and Path(w) == Path(sys.executable)), f'"{sys.executable}"')   # 要裝進正在用的這個 Python，不是電腦上另一個
-    bad = less = 0
-    def row(ok, name, fix='', extra=False):       # extra：只用於最後檢查，沒有也做得到影片
-        nonlocal bad, less; bad += not ok and not extra; less += not ok and extra; print(f"  {'ok      ' if ok else 'optional' if extra else 'missing '}  {name:<14}{'' if ok else fix}")
-    has = lambda m: importlib.util.find_spec(m) is not None
-    print('GoodPart doctor'); row(sys.version_info >= (3, 10), f'Python {sys.version_info.major}.{sys.version_info.minor}', 'winget install Python.Python.3.12' if win else 'brew install python' if osx else 'sudo apt install python3')
-    row(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg', 'winget install Gyan.FFmpeg   (over 100 MB; then open a new terminal)' if win else 'brew install ffmpeg' if osx else 'sudo apt install ffmpeg')
-    row(has('numpy') and has('PIL'), 'numpy, Pillow', f'{py} -m pip install numpy Pillow   (about 25 MB)'); row(has('playwright'), 'Playwright', f'{py} -m pip install playwright   (about 55 MB, for the final check)', True)
-    def opens():
+NEEDS = {'numpy': ('numpy', 16), 'PIL': ('Pillow', 7), 'imageio_ffmpeg': ('imageio-ffmpeg', 35)}   # 載入用的名稱：安裝用的名稱（與 requirements.txt 相同）和大約大小 MB
+def works(m):                                # 真的載入一次：上次下載到一半的，也算欠缺
+    try: importlib.import_module(m); return True
+    except Exception: return False
+def missing(): return [m for m in NEEDS if not (ffmpeg() if m == 'imageio_ffmpeg' else works(m))]      # 已有的不再下載
+megabytes = lambda need: sum(NEEDS[m][1] for m in need)
+def homes():                                 # 各 AI 工具讀技能的位置：.agents 是共用的（Codex、Gemini CLI、Cursor 等）；Claude 和 Antigravity 另有自己的，裝了才放
+    own, g = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude'), Path.home() / '.gemini'
+    return [Path.home() / '.agents/skills', *([own / 'skills'] if own.is_dir() else []), *([g / 'config/skills'] if any((g / x).exists() for x in ('antigravity', 'antigravity-ide', 'antigravity-cli', 'config')) else [])]
+def setup(a):
+    """一次過裝好：套件放進 ~/.goodpart，技能放進各 AI 工具的位置。不用管理員權限，可以重複執行。"""
+    if sys.version_info < (3, 10): die(f'Python 3.10 or newer is needed, this is {sys.version_info.major}.{sys.version_info.minor}')
+    need = missing()
+    if need:
+        print(f'Getting {", ".join(NEEDS[m][0] for m in need)}, about {megabytes(need)} MB, into {LIB} …', flush=True); pip = [sys.executable, '-m', 'pip']
+        if subprocess.run([*pip, '--version'], capture_output=True).returncode and subprocess.run([sys.executable, '-m', 'ensurepip'], capture_output=True).returncode: die('This Python has no pip. ' + ('Run: sudo apt install python3-pip' if sys.platform == 'linux' else 'Install Python from python.org'))
+        r = subprocess.run([*pip, 'install', '--quiet', '--no-user', '--disable-pip-version-check', '--upgrade', '--only-binary=:all:', '--target', str(LIB), *(x for x in (ROOT / 'scripts/requirements.txt').read_text('utf-8').splitlines() if any(x.startswith(NEEDS[m][0]) for m in need))], capture_output=True, encoding='utf-8', errors='replace')
+        if r.returncode: die('The download did not finish. Run this again. ' + r.stderr[-500:])
+    done = []; where = [h.resolve() for h in homes()]
+    for home in homes():
+        to = home / 'good-part'; real = to.resolve()
+        if real == ROOT.resolve() or real in done or real.parent not in where: continue          # 已在這裡，或由 npx 連到同一份，或是用戶自己連去別處的
+        if to.exists() and not re.search(r'^name: good-part$', (to / 'SKILL.md').read_text('utf-8', 'replace') if (to / 'SKILL.md').is_file() else '', re.M): die(f'{to} holds something else. Move it away, then run this again')
+        if version(to / 'assets/good-part.js') > version(ROOT / 'assets/good-part.js'): continue      # 不倒退
+        fresh, old = home / '.good-part-new', home / '.good-part-old'          # 先放好新的，再換名：中途停下，也不會只剩一半
         try:
-            from playwright.sync_api import sync_playwright
-            with sync_playwright() as pw: browser(pw).close()
-            return True
-        except (Exception, SystemExit): return False
-    if has('playwright'): row(opens(), 'A browser', f'install Google Chrome or Microsoft Edge, or: {py} -m playwright install chromium   (about 300 MB, for the final check)', True)
+            home.mkdir(parents=True, exist_ok=True); [shutil.rmtree(x, ignore_errors=True) for x in (fresh, old)]; shutil.copytree(ROOT, fresh, ignore=shutil.ignore_patterns('__pycache__'))
+            if to.exists(): real.rename(old)
+            fresh.rename(real)
+        except OSError as e: die(f'{to} could not be replaced ({e.strerror or e}). Close the other AI tools and run this again')
+        shutil.rmtree(old, ignore_errors=True); done.append(real)
+    print(f'✓ GoodPart {dots(version(ROOT / "assets/good-part.js"))} is ready. From a new chat, /good-part works in any folder ($good-part in Codex).')
+    print('  Skill: ' + '  '.join(str(h / 'good-part') for h in homes()))
+
+def doctor(a):
+    bad = 0; row = lambda ok, name, note='': print(f"  {'ok      ' if ok else 'missing '}  {name:<24}{'' if ok else note}")
+    print('GoodPart doctor'); need = missing(); old = sys.version_info < (3, 10); row(not old, f'Python {sys.version_info.major}.{sys.version_info.minor}', '3.10 or newer is needed')
+    row(not need, 'Tools for making films', f'"goodpart.py setup" gets them: about {megabytes(need)} MB, once, no admin rights')
+    from chrome import Chrome
+    try: Chrome().close(); seen = True
+    except Exception: seen = False
+    row(seen, 'Browser for the check', 'Chrome or Edge is used for the final check only. Films can be made without it')
     mine, new = version(ROOT / 'assets/good-part.js'), newest()
-    if new > mine: print(f'  new       GoodPart {dots(new)} is out, this is {dots(mine)}. To update: ' + (f'git -C "{ROOT}" pull' if 'Adamchanadam/goodpart' in (git.read_text('utf-8', 'replace') if (git := ROOT.parent.parent / '.git/config').is_file() else '') else 'get the skill again from https://github.com/Adamchanadam/goodpart, or "npx skills update good-part" if it was installed that way'))
-    print('Ready.' if not bad + less else 'Ready, without the final check.' if not bad else 'Fix the lines marked "missing", then run this again.'); sys.exit(1 if bad else 0)
+    if new > mine: print(f'  new       GoodPart {dots(new)} is out, this is {dots(mine)}. To update, download {ZIP}, unpack it, and run its goodpart.py setup')
+    print('Not ready. Python is too old.' if old else 'Not set up yet.' if need else 'Ready.' if seen else 'Ready, without the final check.'); sys.exit(1 if need or old else 0)
 
 def check_all(a):                            # 開發元件時用：約 7 分鐘
     try: from playwright.sync_api import sync_playwright
-    except ImportError: die('The check needs Playwright, and it is not installed. Run "goodpart.py doctor" to see how to install it')
+    except ImportError: die('--full is for work on the component, and needs Playwright: python -m pip install playwright')
     import threading
     out = Path(a.out); q = load(out / a.slug / 'film.json'); res = []; ok = lambda name, good, note='': res.append((bool(good), name, str(note)))
     kb = lambda f: (out / a.slug / f).stat().st_size / 1024
@@ -769,8 +824,10 @@ def check_all(a):                            # 開發元件時用：約 7 分鐘
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); c = p.add_subparsers(required=True)
 x = c.add_parser('doctor', help='what is missing, and how to install it'); x.set_defaults(f=doctor)
+x = c.add_parser('setup', help='get what is missing, and add the skill to the AI tools on this computer'); x.set_defaults(f=setup)
 x = c.add_parser('preview', help='show finished films on this computer'); x.add_argument('out'); x.add_argument('--port', type=int, default=8000, help='first port to try; if it is taken, the next one'); x.add_argument('--open', action='store_true', help='open it in your browser'); x.set_defaults(f=preview)
 x = c.add_parser('analyze', help='measure a video and make overview pictures'); x.add_argument('video'); x.add_argument('work'); x.add_argument('--no-speech', action='store_true', help=argparse.SUPPRESS); x.set_defaults(f=analyze)   # --no-speech 已沒有作用：程式不再聽寫聲音。保留只為舊指示仍然寫着它時不會出錯
+x = c.add_parser('frame', help='take single frames out of the film, to look at'); x.add_argument('work'); x.add_argument('seconds', nargs='+', type=float); x.set_defaults(f=frame)
 x = c.add_parser('build', help='make the film folder from story.json'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--max-mb', type=float, help='largest size of the film file, for hosts with a limit'); x.set_defaults(f=build)
 x = c.add_parser('words', help='change only the words of a finished film'); x.add_argument('work'); x.add_argument('out'); x.add_argument('--slug', required=True); x.set_defaults(f=rewords)
 x = c.add_parser('embed', help='put a finished film in a page or post'); x.add_argument('page'); x.add_argument('out'); x.add_argument('--slug', required=True); x.add_argument('--panels', type=int, help='how many scenes to show, from 1'); x.add_argument('--theme', choices=('gallery', 'cinema', 'soft'), help='a look of its own; without it the player matches the page'); x.add_argument('--width', type=int, help='largest width in pixels'); x.add_argument('--public', help='for a blog system: its folder of static files, such as public or static'); x.add_argument('--base', default='', help='with --public: the path the site lives under, such as /blog'); x.set_defaults(f=embed)
@@ -779,5 +836,6 @@ x = c.add_parser('check', help='test one film in a real browser'); x.add_argumen
 if __name__ == '__main__':
     for o in (sys.stdout, sys.stderr): o.reconfigure(encoding='utf-8', errors='replace')          # Windows 的終端機預設不是 UTF-8
     a = p.parse_args()
-    if np is None and a.f not in (doctor, preview, update, embed): die('Python packages are missing. Run "goodpart.py doctor"')
+    if not re.fullmatch(r'\w[\w.-]*', getattr(a, 'slug', 'x')): die('--slug must be one folder name: letters, digits, hyphens, dots and underscores, such as my-film')   # 之後會清空同名資料夾，所以不可是 . 或 ..，也不可含斜線
+    if np is None and a.f not in (doctor, setup, preview, update, embed): die('Some tools are missing. Run "goodpart.py setup"')
     a.f(a)

@@ -1,4 +1,4 @@
-# For making films. The web component itself has no dependencies
+# For making films; "goodpart.py setup" gets what is missing. The web component itself has no dependencies
 numpy>=2
 Pillow>=11
-playwright>=1.49
+imageio-ffmpeg>=0.6

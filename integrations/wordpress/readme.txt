@@ -4,7 +4,7 @@ Tags: video, player, block, gallery, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -24,7 +24,7 @@ An AI watches the whole film and sets out its best moments. Add the film to a po
 
 = How it works =
 
-1. On your computer, ask an AI coding tool (Claude Code, Codex, Gemini CLI or Cursor): "Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4". It makes a folder.
+1. On your computer, ask an AI coding tool (Claude Code, Codex, Antigravity, Gemini CLI or Cursor): "Install GoodPart from https://github.com/Adamchanadam/goodpart and make one from my video. Ask me for the video." It makes a folder.
 2. In your post, add the GoodPart block and choose that folder.
 
 In the classic editor or a page builder, use `[goodpart film="my-film"]`, where `my-film` is the name of the folder. You can add `panels="6"` (from 1) and `theme="cinema"`.
@@ -53,6 +53,9 @@ Anyone who can upload media. Replacing or deleting a film needs an editor, becau
 They stay in `wp-content/uploads/goodpart/`. Posts show nothing in their place until the plugin is back.
 
 == Changelog ==
+
+= 1.4.0 =
+* When readers turn from one door to the next, the old title leaves with its door. It used to jump to the bottom of the screen.
 
 = 1.3.0 =
 * Show one, two or three scenes. With one, it looks and plays like an ordinary video player, and readers can still browse the whole film.

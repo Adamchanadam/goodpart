@@ -534,7 +534,7 @@ class Space {
     const { c, B, G, wide, W, view, px, ghost, X, cur, low } = this, lat = clamp(Math.abs(X - cur) * 3), k = on * (1 - smooth(q * 3)), me = this.st[this.at0], foot = me.door ? 0 : B.y + this.place(me, 0)[3] + 10, show = (n, al, x, y, more = '') => { const v = al > .01; if (n.hidden === v) n.hidden = !v; if (v) { n.style.opacity = al; n.style.transform = `translate(${x}px,${y}px)${more}`; } };
     for (const o of this.st) {
       const r = o.k - c;
-      if (o.door) { const dx = (o.c - X) * G.gap, here = o.c === cur ? r : Math.abs(o.c - X) < 1.5 && !(ghost && o.c === ghost.j) && !(o.c > cur && this.doors[o.c].k - c < 1.2) ? 0 : 9; show(o.h, k * (1 - sm(.06, .42, Math.abs(here))) * (1 - sm(.12, .75, Math.abs(dx) / G.gap)), W / 2 - G.w / 2 + (wide ? 32 : 20) + dx * 1.06 + px * (wide ? 30 : 14), G.y + G.h / 2 - (wide ? 30 : 20) - r * 60, ' translateY(-100%)'); show(o.n, ghost ? 0 : k * (1 - lat) * sm(.6, .9, r) * (1 - sm(1.25, 1.6, r)) * (1 - sp * .8), wide ? Math.max(W * .8 - G.w * .31, B.x + B.w + 40) : B.x, wide ? view * .5 + G.h * .31 + 14 : view * .94, wide ? '' : ' translateY(-100%)'); continue; }
+      if (o.door) { const dx = (o.c - X) * G.gap, here = o.c === cur ? r : Math.abs(o.c - X) < 1.5 && !(ghost && o.c === ghost.j) && !(o.c > cur && this.doors[o.c].k - c < 1.2) ? 0 : 9; show(o.h, k * (1 - sm(.06, .42, Math.abs(here))) * (1 - sm(.12, .75, Math.abs(dx) / G.gap)), W / 2 - G.w / 2 + (wide ? 32 : 20) + dx * 1.06 + px * (wide ? 30 : 14), G.y + G.h / 2 - (wide ? 30 : 20) - here * 60, ' translateY(-100%)'); show(o.n, ghost ? 0 : k * (1 - lat) * sm(.6, .9, r) * (1 - sm(1.25, 1.6, r)) * (1 - sp * .8), wide ? Math.max(W * .8 - G.w * .31, B.x + B.w + 40) : B.x, wide ? view * .5 + G.h * .31 + 14 : view * .94, wide ? '' : ' translateY(-100%)'); continue; }
       if (r < -.9 || r > 1.95 || ghost) { if (!o.h.hidden) o.h.hidden = true; if (!o.n.hidden) o.n.hidden = true; continue; }
       show(o.h, k * (1 - sm(.1, .5, Math.abs(r))) * (1 - sp * .7) * (1 - lat), B.x + px * 8 + (cur - X) * G.gap, B.y - 14 + r * 70, ' translateY(-100%)');
       const al = r < .25 ? 0 : k * sm(.42, .85, r) * (1 - sm(1.2, 1.62, r)) * (1 - sp * .8) * (1 - lat) * sm(.35, .8, c - this.doors[o.c].k); if (al <= .01) { if (!o.n.hidden) o.n.hidden = true; continue; } const f = this.place(o, r - o.hot * .22 * clamp(r)), tw = (W - 2 * B.x) * .38 - 14; if (!wide) o.n.style.textAlign = o.s < 0 ? 'left' : 'right'; wide ? show(o.n, low ? 0 : al, f[0], f[1] + f[3] + 12) : show(o.n, al, o.s < 0 ? W - B.x - tw : B.x, Math.max(foot, f[1] + 2));
@@ -555,7 +555,7 @@ const LANG = {
 };
 const code = l => l.toLowerCase().replace(/^zh-(cn|sg|my)$/, 'zh-hans').replace(/^zh(-(tw|hk|mo))?$/, 'zh-hant');
 class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器上被 import 時不出錯
-  static version = '1.3.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
+  static version = '1.4.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
   // 語言：跟隨網頁；網頁沒有標明，便跟隨影片的文字；都沒有便用英文
   get tongue() { return code(this.closest('[lang]')?.lang || this.d?.lang || 'en'); }
   pair(a, b) { return a + (/^(zh|ja)/.test(this.tongue) ? '，' : ', ') + b; }

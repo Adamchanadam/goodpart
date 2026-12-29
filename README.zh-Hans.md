@@ -20,15 +20,17 @@
 
 ## 开始使用
 
-**1. 做一条。** 把这句贴到 Claude Code、Codex、Gemini CLI 或 Cursor：
+**1. 做一条。** 对 Claude Code、Codex、Antigravity、Gemini CLI 或 Cursor 说这一句：
 
 ```
-Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn this video into a GoodPart: PATH/TO/VIDEO.mp4
+请从 https://github.com/Adamchanadam/goodpart 安装 GoodPart，然后用我的视频做一个。视频请向我要。
 ```
 
-一分钟的视频约 5 分钟。加一句 `放进我的文章 PATH/TO/POST.md。`，它会连文章一起做好。加 `视频背景：…`，写上人名、地点和气氛，说明就会用上。[还可以说什么](docs/GUIDE.md#tell-the-ai-about-your-film)
+AI 会自己装好所需工具（通常不到 60 MB，只需一次；已有的不会重复下载），然后向你要视频：拖进去就行。一分钟的视频约 5 分钟做好。以后在任何文件夹输入 `/good-part` 就行。
 
-要做不止一条？运行一次 `npx skills add Adamchanadam/goodpart`，以后输入 `/good-part`，它会问你需要什么。
+同一条消息可以加上人名、地点和气氛，或指明放进哪篇文章。[可以说什么](docs/GUIDE.md#tell-the-ai-about-your-film)
+
+<sub>AI agents: read [SKILL.md](skills/good-part/SKILL.md) first, from "Setup".</sub>
 
 **2. 或贴两行。** 先用示范视频试：
 
@@ -54,7 +56,7 @@ Use the GoodPart skill from https://github.com/Adamchanadam/goodpart to turn thi
 - [放进博客](docs/BLOGS.md)（英文）：WordPress、Astro、Hugo、Jekyll、Eleventy
 - [反馈问题](https://github.com/Adamchanadam/goodpart/issues/new?template=bug.yml) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-制作视频需要 Python 3.10、FFmpeg 和一个 AI 编程工具；AI 会先检查，缺什么就告诉你怎样装。只收 20 分钟以内的视频文件，不收网站链接。画面从头到尾差不多的视频，例如一个人对镜头说话，不会制作。
+你只需要一台电脑和上述其中一个 AI 工具，其余由 AI 处理。只收 20 分钟以内的视频文件，不收网站链接。画面从头到尾差不多的视频，例如一个人对镜头说话，不会制作。
 
 由 [Adam Chan](https://github.com/Adamchanadam)｜AI 生活策展人 制作。觉得有用，可以[请我喝杯咖啡](https://ko-fi.com/adamchanadam)。
 

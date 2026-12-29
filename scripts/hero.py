@@ -1,7 +1,8 @@
-"""拍 README 的動圖 promo/hero.webp：逐格推進網頁時鐘，所以在慢電腦上也順暢。需要 ffmpeg。"""
+"""拍 README 的動圖 promo/hero.webp：逐格推進網頁時鐘，所以在慢電腦上也順暢。"""
 import sys; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent.parent / 'tests'))
 import subprocess, tempfile
 from common import *
+from PIL import Image
 
 FPS, W, H = 15, 1000, 625
 CLOCK = """(()=>{let now=0,id=0;const q=new Map,timers=new Map,on=new WeakSet,rate=1;
@@ -33,7 +34,8 @@ def main():
             step(); g.wait_for_timeout(12); g.screenshot(path=f'{tmp}/{k:04}.png'); n += 1
         b.close(); (ROOT / 'promo').mkdir(exist_ok=True)
         if '--frames' in sys.argv: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '15', '-i', f'{tmp}/%04d.png', '-vf', 'fps=1.5,scale=320:-1,tile=6x4', '-frames:v', '1', '/tmp/hero.png'], check=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/%04d.png', '-c:v', 'libwebp_anim', '-loop', '0', '-quality', '58', '-compression_level', '5', str(ROOT / 'promo/hero.webp')], check=True)
+        # 每格獨立儲存（kmax=1）：只存差異會留下一塊塊殘影。900 闊已是 README 顯示的大小
+        F = [Image.open(f'{tmp}/{k:04}.png').convert('RGB').resize((900, round(900 * H / W)), Image.LANCZOS) for k in range(n)]; F[0].save(ROOT / 'promo/hero.webp', save_all=True, append_images=F[1:], duration=round(1000 / FPS), loop=0, quality=42, method=6, kmin=0, kmax=1)
     print('promo/hero.webp', (ROOT / 'promo/hero.webp').stat().st_size // 1024, 'KB')
 
 if __name__ == '__main__': main()

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 (2026-12-29)
+
+- Installing takes one sentence to your AI tool: "Install GoodPart from https://github.com/Adamchanadam/goodpart". The AI does the rest. No Git, Node.js, FFmpeg or admin rights needed. [How it goes](docs/GUIDE.md#how-it-goes)
+- `goodpart.py setup` gets the missing tools in one go into `~/.goodpart`, and adds the skill to the AI tools on the computer: Claude Code, Codex, Antigravity, Gemini CLI, Cursor and others. Usually under 60 MB; an FFmpeg or Python package you already have is used.
+- The final check uses your own Chrome or Edge directly. Playwright is no longer needed to make films.
+- `goodpart.py frame` takes single frames out of a film.
+- The sentence to copy, on the demo page and in the README, is in your language, and needs no file path.
+- When you turn from one door to the next, the old title leaves with its door. It used to jump to the bottom of the screen.
+- Films made of a single shot no longer stop at the first step with a recent FFmpeg.
+- `--slug` takes one folder name only, and `build` stops before it would replace files or a home page that are not GoodPart's.
+
 ## 1.3.0 (2026-12-28)
 
 - Show one, two or three scenes: `panels="1"`. With one, it looks and plays like an ordinary video player, from the beginning, and readers can still browse the whole film. Films already made need no change.
