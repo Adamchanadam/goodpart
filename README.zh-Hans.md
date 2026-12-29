@@ -20,13 +20,13 @@
 
 ## 开始使用
 
-**1. 做一条。** 对 Claude Code、Codex、Antigravity、Gemini CLI 或 Cursor 说这一句：
+**1. 制作播放器。** 把这句话粘贴给 Claude Code、Codex、Antigravity、Gemini CLI 或 Cursor：
 
 ```
-请从 https://github.com/Adamchanadam/goodpart 安装 GoodPart，然后用我的视频做一个。视频请向我要。
+请从 https://github.com/Adamchanadam/goodpart 安装 GoodPart，然后问我想用哪个视频来制作。
 ```
 
-AI 会自己装好所需工具（通常不到 60 MB，只需一次；已有的不会重复下载），然后向你要视频：拖进去就行。一分钟的视频约 5 分钟做好。以后在任何文件夹输入 `/good-part` 就行。
+AI 会自动安装所需工具（只需一次，通常不到 60 MB），然后问你想用哪个视频，把文件拖进去就行。一分钟的视频，大约 5 分钟做好。之后在任何文件夹输入 `/good-part`，就可以再做一个。
 
 同一条消息可以加上人名、地点和气氛，或指明放进哪篇文章。[可以说什么](docs/GUIDE.md#tell-the-ai-about-your-film)
 
@@ -52,7 +52,7 @@ AI 会自己装好所需工具（通常不到 60 MB，只需一次；已有的�
 
 ## 为什么做 GoodPart
 
-我不是 YouTuber，只是偶尔分享视频。做的时候发现，主流平台多从流媒体和播放技术出发，很少从内容去想。精彩的时刻散在整条视频里，读者只看见一张封面，要猜里面有什么，也不知道要等多久。GoodPart 在读者按下播放之前，就把那些时刻排在眼前。
+主流的网页视频播放器以播放功能为主，很少从“内容”的角度去想。视频里有很多精彩内容，却只能靠一张预览图来呈现，观众要靠封面去猜里面有什么。所以我试着重新设计这个体验，做成了 GoodPart：还没按播放，就已经大概知道视频讲什么。
 
 ## 更多
 

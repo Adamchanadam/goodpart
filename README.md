@@ -52,7 +52,7 @@ In the same message you can add names, place and mood, or a blog post to put it 
 
 ## Why I made it
 
-I'm not a YouTuber. I only share a video now and then. Doing it, I noticed that the big platforms mostly start from streaming and playback, and rarely from the content. The good moments are spread all through a film, and the reader sees one cover. They have to guess what is inside, and how long to wait for it. GoodPart puts those moments on the page before anyone presses play.
+Most video players on the web are built mainly for playback, with little thought for the content. A video has many good parts, but all you see is one preview image, and you have to guess what's inside from the cover. So I tried to re-design that experience, and made GoodPart: you already know roughly what the video is about before you press play.
 
 ## More
 
