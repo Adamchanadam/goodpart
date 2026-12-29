@@ -555,7 +555,7 @@ const LANG = {
 };
 const code = l => l.toLowerCase().replace(/^zh-(cn|sg|my)$/, 'zh-hans').replace(/^zh(-(tw|hk|mo))?$/, 'zh-hant');
 class GoodPart extends (globalThis.HTMLElement ?? class {}) {   // 在伺服器上被 import 時不出錯
-  static version = '1.4.0'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
+  static version = '1.4.1'; static words = { en: EN, ...Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, Object.fromEntries(Object.keys(EN).map((w, i) => [w, v[i]]))])) };
   // 語言：跟隨網頁；網頁沒有標明，便跟隨影片的文字；都沒有便用英文
   get tongue() { return code(this.closest('[lang]')?.lang || this.d?.lang || 'en'); }
   pair(a, b) { return a + (/^(zh|ja)/.test(this.tongue) ? '，' : ', ') + b; }

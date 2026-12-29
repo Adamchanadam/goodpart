@@ -240,7 +240,8 @@ def layout(s, A, n):
 # ───────── 2 build：壓縮與組裝 ─────────
 def mine(f): return '<title>GoodPart preview</title>' in f.read_text('utf-8', 'replace')
 def ours(out, med):                          # 之後會清空 med、改寫 index.html：先確定兩者都是 GoodPart 自己做的
-    if med.exists() and not (med / 'film.json').is_file() and any(not re.fullmatch(r'(p?\d+|full|fold|(door|map|strip)\d*)\.(webp|mp4)', f.name) for f in med.iterdir()): die(f'{med} holds other files. Choose another --slug or another folder')
+    half = lambda f: all(re.fullmatch(r'\d+\.png', x.name) for x in f.iterdir()) if f.name == 'tmp' and f.is_dir() else re.fullmatch(r'(p?\d+|full|fold|(door|map|strip)\d*)\.(webp|mp4)', f.name)      # tmp：1.4.0 中途停下時留下的
+    if med.exists() and not (med / 'film.json').is_file() and not all(map(half, med.iterdir())): die(f'{med} holds other files. Choose another --slug or another folder')
     if (i := out / 'index.html').is_file() and not mine(i): die(f'{i} is a page of your own. Choose another folder for the films, such as goodpart')
 def build(a):
     w, out = Path(a.work), Path(a.out); ours(out, out / a.slug); A, s = analysis(w), load(w / 'story.json'); validate(s, A)
@@ -372,8 +373,8 @@ def space(s, A, med, scale):
             if not 3 <= len(g['items']) <= 12: bad.append(f"\"{g['name']}\": 3 to 12 moments needed")
             if not 1 <= star <= 5: bad.append(f"\"{g['name']}\": 1 to 5 highlights needed (big, or on the wall), now {star}")
     from PIL import Image
-    tmp = med / 'tmp'; tmp.mkdir()
-    many([partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', x['at'], '-i', A['source'], '-frames:v', 1, '-vf', scale(400), tmp / f'{k}.png') for k, x in enumerate(M)]); pics = [Image.open(tmp / f'{k}.png').convert('RGB') for k in range(len(M))]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:        # 不放在 med：中途停下時，成品資料夾不可留下雜物
+        tmp = Path(tmp); many([partial(run, 'ffmpeg', '-v', 'error', '-y', '-ss', x['at'], '-i', A['source'], '-frames:v', 1, '-vf', scale(400), tmp / f'{k}.png') for k, x in enumerate(M)]); pics = [Image.open(tmp / f'{k}.png').convert('RGB') for k in range(len(M))]
     w, h = pics[0].size; cols = max(1, min(len(M), 3600 // w)); page = {i: j for j, g in enumerate(C or []) for i in g['items']}; sheet = Image.new('RGB', (cols * w, -(-len(M) // cols) * h))
     thumb = []
     for k, (x, im) in enumerate(zip(M, pics)):
@@ -393,7 +394,6 @@ def space(s, A, med, scale):
         for k, p in enumerate(pics): im.paste(p.resize((sw, sh), Image.LANCZOS), (k % sc * sw, k // sc * sh))
         im.save(med / 'map0.webp', quality=60, method=6); small = dict(src='map0.webp', w=sw, h=sh, cols=sc)
     else: sheet.save(med / 'map.webp', quality=68, method=6)
-    shutil.rmtree(tmp)
     return dict(**(dict(pages=pages, small=small, chapters=[dict(name=g['name'], gist=g['gist'], items=[at(i) for i in g['items']]) for g in C]) if C else dict(src='map.webp', cols=cols)), w=w, h=h, moments=[dict(**spot.get(x['id'], {}), t=x['t'], say=x['say'], focus=x['focus'], ar=round(crop_of(x, A), 3), **({'panel': x['panel'] - 1} if x.get('panel') else {}), **({'big': 1} if x.get('big') else {})) for x in M],
         **({'topics': [dict(name=g['name'], gist=g['gist'], items=[at(i) for i in g['items']]) for g in m['topics']]} if m.get('topics') else {}), **({'gist': m['gist']} if m.get('gist') and not C and not m.get('topics') else {}), doors=doors(m, A, med))
 

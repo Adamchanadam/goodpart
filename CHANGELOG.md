@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (2026-12-29)
+
+- When `build` stops because the story breaks a rule, you can fix the story and build again. In 1.4.0 the second try could be refused with "holds other files".
+
 ## 1.4.0 (2026-12-29)
 
 - Installing takes one sentence to your AI tool: "Install GoodPart from https://github.com/Adamchanadam/goodpart". The AI does the rest. No Git, Node.js, FFmpeg or admin rights needed. [How it goes](docs/GUIDE.md#how-it-goes)

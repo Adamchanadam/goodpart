@@ -4,7 +4,7 @@ Tags: video, player, block, gallery, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -53,6 +53,9 @@ Anyone who can upload media. Replacing or deleting a film needs an editor, becau
 They stay in `wp-content/uploads/goodpart/`. Posts show nothing in their place until the plugin is back.
 
 == Changelog ==
+
+= 1.4.1 =
+* No change to the plugin. In step with GoodPart 1.4.1, which mends the program that makes films.
 
 = 1.4.0 =
 * When readers turn from one door to the next, the old title leaves with its door. It used to jump to the bottom of the screen.
