@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 AI 重建霓虹燈下的彌敦道</title>
+<meta name="description" content="由旺角到佐敦，一條用程式畫出來的彌敦道。看中哪一格，就由那裡開始播。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 AI 重建霓虹燈下的彌敦道">
+<meta property="og:description" content="由旺角到佐敦，一條用程式畫出來的彌敦道。看中哪一格，就由那裡開始播。">
+<meta property="og:url" content="https://adamchanadam.github.io/goodpart/examples/nathan-road.html">
+<meta property="og:image" content="https://adamchanadam.github.io/goodpart/examples/nathan-f430/share.jpg">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0d0e14;color:#eceaf2;font:18px/1.85 "PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",system-ui,sans-serif}
+article{max-width:780px;margin:0 auto;padding:56px 20px 80px}
+h1{margin:0 0 28px;font-size:clamp(29px,5.6vw,44px);line-height:1.3;}h1 span{display:inline-block}
+h2{margin:52px 0 14px;font-size:24px;line-height:1.4}
+p,dl,blockquote{max-width:36em}p{margin:0 0 20px;text-wrap:pretty}
+good-part{display:block;margin:32px 0 12px}
+.hint,.end{color:#a9a6b8;font-size:16px}
+blockquote{margin:0 0 24px;padding:0;color:#ffd9a0}blockquote p{margin:0 0 8px}
+dl{margin:0}dt{font-weight:700}dt span{margin-right:.7em;color:#ffd9a0;font-variant-numeric:tabular-nums}dd{margin:0 0 18px}
+.end{margin:52px 0 0;padding-top:20px;border-top:1px solid #2b2c38}a{color:#ffd9a0}
+</style>
+<script type="module" src="../dist/good-part.min.js"></script>
+</head>
+<body>
+<article>
+<h1><span>用 AI 重建</span><span>霓虹燈下的彌敦道</span></h1>
+
+<p>香港街頭的霓虹招牌，已經愈來愈少。</p>
+<p>這條彌敦道，就由旺角一直亮到佐敦。招牌、巴士、下過雨的馬路，全部不是拍回來的，是用程式畫出來的三維世界。</p>
+<p>這是我用 ChatGPT Astra 6.3 做 3D Game 和 Animation 的一次實測。街是我熟悉的街，車是我以前的 F430。</p>
+
+<good-part src="nathan-f430/film.json"><a href="nathan-f430/full.mp4">播放《NATHAN 430》</a></good-part>
+<p class="hint">看中哪一格，按下去就由那裡開始播。</p>
+
+<h2>我給 AI 的指令</h2>
+<p>片尾保留了一部分創作指令：</p>
+<blockquote>
+<p>「駕駛一輛白色 Ferrari F430，沿着香港彌敦道，由旺角駛向佐敦。」</p>
+<p>「將不同年代的香港街景，重建於同一個三維世界之中。」</p>
+<p>「讓鏡頭在馬路上自由飛翔，穿梭於的士、巴士與霓虹燈之間。」</p>
+<p>「雨水映照着城市的燈光，駛近佐敦時，天空開始飄雪。」</p>
+</blockquote>
+<p>留意第二句。AI 參考的是不同年代的街景，所以這條彌敦道不屬於某一年，而是幾個年代的招牌、店舖和街道，放在同一個晚上。</p>
+
+<h2>幾個值得停下來看的位置</h2>
+<dl>
+<dt><span>0:22</span>駕駛艙</dt>
+<dd>右軚，方向盤、儀錶和倒後鏡都在動。倒後鏡裡，看得見剛剛經過的街。</dd>
+<dt><span>0:30</span>旺角站出口</dt>
+<dd>出口旁邊有路人撐着傘。再過三秒，便會看到開車的是誰。</dd>
+<dt><span>0:38</span>裕華國貨</dt>
+<dd>到了佐敦，街角的窗櫥全部亮着燈。</dd>
+<dt><span>0:40</span>飄雪</dt>
+<dd>細雪落在佐敦的十字路口。這一幕，只有在這個版本的彌敦道才看得到。</dd>
+</dl>
+
+<h2>怎樣做出來</h2>
+<p>車是根據 F430 的車身圖則和實物照片，用程式建立車身曲面、輪圈和右軚駕駛艙。街道就參考街景影像，重建旺角、油麻地和佐敦的建築、霓虹招牌、店舖櫥窗和港鐵出入口。</p>
+<p>畫面由 Three.js 和 WebGL 繪製，製作時用了 ChatGPT Astra 6.3 和 Claude Code。我負責創作方向。</p>
+<p>最後一句指令是：「讓跑車一直向前行駛，直至消失於遠方。」</p>
+
+<p class="end">完整影片在 <a href="https://www.youtube.com/watch?v=MVSOgaoXMC0">YouTube</a>。文中的播放器是 <a href="https://github.com/Adamchanadam/goodpart">GoodPart</a>，也是我做的，已經開源。影片 © Adam Chan，保留所有權利。</p>
+</article>
+</body>
+</html>

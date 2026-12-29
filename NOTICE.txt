@@ -19,3 +19,9 @@ It does not cover the sample films or pictures taken from them.
    Copy from https://archive.org/details/ATripToTheMoonGeorgeMelies
    Changes: sound removed, cropped, re-encoded and split into clips and stills.
    Found in: examples/trip-1902
+
+4. NATHAN 430
+   (c) 2026 Adam Chan. All rights reserved.
+   https://www.youtube.com/watch?v=MVSOgaoXMC0
+   Shown here by its author. Not covered by the MIT License; ask before reusing it.
+   Found in: examples/nathan-f430
