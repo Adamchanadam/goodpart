@@ -53,6 +53,7 @@ To adjust the look by hand, set any of `--gp-accent`, `--gp-radius`, `--gp-gap`,
 | The two lines with `@1` | Nothing to do. It arrives by itself, within about a week |
 | A `goodpart` folder on your own site | Ask your AI to "update the GoodPart player on my site", or run `goodpart.py update PATH/TO/goodpart` |
 | The WordPress plugin | **Dashboard → Updates**. From 1.1.1 or older, upload the [new ZIP](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip) once and choose to replace |
+| npm | `npm update goodpart` |
 | The AI skill | It looks for a new version when it starts, and asks you. Say yes, and the AI does it. To look at any time: `/good-part update` |
 
 Your films stay as they are. Every 1.x player plays every 1.x film, old or new. The player never looks for updates in your readers' browsers.

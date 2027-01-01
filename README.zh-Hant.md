@@ -39,7 +39,7 @@ AI 會自動安裝所需工具（只需一次，通常不到 60 MB），然後�
 <good-part src="https://adamchanadam.github.io/goodpart/examples/caminandes/film.json"></good-part>
 ```
 
-**適用於** WordPress、Astro、Hugo、Jekyll、Eleventy 和一般 HTML。[逐個說明](docs/BLOGS.md)
+也可以 `npm install goodpart`。**適用於** WordPress、Astro、Hugo、Jekyll、Eleventy 和一般 HTML。[逐個說明](docs/BLOGS.md)
 
 ## 特色
 

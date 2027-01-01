@@ -39,7 +39,7 @@ https://github.com/Adamchanadam/goodpart から GoodPart をインストール�
 <good-part src="https://adamchanadam.github.io/goodpart/examples/caminandes/film.json"></good-part>
 ```
 
-**使える場所**：WordPress、Astro、Hugo、Jekyll、Eleventy、普通の HTML。[それぞれの手順](docs/BLOGS.md)
+`npm install goodpart` でも入ります。**使える場所**：WordPress、Astro、Hugo、Jekyll、Eleventy、普通の HTML。[それぞれの手順](docs/BLOGS.md)
 
 ## 特長
 

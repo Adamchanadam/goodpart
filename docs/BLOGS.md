@@ -22,10 +22,8 @@ If the blog lives under a path such as `example.com/blog/`, add `--base /blog`.
 ## With npm
 
 ```
-npm install "github:Adamchanadam/goodpart#semver:^1.0.0"
+npm install goodpart
 ```
-
-This installs the newest 1.x release from GitHub. Run the same line to update.
 
 **Astro**, in an `.astro` page, with the film folder in `public/goodpart/my-film/`:
 

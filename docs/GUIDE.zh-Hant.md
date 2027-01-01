@@ -51,6 +51,7 @@
 | 有 `@1` 的兩行代碼 | 不用做任何事，大約一星期內自動更新 |
 | 放在自己網站的 `goodpart` 資料夾 | 對 AI 說「更新我網站的 GoodPart 播放器」，或執行 `goodpart.py update 資料夾位置` |
 | WordPress 外掛 | 後台的「更新」頁。由 1.1.1 或更舊的版本升級，先上載一次[新壓縮檔](https://github.com/Adamchanadam/goodpart/releases/latest/download/goodpart-wordpress.zip)，選擇取代 |
+| npm | `npm update goodpart` |
 | AI 技能 | 開始時會自己查有沒有新版，並先問你。你同意，AI 便會更新。想隨時檢查：`/good-part update` |
 
 影片不用重做：任何 1.x 播放器都播得到任何 1.x 影片，新舊皆可。播放器不會在讀者的瀏覽器檢查更新。

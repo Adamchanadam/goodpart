@@ -39,7 +39,7 @@ In the same message you can add names, place and mood, or a blog post to put it 
 <good-part src="https://adamchanadam.github.io/goodpart/examples/caminandes/film.json"></good-part>
 ```
 
-**Works in** WordPress, Astro, Hugo, Jekyll, Eleventy and plain HTML. [How, for each one](docs/BLOGS.md)
+Or `npm install goodpart`. **Works in** WordPress, Astro, Hugo, Jekyll, Eleventy and plain HTML. [How, for each one](docs/BLOGS.md)
 
 ## Why you will like it
 
